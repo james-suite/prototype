@@ -372,7 +372,8 @@
     createSheet.setAttribute('role', 'dialog');
     createSheet.setAttribute('aria-label', 'Criar novo');
     createSheet.innerHTML =
-      '<h3>Criar novo</h3>' +
+      '<div class="james-mobile-sheet-handle" aria-hidden="true"></div>' +
+      '<div class="james-mobile-sheet-head"><h3>Criar novo</h3><button type="button" class="james-mobile-sheet-close" data-close-sheet="1">Fechar</button></div>' +
       '<div class="james-mobile-sheet-grid">' +
         '<a href="' + root + 'financas/nova-transacao.html">Transação</a>' +
         '<a href="' + root + 'acertos/novo.html">Acerto</a>' +
@@ -389,7 +390,8 @@
     moreSheet.setAttribute('role', 'dialog');
     moreSheet.setAttribute('aria-label', 'Mais módulos');
     moreSheet.innerHTML =
-      '<h3>Módulos</h3>' +
+      '<div class="james-mobile-sheet-handle" aria-hidden="true"></div>' +
+      '<div class="james-mobile-sheet-head"><h3>Módulos</h3><button type="button" class="james-mobile-sheet-close" data-close-sheet="1">Fechar</button></div>' +
       '<div class="james-mobile-sheet-grid">' +
         '<a href="' + root + 'hoje/index.html">Hoje</a>' +
         '<a href="' + root + 'financas/index.html">Finanças</a>' +
@@ -453,6 +455,8 @@
     });
 
     backdrop.addEventListener('click', closeAll);
+    createSheet.querySelector('[data-close-sheet]').addEventListener('click', closeAll);
+    moreSheet.querySelector('[data-close-sheet]').addEventListener('click', closeAll);
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') closeAll();
     });
