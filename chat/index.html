@@ -769,6 +769,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" data-james-origin="ia" onclick="setJamesOrigin('ia')" class="james-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-acao-suave dark:bg-dark-acao-suave border-light-acao/40 dark:border-dark-acao/40 text-light-acao-tinta dark:text-dark-acao-tinta">IA</button>
                 <button type="button" data-james-origin="codigo" onclick="setJamesOrigin('codigo')" class="james-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">Código</button>
                 <button type="button" data-james-origin="rotina" onclick="setJamesOrigin('rotina')" class="james-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">Rotina</button>
+                <button type="button" data-james-origin="mcp" onclick="setJamesOrigin('mcp')" class="james-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">MCP (/mcp)</button>
               </div>
             </div>
           </div>
@@ -792,7 +793,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               var JAMES_ORIGINS = {
                 ia: { badge: 'IA · Assistente pessoal', note: 'James respondeu via IA com propostas revisáveis.' },
                 codigo: { badge: 'Código determinístico · 0 tokens', note: 'James respondeu via regras/SQL no servidor, sem LLM.' },
-                rotina: { badge: 'Rotina agendada', note: 'Disparado pelo agendador durável (determinístico ou híbrido).' }
+                rotina: { badge: 'Rotina agendada', note: 'Disparado pelo agendador durável (determinístico ou híbrido).' },
+                mcp: { badge: 'MCP (/mcp) · Tool response', note: 'Resposta devolvida a cliente externo via endpoint MCP autenticado.' }
               };
               var curUser = 'web';
               var curJames = 'ia';
