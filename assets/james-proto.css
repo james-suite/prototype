@@ -171,6 +171,57 @@ main {
   backdrop-filter: none !important;
 }
 
+/* =========================================================================
+   3. Espaçamento enxuto no mobile e tablet (sem desperdício lateral)
+   ========================================================================= */
+@media (max-width: 1023px) {
+  main {
+    margin: 4px !important;
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  main {
+    margin: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-radius: 0 !important;
+    padding: 12px 12px 24px !important;
+    overflow-x: clip;
+  }
+
+  /* Mantém espaço inferior nas telas com bottom nav fixa */
+  main.pb-28 {
+    padding-bottom: 104px !important;
+  }
+
+  main .p-card-padding,
+  main .p-5,
+  main .p-6 {
+    padding: 12px !important;
+  }
+
+  main .px-6,
+  main .px-7 {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  main .gap-gutter-md {
+    gap: 10px !important;
+  }
+
+  main .gap-gutter-lg {
+    gap: 14px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .james-radio-group > .james-radio-indicator,
   .james-shell-morphing [data-rail-wrap],
