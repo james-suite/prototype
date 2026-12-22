@@ -323,7 +323,142 @@
     document.addEventListener('touchstart', handle, { passive: true });
   }
 
-  // 5. Atalho global Alt+H abre o catálogo de telas (telas.html)
+  // 6. Bottom navbar responsiva automática em telas < 1024px (sem pasta mobile/)
+  function initMobileBottomNav() {
+    var path = location.pathname || '';
+    if (/\/(onboarding|erros)\//.test(path) || /\/telas\.html$/.test(path)) return;
+    if (document.querySelector('.james-mobile-nav')) return;
+
+    var script = document.querySelector('script[src*="james-proto.js"]');
+    var root = script ? script.getAttribute('src').replace(/assets\/james-proto\.js.*$/, '') : '';
+    var normPath = path.replace(/\\/g, '/');
+
+    function isActive(target) {
+      if (target === 'index.html') {
+        return normPath.endsWith('/prototype/') || normPath.endsWith('/prototype/index.html') || /\/index\.html$/.test(normPath) && !/\/(hoje|financas|acertos|agenda|chat)\//.test(normPath);
+      }
+      return normPath.indexOf('/' + target.replace(/index\.html$/, '')) !== -1;
+    }
+
+    var nav = document.createElement('nav');
+    nav.className = 'james-mobile-nav';
+    nav.setAttribute('aria-label', 'Navegação inferior mobile');
+    nav.innerHTML =
+      '<a href="' + root + 'index.html"' + (isActive('index.html') ? ' aria-current="page"' : '') + '>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>' +
+        '<span>Início</span>' +
+      '</a>' +
+      '<a href="' + root + 'chat/index.html"' + (isActive('chat/index.html') ? ' aria-current="page"' : '') + '>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+        '<span>Chat</span>' +
+      '</a>' +
+      '<button type="button" id="jamesMobileCreateBtn" aria-label="Criar novo" aria-expanded="false">' +
+        '<span class="james-mobile-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>' +
+      '</button>' +
+      '<a href="' + root + 'agenda/index.html"' + (isActive('agenda/index.html') ? ' aria-current="page"' : '') + '>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' +
+        '<span>Agenda</span>' +
+      '</a>' +
+      '<button type="button" id="jamesMobileMoreBtn" aria-label="Mais módulos" aria-expanded="false">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+        '<span>Mais</span>' +
+      '</button>';
+
+    var backdrop = document.createElement('div');
+    backdrop.className = 'james-mobile-sheet-backdrop';
+
+    var createSheet = document.createElement('div');
+    createSheet.className = 'james-mobile-sheet';
+    createSheet.setAttribute('role', 'dialog');
+    createSheet.setAttribute('aria-label', 'Criar novo');
+    createSheet.innerHTML =
+      '<h3>Criar novo</h3>' +
+      '<div class="james-mobile-sheet-grid">' +
+        '<a href="' + root + 'financas/nova-transacao.html">Transação</a>' +
+        '<a href="' + root + 'acertos/novo.html">Acerto</a>' +
+        '<a href="' + root + 'agenda/nova-tarefa.html">Tarefa</a>' +
+        '<a href="' + root + 'agenda/novo-compromisso.html">Compromisso</a>' +
+        '<a href="' + root + 'registros/nova-entrada.html">Entrada no Diário</a>' +
+        '<a href="' + root + 'registros/enviar-documento.html">Documento</a>' +
+        '<a href="' + root + 'bens/casa-novo-item.html">Item de Casa</a>' +
+        '<a href="' + root + 'rotina/nova-receita.html">Receita</a>' +
+      '</div>';
+
+    var moreSheet = document.createElement('div');
+    moreSheet.className = 'james-mobile-sheet';
+    moreSheet.setAttribute('role', 'dialog');
+    moreSheet.setAttribute('aria-label', 'Mais módulos');
+    moreSheet.innerHTML =
+      '<h3>Módulos</h3>' +
+      '<div class="james-mobile-sheet-grid">' +
+        '<a href="' + root + 'hoje/index.html">Hoje</a>' +
+        '<a href="' + root + 'financas/index.html">Finanças</a>' +
+        '<a href="' + root + 'financas/assinaturas.html">Assinaturas</a>' +
+        '<a href="' + root + 'acertos/index.html">Acertos</a>' +
+        '<a href="' + root + 'registros/contatos.html">Contatos</a>' +
+        '<a href="' + root + 'registros/produtos.html">Produtos</a>' +
+        '<a href="' + root + 'bens/veiculos.html">Veículos</a>' +
+        '<a href="' + root + 'bens/casa.html">Casa</a>' +
+        '<a href="' + root + 'bens/patrimonio.html">Patrimônio</a>' +
+        '<a href="' + root + 'bens/saude.html">Saúde</a>' +
+        '<a href="' + root + 'rotina/midia.html">Mídia</a>' +
+        '<a href="' + root + 'rotina/cozinha.html">Cozinha</a>' +
+        '<a href="' + root + 'rotina/viagens.html">Viagens</a>' +
+        '<a href="' + root + 'rotina/links.html">Links</a>' +
+        '<a href="' + root + 'registros/diario.html">Diário</a>' +
+        '<a href="' + root + 'registros/documentos.html">Documentos</a>' +
+        '<a href="' + root + 'registros/lugares.html">Lugares</a>' +
+        '<a href="' + root + 'sistema/notificacoes.html">Notificações</a>' +
+        '<a href="' + root + 'sistema/auditoria.html">Auditoria</a>' +
+        '<a href="' + root + 'sistema/configuracoes.html">Configurações</a>' +
+        '<a href="' + root + 'sistema/portabilidade.html">Portabilidade</a>' +
+        '<a href="' + root + 'telas.html">Todas as telas</a>' +
+      '</div>';
+
+    document.body.classList.add('has-james-mobile-nav');
+    document.body.appendChild(backdrop);
+    document.body.appendChild(createSheet);
+    document.body.appendChild(moreSheet);
+    document.body.appendChild(nav);
+
+    var createBtn = document.getElementById('jamesMobileCreateBtn');
+    var moreBtn = document.getElementById('jamesMobileMoreBtn');
+
+    function closeAll() {
+      backdrop.classList.remove('open');
+      createSheet.classList.remove('open');
+      moreSheet.classList.remove('open');
+      createBtn.setAttribute('aria-expanded', 'false');
+      moreBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    createBtn.addEventListener('click', function () {
+      var willOpen = !createSheet.classList.contains('open');
+      closeAll();
+      if (willOpen) {
+        backdrop.classList.add('open');
+        createSheet.classList.add('open');
+        createBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    moreBtn.addEventListener('click', function () {
+      var willOpen = !moreSheet.classList.contains('open');
+      closeAll();
+      if (willOpen) {
+        backdrop.classList.add('open');
+        moreSheet.classList.add('open');
+        moreBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    backdrop.addEventListener('click', closeAll);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeAll();
+    });
+  }
+
+  // 7. Atalho global Alt+H abre o catálogo de telas (telas.html)
   function bindShortcuts() {
     document.addEventListener('keydown', function (ev) {
       if (ev.altKey && (ev.key === 'h' || ev.key === 'H')) {
@@ -345,6 +480,7 @@
       initAllRadioGroups();
       initMoneyInputs();
       initPrefetch();
+      initMobileBottomNav();
       bindShortcuts();
     });
   } else {
@@ -353,6 +489,7 @@
     initAllRadioGroups();
     initMoneyInputs();
     initPrefetch();
+    initMobileBottomNav();
     bindShortcuts();
   }
 
