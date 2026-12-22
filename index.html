@@ -660,39 +660,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tinta dark:text-dark-tinta">Bom dia, Usuário</h1>
           <p data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2">Quinta-feira, 10 de dezembro de 2026 · Tudo sincronizado localmente</p>
         </div>
-        <div class="relative flex flex-wrap items-center gap-gutter-sm">
-          <button id="novoMenuBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-haspopup="menu" aria-expanded="false" onclick="toggleNovoMenu()" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg hover:bg-light-acao-hover dark:hover:bg-dark-acao-hover whitespace-nowrap shrink-0 cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            <span data-design-text-token="label-lg" class="text-label-lg">Novo</span>
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
-          </button>
-          <div id="novoMenu" role="menu" aria-label="Criar novo registro" class="hidden absolute right-0 top-full mt-2 w-72 bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte rounded-lg shadow-lg p-1.5 z-40 flex flex-col gap-0.5">
-            <div class="px-2.5 py-1.5 flex items-center justify-between border-b border-light-linha dark:border-dark-linha mb-1">
-              <span data-design-text-token="label-sm" class="text-label-sm uppercase text-light-acao-tinta dark:text-dark-acao-tinta font-semibold">Captura rápida</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">James</span>
-            </div>
-            <a href="financas/nova-transacao.html" role="menuitem" class="h-9 px-2.5 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-light-tinta dark:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
-              <span data-design-text-token="body-md" class="text-body-md">Nova transação</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Finanças</span>
-            </a>
-            <a href="acertos/index.html" role="menuitem" class="h-9 px-2.5 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-light-tinta dark:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
-              <span data-design-text-token="body-md" class="text-body-md">Novo acerto</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Rateio</span>
-            </a>
-            <a href="registros/nova-entrada.html" role="menuitem" class="h-9 px-2.5 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-light-tinta dark:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
-              <span data-design-text-token="body-md" class="text-body-md">Nova entrada no Diário</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Markdown</span>
-            </a>
-            <a href="agenda/index.html" role="menuitem" class="h-9 px-2.5 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-light-tinta dark:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
-              <span data-design-text-token="body-md" class="text-body-md">Novo compromisso</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Agenda</span>
-            </a>
-            <a href="rotina/links.html" role="menuitem" class="h-9 px-2.5 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-light-tinta dark:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
-              <span data-design-text-token="body-md" class="text-body-md">Salvar link para ler depois</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Links</span>
-            </a>
-          </div>
-        </div>
       </header>
 
       <!-- Briefing Matinal do James (Início + Push) -->
@@ -1037,19 +1004,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.querySelectorAll('#cmdList .cmd-item').forEach(function (item) {
         item.style.display = item.textContent.toLowerCase().indexOf(q) !== -1 ? 'flex' : 'none';
       });
-    }
-    function toggleNovoMenu() {
-      var m = document.getElementById('novoMenu');
-      var b = document.getElementById('novoMenuBtn');
-      if (!m || !b) return;
-      var open = m.classList.toggle('hidden') === false;
-      b.setAttribute('aria-expanded', String(open));
-    }
-    function closeNovoMenu() {
-      var m = document.getElementById('novoMenu');
-      var b = document.getElementById('novoMenuBtn');
-      if (m) m.classList.add('hidden');
-      if (b) b.setAttribute('aria-expanded', 'false');
     }
     function applyShortcutLabels() {
       var isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
