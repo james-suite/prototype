@@ -1,0 +1,1369 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat — Modo código — James</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/icons/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes floatIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.5px); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-0.8px); }
+    }
+    @keyframes workShake {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes bounceHappy {
+      0%, 100% { transform: translateY(0px); }
+      45% { transform: translateY(-2.5px); }
+    }
+    @keyframes shadowIdle {
+      0%, 100% { transform: scaleX(1); opacity: 0.26; }
+      50% { transform: scaleX(0.92); opacity: 0.18; }
+    }
+    .mascot-float-idle { animation: floatIdle 2.5s ease-in-out infinite; }
+    .mascot-float-slow { animation: floatSlow 3.6s ease-in-out infinite; }
+    .mascot-work { animation: workShake 0.45s ease-in-out infinite; }
+    .mascot-bounce-happy { animation: bounceHappy 0.7s ease-in-out infinite; }
+    .mascot-shadow-idle { transform-origin: 24px 43.5px; animation: shadowIdle 2.5s ease-in-out infinite; }
+
+    /* Warm James Syntax Highlighting — Light Mode (WCAG AA on #fcfbf9 / #f5f4f0) */
+    :root {
+      --syn-bg: #fcfbf9;
+      --syn-header: #f2f1ed;
+      --syn-ln: #767168;
+      --syn-kw: #b84a00;
+      --syn-fn: #8f4700;
+      --syn-type: #0f6178;
+      --syn-str: #1f6b3b;
+      --syn-num: #9c3d12;
+      --syn-cmt: #686259;
+      --syn-var: #252320;
+      --syn-op: #7a4a24;
+      --syn-punc: #57524a;
+      --diff-add-bg: #e6f4ea;
+      --diff-add-fg: #144d26;
+      --diff-add-sign: #1b6e35;
+      --diff-rem-bg: #fce8e6;
+      --diff-rem-fg: #7d1a14;
+      --diff-rem-sign: #b3261e;
+      --term-prompt: #b84a00;
+      --term-cmd: #1c1b19;
+      --term-out: #4a4640;
+      --term-ok: #1b6e35;
+      --term-warn: #8a4f00;
+      --term-err: #b3261e;
+    }
+
+    /* Warm James Syntax Highlighting — Dark Mode (WCAG AA on #171716 / #1e1e1c) */
+    .dark {
+      --syn-bg: #171716;
+      --syn-header: #201f1d;
+      --syn-ln: #8e887e;
+      --syn-kw: #ff9b42;
+      --syn-fn: #ffd089;
+      --syn-type: #78d6e8;
+      --syn-str: #7ee09b;
+      --syn-num: #ffab76;
+      --syn-cmt: #a0988d;
+      --syn-var: #f0ece6;
+      --syn-op: #e8b878;
+      --syn-punc: #bfb8ad;
+      --diff-add-bg: rgba(46, 160, 67, 0.16);
+      --diff-add-fg: #c2f5ce;
+      --diff-add-sign: #6ee787;
+      --diff-rem-bg: rgba(248, 81, 73, 0.16);
+      --diff-rem-fg: #ffd2ce;
+      --diff-rem-sign: #ff8a80;
+      --term-prompt: #ff9b42;
+      --term-cmd: #f4f1eb;
+      --term-out: #c7c0b6;
+      --term-ok: #6ee787;
+      --term-warn: #ffd089;
+      --term-err: #ff8a80;
+    }
+
+    .syn-surface { background-color: var(--syn-bg); }
+    .syn-header { background-color: var(--syn-header); }
+    .syn-ln { color: var(--syn-ln); user-select: none; }
+    .syn-kw { color: var(--syn-kw); font-weight: 600; }
+    .syn-fn { color: var(--syn-fn); font-weight: 500; }
+    .syn-type { color: var(--syn-type); }
+    .syn-str { color: var(--syn-str); }
+    .syn-num { color: var(--syn-num); }
+    .syn-cmt { color: var(--syn-cmt); font-style: italic; }
+    .syn-var { color: var(--syn-var); }
+    .syn-op { color: var(--syn-op); }
+    .syn-punc { color: var(--syn-punc); }
+    .diff-add { background-color: var(--diff-add-bg); color: var(--diff-add-fg); }
+    .diff-add-sign { color: var(--diff-add-sign); font-weight: 700; }
+    .diff-rem { background-color: var(--diff-rem-bg); color: var(--diff-rem-fg); }
+    .diff-rem-sign { color: var(--diff-rem-sign); font-weight: 700; }
+    .term-prompt { color: var(--term-prompt); font-weight: 700; }
+    .term-cmd { color: var(--term-cmd); font-weight: 600; }
+    .term-out { color: var(--term-out); }
+    .term-ok { color: var(--term-ok); font-weight: 600; }
+    .term-warn { color: var(--term-warn); font-weight: 500; }
+    .term-err { color: var(--term-err); font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-float-idle,
+      .mascot-float-slow,
+      .mascot-work,
+      .mascot-bounce-happy,
+      .mascot-shadow-idle {
+        animation: none !important;
+      }
+    }
+  </style>
+  <style data-nav-groups-style>
+    .nav-group-body {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-out;
+    }
+    .nav-group-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+    [data-nav-group][data-collapsed="true"] .nav-group-body {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+    }
+    [data-nav-group][data-collapsed="true"] .nav-group-chevron {
+      transform: rotate(-90deg);
+    }
+    [data-nav-group][data-collapsed="true"][data-has-active="true"] [data-group-active-dot] {
+      opacity: 1;
+    }
+    @media (min-width: 1024px) {
+      [data-rail-wrap]:hover #appSidebarRail .rail-group-sep,
+      [data-rail-wrap].rail-open #appSidebarRail .rail-group-sep {
+        display: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-group-body, .nav-group-chevron {
+        transition: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-sidebar-bg dark:bg-dark-sidebar-bg text-light-tinta dark:text-dark-tinta font-body antialiased">
+  <div class="min-h-[1024px] lg:h-[1024px] lg:overflow-hidden flex flex-col lg:p-2 lg:gap-2" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:h-[1024px]===lg:h-[100dvh]">
+
+    <!-- Mobile Topbar -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-light-sidebar-bg dark:bg-dark-sidebar-bg border-b border-light-linha dark:border-dark-linha">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="toggleMobileNav()" aria-label="Abrir menu" class="w-8 h-8 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-light-tinta dark:text-dark-tinta flex items-center justify-center shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <div class="w-7 h-7 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte text-brand-orange flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt="Mascote James" class="w-full h-full object-contain" style="image-rendering: pixelated;">
+        </div>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-tinta dark:text-dark-tinta">James</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="openCmdPalette()" aria-label="Buscar" class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span data-design-text-token="label-sm" class="text-label-sm">Buscar</span>
+        </button>
+        <button type="button" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema" class="w-8 h-8 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-center transition-colors duration-snappy ease-snappy shrink-0 cursor-pointer">
+          <svg class="w-3.5 h-3.5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          <svg class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden fixed inset-0 z-50 lg:hidden flex">
+      <div class="fixed inset-0 bg-black/45" onclick="toggleMobileNav()"></div>
+      <aside class="relative z-10 w-64 max-w-[85vw] h-full overflow-y-auto flex flex-col bg-light-sidebar-bg dark:bg-dark-sidebar-bg border-r border-light-linha dark:border-dark-linha p-3 gap-3">
+        <div class="flex items-center justify-between px-1 py-0.5">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte text-brand-orange flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true"><img src="../assets/cached-b7fa373141.svg" alt="Mascote James" class="w-full h-full object-contain" style="image-rendering: pixelated;"></div>
+            <span class="font-headline text-label-lg text-light-tinta dark:text-dark-tinta">James</span><span class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">v2.0.0</span>
+          </div>
+          <button type="button" onclick="toggleMobileNav()" aria-label="Fechar menu" class="w-8 h-8 rounded bg-light-rebaixo dark:bg-dark-rebaixo text-light-tinta-2 flex items-center justify-center cursor-pointer">✕</button>
+        </div>
+        <nav aria-label="Menu móvel" class="flex flex-col gap-0.5">
+          <a href="../index.html" aria-current="page" class="h-9 px-2.5 rounded bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="9" rx="2"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="11" width="7" height="10" rx="2"></rect><rect x="3" y="15" width="8" height="6" rx="1.5"></rect></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Início</span>
+            </span>
+          </a>
+          <a href="index.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h10a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 17 17H9l-4.5 3.5V5.5Z"></path><path d="M12 7.5v5M9.5 10h5"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Chat</span>
+            </span>
+          </a>
+          <a href="../financas/index.html" aria-current="page" class="h-9 px-2.5 rounded bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19"></path><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Finanças</span>
+            </span>
+          </a>
+          <a href="../acertos/index.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16l-4-4 4-4M3 12h11M17 8l4 4-4 4M21 12H10"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Acertos</span>
+            </span>
+          </a>
+          <a href="../registros/contatos.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.25"></circle><path d="M3.5 19.5c0-3.1 2.7-5 6-5s6 1.9 6 5"></path><circle cx="17" cy="9.5" r="2.25"></circle><path d="M17.5 14.75c1.9.4 3.25 1.85 3.25 4.25"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Contatos</span>
+            </span>
+          </a>
+          <a href="../agenda/index.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path><path d="m9 14.5 2 2 4-4"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Agenda</span>
+            </span>
+          </a>
+          <a href="../registros/produtos.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.25" fill="currentColor" stroke="none"></circle></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Produtos</span>
+            </span>
+          </a>
+          <a href="../bens/veiculos.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.8-5a2 2 0 0 1 1.9-1.3h6.6a2 2 0 0 1 1.9 1.3L19 13"></path><rect x="3.5" y="13" width="17" height="5" rx="1.5"></rect><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="16.5" cy="18" r="1.5"></circle></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Veículos</span>
+            </span>
+          </a>
+          <a href="../bens/casa.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Casa</span>
+            </span>
+          </a>
+          <a href="../bens/patrimonio.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Patrimônio</span>
+            </span>
+          </a>
+          <a href="../bens/saude.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5.2 5.2 0 0 1 9-4.5A5.2 5.2 0 0 1 21 12c-2 4.5-9 9-9 9Z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Saúde</span>
+            </span>
+          </a>
+          <a href="../bens/casa.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Mídia</span>
+            </span>
+          </a>
+          <a href="../rotina/midia.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16M6 11v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7M9 7V4M12 7V4M15 7V4"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Cozinha</span>
+            </span>
+          </a>
+          <a href="../rotina/cozinha.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Viagens</span>
+            </span>
+          </a>
+          <a href="../rotina/viagens.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Links</span>
+            </span>
+          </a>
+          <a href="../registros/diario.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Diário</span>
+            </span>
+          </a>
+          <a href="../registros/documentos.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Documentos</span>
+            </span>
+          </a>
+          <a href="../registros/lugares.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5a6 6 0 1 1 12 0C18 15.7 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2"></circle></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Lugares</span>
+            </span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-3 border-t border-light-linha dark:border-dark-linha flex flex-col gap-0.5">
+          <a href="../sistema/notificacoes.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4.5 2 6.5 2 6.5H4.5s2-2 2-6.5Z"></path><path d="M10 19.5a2.2 2.2 0 0 0 4 0"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Notificações</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-xs bg-erro-solido text-white whitespace-nowrap shrink-0"><span data-design-text-token="label-sm" class="text-label-sm tabular-nums">3</span></span>
+          </a>
+          <a href="../sistema/auditoria.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"></path><path d="M14.5 3.5V8H19"></path><path d="M8.5 13h7M8.5 16.5h4.5"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Auditoria</span>
+            </span>
+          </a>
+        <div class="relative mt-1" data-user-menu>
+          <button type="button" onclick="toggleUserMenu(this)" aria-expanded="false" aria-haspopup="menu" class="w-full flex items-center gap-2.5 px-2 py-1.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta transition-colors duration-snappy ease-snappy cursor-pointer">
+            <span class="w-6 h-6 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta dark:text-dark-tinta flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="text-label-sm">UL</span>
+            </span>
+            <span data-design-text-token="body-md" class="text-body-md flex-1 text-left truncate">Usuário Local</span>
+            <svg class="w-3.5 h-3.5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+          </button>
+          <div role="menu" class="user-menu-popover hidden absolute bottom-full left-0 right-0 mb-1.5 bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte rounded-md p-1.5 shadow-lg z-30 flex flex-col gap-0.5">
+            <a role="menuitem" href="../sistema/configuracoes.html#perfil" class="h-8 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md transition-colors duration-snappy ease-snappy"><span>Perfil</span></a>
+            <a role="menuitem" href="../sistema/configuracoes.html" class="h-8 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md transition-colors duration-snappy ease-snappy"><span>Configurações</span></a>
+            <a role="menuitem" href="../sistema/configuracoes.html#dados" class="h-8 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md transition-colors duration-snappy ease-snappy"><span>Portabilidade/backup</span></a>
+            <a role="menuitem" href="../onboarding/acesso.html" class="h-8 px-2.5 rounded text-light-erro dark:text-dark-erro hover:bg-light-erro-suave dark:hover:bg-dark-erro-suave flex items-center gap-2 text-body-md transition-colors duration-snappy ease-snappy"><span>Sair</span></a>
+          </div>
+        </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Desktop Fixed Top Header -->
+    <header id="desktopTopHeader" class="hidden lg:flex items-center justify-between gap-4 h-12 px-3 bg-light-sidebar-bg dark:bg-dark-sidebar-bg shrink-0 z-30">
+      <!-- Brand -->
+      <a href="../index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <div class="w-7 h-7 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt="Mascote James" class="w-full h-full object-contain" style="image-rendering: pixelated;">
+        </div>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">v2.0.0</span>
+        <span class="w-2 h-2 rounded-full bg-light-ok dark:bg-dark-ok shrink-0" title="Ollama online"></span>
+      </a>
+
+      <!-- Global Search -->
+      <button type="button" onclick="openCmdPalette()" title="Busca global (Ctrl+K)" class="flex-1 max-w-md h-8 px-3 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha hover:border-light-acao-tinta dark:hover:border-dark-acao-tinta text-light-tinta-2 dark:text-dark-tinta-2 flex items-center justify-between gap-2 transition-colors duration-snappy cursor-pointer">
+        <span class="flex items-center gap-2 min-w-0">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span data-design-text-token="body-md" class="text-body-md truncate">Busca global...</span>
+        </span>
+        <span data-shortcut-k data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 shrink-0">Ctrl+K</span>
+      </button>
+
+      <!-- Right Actions: + Novo, Notificações, Tema, Perfil -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- + Novo Dropdown -->
+        <div class="relative" data-novo-menu>
+          <button type="button" onclick="toggleNovoMenu(this)" aria-expanded="false" aria-haspopup="menu" class="h-8 px-3 rounded-sm bg-light-acao dark:bg-dark-acao hover:bg-light-acao-hover text-light-acao-texto dark:text-dark-acao-texto text-label-sm font-semibold inline-flex items-center gap-1.5 transition-colors duration-snappy cursor-pointer">
+            <span>+ Novo</span>
+            <svg class="w-3.5 h-3.5 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div role="menu" class="novo-menu-popover hidden absolute right-0 top-full mt-1.5 w-52 bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte rounded-md p-1.5 shadow-lg z-50 flex flex-col gap-0.5">
+            <a role="menuitem" href="../financas/nova-transacao.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Nova transação</a>
+            <a role="menuitem" href="../agenda/novo-compromisso.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Novo compromisso</a>
+            <a role="menuitem" href="../acertos/novo.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Novo acerto</a>
+            <a role="menuitem" href="../agenda/nova-tarefa.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Nova tarefa</a>
+            <a role="menuitem" href="../registros/nova-entrada.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Nova entrada no Diário</a>
+            <a role="menuitem" href="../rotina/links.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Salvar link</a>
+          </div>
+        </div>
+
+        <!-- Notificações -->
+        <a href="../sistema/notificacoes.html" title="Notificações" aria-label="Notificações (3)" class="relative h-8 w-8 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha hover:border-light-linha-forte text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-center transition-colors duration-snappy">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4.5 2 6.5 2 6.5H4.5s2-2 2-6.5Z"></path><path d="M10 19.5a2.2 2.2 0 0 0 4 0"></path></svg>
+          <span class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-xs bg-erro-solido text-white font-mono text-[10px] leading-4 text-center tabular-nums">3</span>
+        </a>
+
+        <!-- Tema -->
+        <button type="button" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema" class="w-8 h-8 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta hover:border-light-linha-forte flex items-center justify-center transition-colors duration-snappy cursor-pointer shrink-0">
+          <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+
+        <!-- Perfil / Usuário -->
+        <div class="relative" data-user-menu>
+          <button type="button" onclick="toggleUserMenu(this)" aria-expanded="false" aria-haspopup="menu" class="h-8 px-2 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha hover:border-light-linha-forte text-light-tinta dark:text-dark-tinta flex items-center gap-2 transition-colors duration-snappy cursor-pointer">
+            <span class="w-5 h-5 rounded-xs bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta text-label-sm font-semibold flex items-center justify-center shrink-0">UL</span>
+            <span class="text-label-sm font-medium hidden xl:inline">Usuário Local</span>
+            <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div role="menu" class="user-menu-popover hidden absolute right-0 top-full mt-1.5 w-52 bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte rounded-md p-1.5 shadow-lg z-50 flex flex-col gap-0.5">
+            <a role="menuitem" href="../sistema/configuracoes.html#perfil" class="h-8 px-2.5 rounded-sm text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md">Perfil</a>
+            <a role="menuitem" href="../sistema/configuracoes.html" class="h-8 px-2.5 rounded-sm text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md">Configurações</a>
+            <a role="menuitem" href="../sistema/configuracoes.html#dados" class="h-8 px-2.5 rounded-sm text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md">Portabilidade/backup</a>
+            <a role="menuitem" href="../onboarding/acesso.html" class="h-8 px-2.5 rounded-sm text-light-erro dark:text-dark-erro hover:bg-light-erro-suave dark:hover:bg-dark-erro-suave flex items-center gap-2 text-body-md">Sair</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Desktop Shell Body -->
+    <div class="flex-1 min-h-0 flex flex-col lg:flex-row lg:gap-2 relative">
+    <!-- Full Sidebar (Shallow / No-Subnav Modules) -->
+    <aside id="appSidebarFull" class="hidden lg:flex lg:w-sidebar-width shrink-0 lg:h-full lg:overflow-hidden flex-col bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-2 gap-1.5">
+      <nav aria-label="Navegação principal" class="flex-1 min-h-0 overflow-hidden flex flex-col gap-px">
+          <a href="../index.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="9" rx="2"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="11" width="7" height="10" rx="2"></rect><rect x="3" y="15" width="8" height="6" rx="1.5"></rect></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Início</span>
+          </a>
+          <a href="../hoje/index.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Hoje</span>
+          </a>
+          <a href="index.html" aria-current="page" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h10a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 17 17H9l-4.5 3.5V5.5Z"></path><path d="M12 7.5v5M9.5 10h5"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Chat</span>
+          </a>
+        <div data-nav-group="dinheiro" data-collapsed="false" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="true" class="nav-group-header w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Dinheiro</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../financas/index.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19"></path><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Finanças</span>
+          </a>
+          <a href="../acertos/index.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16l-4-4 4-4M3 12h11M17 8l4 4-4 4M21 12H10"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Acertos</span>
+          </a>
+          <a href="../registros/produtos.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.25" fill="currentColor" stroke="none"></circle></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Produtos</span>
+          </a>
+          <a href="../bens/patrimonio.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Patrimônio</span>
+          </a>
+          </div></div>
+        </div>
+        <div data-nav-group="organizacao" data-collapsed="false" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="true" class="nav-group-header w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Organização</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../agenda/index.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path><path d="m9 14.5 2 2 4-4"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Agenda</span>
+          </a>
+          <a href="../registros/contatos.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.25"></circle><path d="M3.5 19.5c0-3.1 2.7-5 6-5s6 1.9 6 5"></path><circle cx="17" cy="9.5" r="2.25"></circle><path d="M17.5 14.75c1.9.4 3.25 1.85 3.25 4.25"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Contatos</span>
+          </a>
+          <a href="../rotina/viagens.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Viagens</span>
+          </a>
+          <a href="../registros/lugares.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5a6 6 0 1 1 12 0C18 15.7 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2"></circle></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Lugares</span>
+          </a>
+          <a href="../rotina/links.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Links</span>
+          </a>
+          </div></div>
+        </div>
+        <div data-nav-group="memoria" data-collapsed="true" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="false" class="nav-group-header w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Memória</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../registros/diario.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Diário</span>
+          </a>
+          <a href="../registros/documentos.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Documentos</span>
+          </a>
+          <a href="../rotina/midia.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m10 9 5 3-5 3V9z"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Mídia</span>
+          </a>
+          </div></div>
+        </div>
+        <div data-nav-group="bens-saude" data-collapsed="false" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="true" class="nav-group-header w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Bens e saúde</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../bens/veiculos.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.8-5a2 2 0 0 1 1.9-1.3h6.6a2 2 0 0 1 1.9 1.3L19 13"></path><rect x="3.5" y="13" width="17" height="5" rx="1.5"></rect><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="16.5" cy="18" r="1.5"></circle></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Veículos</span>
+          </a>
+          <a href="../bens/casa.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Casa</span>
+          </a>
+          <a href="../rotina/cozinha.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Cozinha</span>
+          </a>
+          <a href="../bens/saude.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Saúde</span>
+          </a>
+          </div></div>
+        </div>
+      </nav>
+      <div class="pt-2 border-t border-light-linha dark:border-dark-linha flex flex-col gap-0.5 shrink-0">
+        <div data-nav-group="sistema" data-collapsed="false" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="true" class="nav-group-header w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Sistema</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../sistema/auditoria.html" class="h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"></path><path d="M14.5 3.5V8H19"></path><path d="M8.5 13h7M8.5 16.5h4.5"></path></svg>
+            <span data-design-text-token="body-md" class="text-body-md truncate">Auditoria</span>
+          </a>
+          </div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 min-h-0 m-2 lg:m-0 rounded-lg border border-light-linha dark:border-dark-linha bg-light-fundo dark:bg-dark-fundo p-6 flex flex-col gap-gutter-md lg:overflow-y-auto" style="background-image: radial-gradient(rgba(118, 110, 100, 0.22) 1px, transparent 1px); background-size: 22px 22px;">
+      <!-- Sub-navegação por Abas -->
+      <nav aria-label="Sub-navegação do módulo" data-module-tabs class="flex flex-wrap items-center gap-1.5 pb-2 border-b border-light-linha dark:border-dark-linha shrink-0">
+        <a href="index.html" class="h-8 px-3 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-light-tinta-2 dark:text-dark-tinta-2 text-label-sm font-medium inline-flex items-center gap-1.5 transition-colors duration-snappy"><span>Conversa</span><span class="px-1.5 py-0.5 rounded-xs bg-light-rebaixo dark:bg-dark-rebaixo font-mono text-mono-sm tabular-nums">3</span></a>
+        <a href="modo-codigo.html" aria-current="page" class="h-8 px-3 rounded-sm bg-light-acao-suave dark:bg-dark-acao-suave border border-light-acao-tinta dark:border-dark-acao-tinta text-light-acao-tinta dark:text-dark-acao-tinta text-label-sm font-semibold inline-flex items-center gap-1.5 transition-colors duration-snappy"><span>Modo código</span></a>
+      </nav>
+
+<header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">Assistente · <strong class="font-medium text-light-tinta-2 dark:text-dark-tinta-2">Workspace local</strong></p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tinta dark:text-dark-tinta">Chat · Modo código</h1>
+        </div>
+        <span data-component-id="badge-info" data-component-type="badge" data-component-variant="info" class="inline-flex items-center h-6 px-2.5 rounded-sm bg-light-info-suave dark:bg-dark-info-suave text-light-info dark:text-dark-info whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-sm" class="text-label-sm">Sandbox local ativa</span>
+        </span>
+      </header>
+
+      <div class="flex flex-col xl:flex-row gap-gutter-md items-start">
+        <!-- Collapsible Left Sidebar: Arquivos -->
+        <aside id="filesPanel" aria-label="Arquivos do projeto" class="w-full xl:w-56 shrink-0 bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-linha dark:border-dark-linha">
+            <div class="files-expanded flex items-center gap-2 min-w-0">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase text-light-tinta-2 dark:text-dark-tinta-2 truncate">Arquivos</span>
+              <span class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3 truncate">james-erp</span>
+            </div>
+            <button type="button" id="filesToggleBtn" onclick="toggleFilesPanel()" aria-expanded="true" aria-label="Recolher Arquivos" title="Recolher Arquivos" class="w-7 h-7 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-center shrink-0 cursor-pointer">
+              <svg id="filesChevron" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+          </div>
+          <ul class="files-expanded flex flex-col gap-0.5 font-mono text-mono-sm">
+            <li class="px-2 py-1 text-light-tinta-3 dark:text-dark-tinta-3">▾ src/</li>
+            <li class="pl-5 pr-2 py-1.5 rounded bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold truncate">conciliador_nfce.py</li>
+            <li class="pl-5 pr-2 py-1.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo truncate">rateio_acertos.py</li>
+            <li class="pl-5 pr-2 py-1.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo truncate">schema_sqlite.sql</li>
+            <li class="px-2 py-1 text-light-tinta-3 dark:text-dark-tinta-3 mt-1">▾ tests/</li>
+            <li class="pl-5 pr-2 py-1.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo truncate">test_conciliador.py</li>
+          </ul>
+        </aside>
+
+        <!-- Center: Editor + Diff + Terminal -->
+        <div class="flex-1 min-w-0 w-full flex flex-col gap-gutter-md">
+          <!-- Editor (Full Syntax Highlighting, Light & Dark) -->
+          <section aria-label="Editor de código" class="syn-surface border border-light-linha dark:border-dark-linha rounded-lg overflow-hidden">
+            <div class="syn-header flex items-center justify-between px-4 py-2.5 border-b border-light-linha dark:border-dark-linha">
+              <span class="font-mono text-mono-sm font-semibold text-light-tinta dark:text-dark-tinta">src/conciliador_nfce.py</span>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center h-6 px-2 rounded-xs bg-light-rebaixo dark:bg-dark-rebaixo text-light-tinta-2 dark:text-dark-tinta-2 font-mono text-mono-sm">Python 3.12</span>
+                <button type="button" onclick="triggerCodeRun()" class="inline-flex items-center gap-1.5 h-7 px-3 rounded-sm bg-brand-orange text-light-acao-texto font-semibold text-label-sm cursor-pointer">Executar</button>
+              </div>
+            </div>
+            <pre class="p-4 font-mono text-mono-sm leading-relaxed overflow-x-auto"><code><span class="syn-ln"> 1  </span><span class="syn-cmt"># Concilia itens da NFC-e e calcula rateio 50/50</span>
+<span class="syn-ln"> 2  </span><span class="syn-kw">def</span> <span class="syn-fn">conciliar_cupom</span><span class="syn-punc">(</span><span class="syn-var">itens</span><span class="syn-punc">:</span> <span class="syn-type">list</span><span class="syn-punc">[</span><span class="syn-type">dict</span><span class="syn-punc">],</span> <span class="syn-var">conta_id</span><span class="syn-punc">:</span> <span class="syn-type">str</span> <span class="syn-op">=</span> <span class="syn-str">&#34;banco_beta&#34;</span><span class="syn-punc">)</span> <span class="syn-op">-&gt;</span> <span class="syn-type">dict</span><span class="syn-punc">:</span>
+<span class="syn-ln"> 3  </span>    <span class="syn-var">total</span> <span class="syn-op">=</span> <span class="syn-fn">sum</span><span class="syn-punc">(</span>
+<span class="syn-ln"> 4  </span>        <span class="syn-fn">round</span><span class="syn-punc">(</span><span class="syn-var">i</span><span class="syn-punc">[</span><span class="syn-str">&#34;qtd&#34;</span><span class="syn-punc">]</span> <span class="syn-op">*</span> <span class="syn-var">i</span><span class="syn-punc">[</span><span class="syn-str">&#34;unitario&#34;</span><span class="syn-punc">]</span> <span class="syn-op">-</span> <span class="syn-var">i</span><span class="syn-punc">.</span><span class="syn-fn">get</span><span class="syn-punc">(</span><span class="syn-str">&#34;desconto&#34;</span><span class="syn-punc">,</span> <span class="syn-num">0.0</span><span class="syn-punc">),</span> <span class="syn-num">2</span><span class="syn-punc">)</span>
+<span class="syn-ln"> 5  </span>        <span class="syn-kw">for</span> <span class="syn-var">i</span> <span class="syn-kw">in</span> <span class="syn-var">itens</span>
+<span class="syn-ln"> 6  </span>    <span class="syn-punc">)</span>
+<span class="syn-ln"> 7  </span>    <span class="syn-var">rateio</span> <span class="syn-op">=</span> <span class="syn-fn">round</span><span class="syn-punc">(</span><span class="syn-var">total</span> <span class="syn-op">/</span> <span class="syn-num">2</span><span class="syn-punc">,</span> <span class="syn-num">2</span><span class="syn-punc">)</span>
+<span class="syn-ln"> 8  </span>    <span class="syn-kw">return</span> <span class="syn-punc">{</span>
+<span class="syn-ln"> 9  </span>        <span class="syn-str">&#34;conta&#34;</span><span class="syn-punc">:</span> <span class="syn-var">conta_id</span><span class="syn-punc">,</span>
+<span class="syn-ln">10  </span>        <span class="syn-str">&#34;total&#34;</span><span class="syn-punc">:</span> <span class="syn-var">total</span><span class="syn-punc">,</span>
+<span class="syn-ln">11  </span>        <span class="syn-str">&#34;acerto_contato_alpha&#34;</span><span class="syn-punc">:</span> <span class="syn-var">rateio</span><span class="syn-punc">,</span>
+<span class="syn-ln">12  </span>        <span class="syn-str">&#34;status&#34;</span><span class="syn-punc">:</span> <span class="syn-str">&#34;pronto_para_aprovar&#34;</span><span class="syn-punc">,</span>
+<span class="syn-ln">13  </span>    <span class="syn-punc">}</span></code></pre>
+          </section>
+
+          <!-- Diff (Added in green, Removed in red, Light & Dark) -->
+          <section aria-label="Diff de alterações" class="syn-surface border border-light-linha dark:border-dark-linha rounded-lg overflow-hidden">
+            <div class="syn-header flex items-center justify-between px-4 py-2 border-b border-light-linha dark:border-dark-linha">
+              <span class="font-mono text-mono-sm text-light-tinta dark:text-dark-tinta">Diff · <span class="syn-cmt">@@ -3,2 +3,4 @@ conciliar_cupom</span></span>
+              <div class="flex items-center gap-1.5 font-mono text-mono-sm">
+                <span class="px-1.5 py-0.5 rounded-xs diff-add">+2</span>
+                <span class="px-1.5 py-0.5 rounded-xs diff-rem">-1</span>
+              </div>
+            </div>
+            <pre class="py-2 font-mono text-mono-sm leading-relaxed overflow-x-auto"><code><span class="block px-4 diff-rem"><span class="diff-rem-sign">- </span>    total = sum(round(i[&#34;qtd&#34;] * i[&#34;unitario&#34;], 2) for i in itens)</span><span class="block px-4 diff-add"><span class="diff-add-sign">+ </span>    total = sum(</span><span class="block px-4 diff-add"><span class="diff-add-sign">+ </span>        round(i[&#34;qtd&#34;] * i[&#34;unitario&#34;] - i.get(&#34;desconto&#34;, 0.0), 2) for i in itens</span><span class="block px-4 diff-add"><span class="diff-add-sign">+ </span>    )</span></code></pre>
+          </section>
+
+          <!-- Terminal (Prompt, Command, Output, Success, Warning, Error) -->
+          <section aria-label="Terminal de execução" class="syn-surface border border-light-linha dark:border-dark-linha rounded-lg overflow-hidden">
+            <div class="syn-header flex items-center justify-between px-4 py-2 border-b border-light-linha dark:border-dark-linha">
+              <span class="font-mono text-mono-sm font-semibold text-light-tinta dark:text-dark-tinta">Terminal · pytest -q</span>
+              <span class="inline-flex items-center h-5 px-2 rounded-xs bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok font-mono text-mono-sm">4 ok · 1 aviso</span>
+            </div>
+            <pre class="p-3.5 font-mono text-mono-sm leading-relaxed overflow-x-auto"><code><span class="term-prompt">$</span> <span class="term-cmd">python3 -m pytest tests/test_conciliador.py</span>
+<span class="term-out">Coletando 4 testes em tests/test_conciliador.py...</span>
+<span class="term-warn">AVISO: item &#34;Café 500g&#34; sem campo &#34;desconto&#34; explícito — aplicado fallback 0.0</span>
+<span class="term-err">ERRO SIMULADO (caso negativo): desconto &gt; subtotal rejeitado com ValueError (capturado)</span>
+<span class="term-ok">....                                                                     [100%]</span>
+<span class="term-ok">4 passed in 0.14s — total conciliado: R$ 170,00 (rateio R$ 85,00)</span></code></pre>
+          </section>
+        </div>
+
+        <!-- Right column on desktop: Living Mascot + Prompt -->
+        <aside aria-label="Presença e comando do assistente" class="w-full xl:w-72 shrink-0 flex flex-col gap-gutter-md">
+          <section aria-label="James" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col items-center justify-center gap-2.5 text-center">
+            <div class="w-32 h-32 p-2 rounded-lg bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center overflow-hidden">
+              <img id="jamesHeroMascot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAEgCAYAAAAUg66AAAAABHNCSVQICAgIfAhkiAAAAL56VFh0UmF3IHByb2ZpbGUgdHlwZSBBUFAxAAAYlX1PQQ4CIQy884p9wtCWAs8hZjWbGDX7/4NFQJdEnYa2DC3Tust6W/fttDz2+3m7rm6pIMBJlkwFQEIDA57gazTf0CN7y6wJsd+pRc0pQg51BROCVSirj3ZaQ3W5/SNDlsnM/ij4po065EGDRsY/+DDzpYz3IrWIOp/G3mP9yMxi0zIn9UoqnFWNqRmMxX8bQ7x06bNfIM6cOjfv7d99BvcE6TJWBYEP+rAAAAZrSURBVHic7d0xaF1VHMfxF6sdhGYJCKJrkELEQVA6WYhQyB7I3Kl7cXTq3D2TcyGbQ6DQB9nEooO0GEpW8wJClgodKqUOduhwT9vzem5+7977+YyPy+vV9/Ll8P6cc2czAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgfa2lb4CM7e3rL9P38Lr5/Mh3cYI+SN8AMF0CBMQIEBAjQECMAAExH6ZvgH6Vpl13tx51Xr+5canz9Y+/+bbq33328NfO10/OX3S+fnvWfZ+mY+NmBQTECBAQI0BAjAABMQIExJiCvWJv1JuVplqtHB8/6fX9fb6ryQoIiBEgIEaAgBgBAmIECIgxBXuLBz9cqbq+dlq0ud+994qL8fN3f1ZdX7sn7rObv1VdPzVWQECMAAExAgTECBAQI0BAzOSmYLUnBD572O+U6nD3eefrtx/X7V2a2t6i2r1dpc93Nqv7fGunnIe7hRMgC5/v1D5HKyAgRoCAGAECYgQIiBEgIGZyU7ChKE1tdg4ud75emgoVTxrc6n659NyulNr/rtJUcdX0fQLkUFgBATECBMQIEBAjQECMAAExpmBLWrVpUe1UpTRNWzV9T4tafY6bG062XIYVEBAjQECMAAExAgTECBAQYwr2Fqs27WI1+Z4sxwoIiBEgIEaAgBgBAmIECIgxBXuldm9Uq5P3hrInayh8jsNiBQTECBAQI0BAjAABMQIExKylb2DVVT9vC16zWJz5G3sDKyAgRoCAGAECYgQIiBEgIGbwv9CXplStmHbxPq5e/aLX95/Pjwb9N2wFBMQIEBAjQECMAAExAgTEDOYX9NK06+7Wo87rNzcu9Xo/tc+BcmLesNSelJj6vt1+/GXn60OZjlkBATECBMQIEBAjQECMAAExngs2MCe36qZvtTb3e57mDPz+V83Q9ypaAQExAgTECBAQI0BAjAABMaZgI/HvzQdV13/00/c93clyhn7/LMcKCIgRICBGgIAYAQJiBAiIGe0UrPbEQngfvm/LsQICYgQIiBEgIEaAgBgBAmJGOwUbq+KJf/s3Kt8pc3Lg0O+ftqyAgBgBAmIECIgRICBGgICYtfQNvKvt7esvu15v9VykO9fOmrxPrR9/+TTy7/K/sX7ui8XZIP62rYCAGAECYgQIiBEgIEaAgJjB7AWbz4+a/KpfmqbNZnXTkK8/32hwN6S1+hx//+u8yfsMZXrVihUQECNAQIwAATECBMQIEBAjQECMAAExAgTECBAQI0BAjAABMYPZC9Y3JxNO087B5Ubv5PuzDCsgIEaAgBgBAmIECIgRICBmUqevJfX9XDPamtrJhClWQECMAAExAgTECBAQI0BAjL1gK+rOtbrnlO199UnV9Zv7l6qu79vJrRdV19/74++q6+31W01WQECMAAExAgTECBAQI0BAjCnYRJWmTn1Px2qnXYybFRAQI0BAjAABMQIExAgQEOPUtwvS94mIfU+Xavde1e5Nq9X3tM6JiBfDCgiIESAgRoCAGAECYgQIiPFLf1hpOnZ6uqh6n3s3zquu3zm4XHV93w53n1ddv3d/o+r6p0//6XzdtCvLCgiIESAgRoCAGAECYgQIiJnciYilqVMr8/lRZKpSOxVaX+/pRpa0dz99B+9mrN+fFCsgIEaAgBgBAmIECIgRICBmtFOwVnusSkp7i5imVt+r0vd2rNMxKyAgRoCAGAECYgQIiBEgIGa0UzAYolbPiRsKKyAgRoCAGAECYgQIiBEgIEaAgBgBAmIECIgRICBGgIAYAQJiBAiIESAgRoCAGAECYgQIiBEgIGa0JyKWnqNUeu7S1E6io61Wz4lbLM5G+fyvEisgIEaAgBgBAmIECIgRICBmUr+4D4lpXVtTmy4NhRUQECNAQIwAATECBMQIEBAz2r1gY7W+fqXJ+5T2LvU9LSpN905PF03ev9WeLC6GFRAQI0BAjAABMQIExAgQECNAQIwAATECBMQIEBAjQECMAAExAgTECBAQI0BAjAABMQIExAgQECNAQIwAATECBMQIEBAjQECMAAExngsWVnpO1vHxk4u+lai+n+dV+v88nx/1+hw03swKCIgRICBGgIAYAQJiBAiIMQVjEqY2VRwKKyAgRoCAGAECYgQIiBEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAe/QfPtTdWwClX4AAAAABJRU5ErkJggg==" alt="Mascote James trabalhando no modo código" class="w-full h-full object-contain select-none" style="image-rendering: pixelated;">
+            </div>
+            <div class="flex flex-col items-center gap-0.5">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-tinta dark:text-dark-tinta">James</span>
+              <span id="jamesAutoStatus" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Trabalhando · pronto na sandbox local</span>
+            </div>
+          </section>
+
+          <form onsubmit="triggerCodeApply(event)" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-2.5">
+            <label for="codePromptInput" data-design-text-token="label-sm" class="text-label-sm text-light-tinta-2 dark:text-dark-tinta-2">Instrução para o James</label>
+            <textarea id="codePromptInput" rows="3" onfocus="onUserListening()" oninput="onUserListening()" onblur="onUserIdle()" aria-label="Prompt de código para o James" class="w-full p-2.5 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta resize-none focus:outline-none">Adicione validação de desconto por item na NFC-e antes do rateio</textarea>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" id="micToggleBtn" onclick="toggleMicListening()" aria-label="Ditar instrução por voz" aria-pressed="false" class="w-9 h-9 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-center shrink-0 transition-colors duration-snappy ease-snappy cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"></path></svg>
+              </button>
+              <button type="submit" class="flex-1 h-9 px-4 rounded bg-light-acao dark:bg-dark-acao text-light-acao-texto dark:text-dark-acao-texto text-label-lg hover:bg-light-acao-hover cursor-pointer">Aplicar</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+
+    </main>
+    </div>
+  </div>
+<script data-stitch-original-script="f98724fa241838c6===../working_8741b8.gif/screen.gif|||932cdae6c5a9ff67===../listening_47983d.gif/screen.gif|||6ef5e2a7f2bc1881===../thinking_412a66.gif/screen.gif|||f98724fa241838c6===../working_8741b8.gif/screen.gif|||1e664531010cd722===../speaking_b05f77.gif/screen.gif|||81ad127c305f0bb0===../mascote_crop_fdc663.png/screen.png">
+    function setTheme(mode) {
+      var html = document.documentElement;
+      if (mode === 'dark') { html.classList.add('dark'); } else { html.classList.remove('dark'); }
+      try { localStorage.setItem('james_tema', mode); } catch (e) {}
+      try { window.name = 'james_tema=' + mode; } catch (e) {}
+    }
+    function toggleTheme() {
+      setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    }
+    function toggleMobileNav() {
+      var d = document.getElementById('mobileNavDrawer');
+      if (d) d.classList.toggle('hidden');
+    }
+    function openCmdPalette() {
+      var el = document.getElementById('cmdPalette');
+      if (!el) return;
+      el.classList.remove('hidden');
+      var inp = document.getElementById('cmdInput');
+      if (inp) { inp.value = ''; filterCmdPalette(); inp.focus(); }
+    }
+    function closeCmdPalette() {
+      var el = document.getElementById('cmdPalette');
+      if (el) el.classList.add('hidden');
+    }
+    function filterCmdPalette() {
+      var inp = document.getElementById('cmdInput');
+      var q = inp ? inp.value.toLowerCase().trim() : '';
+      document.querySelectorAll('#cmdList .cmd-item').forEach(function (item) {
+        item.style.display = item.textContent.toLowerCase().indexOf(q) !== -1 ? 'flex' : 'none';
+      });
+    }
+    function applyShortcutLabels() {
+      var isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+      var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      document.querySelectorAll('[data-shortcut-k]').forEach(function (el) {
+        if (isTouch) { el.classList.add('hidden'); }
+        else { el.textContent = isMac ? '⌘K' : 'Ctrl+K'; }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdPalette();
+      } else if (e.key === 'Escape') {
+        closeCmdPalette();
+      }
+    });
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('james_tema'); } catch (e) {}
+      if (!saved) {
+        try {
+          if (window.name && window.name.indexOf('james_tema=') === 0) {
+            saved = window.name.split('=')[1];
+          }
+        } catch (e) {}
+      }
+      if (saved === 'dark') { setTheme('dark'); }
+      applyShortcutLabels();
+    })();
+    var autoJamesState = 'idle';
+    var autoTick = 0;
+    var micActive = false;
+    var autoTimer = null;
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function rPx(x, y, w, h, fill, op) {
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (op ? ' opacity="' + op + '"' : '') + ' />';
+    }
+
+    function buildDualOrangeEyes(eyeMode, t, bloomStage, state) {
+      var s = '';
+      var glowPulse = (t % 8 < 4);
+      var coreColor = glowPulse ? '#f0e4d2' : '#ffb84d';
+      var midColor = '#f58216';
+      var haloColor = '#9d5300';
+      if (bloomStage === 1) {
+        s += rPx(19, 17, 3, 2, midColor, '0.85') + rPx(20, 17, 1, 1, coreColor, '0.9');
+        s += rPx(26, 17, 3, 2, midColor, '0.85') + rPx(27, 17, 1, 1, coreColor, '0.9');
+        return s;
+      }
+      if (eyeMode === 'closed') return rPx(18, 17, 4, 1, haloColor) + rPx(26, 17, 4, 1, haloColor);
+      if (eyeMode === 'half') {
+        return rPx(18, 17, 4, 2, midColor) + rPx(19, 17, 2, 1, coreColor) + rPx(26, 17, 4, 2, midColor) + rPx(27, 17, 2, 1, coreColor);
+      }
+      if (eyeMode === 'focused') {
+        return rPx(18, 15, 4, 3, midColor) + rPx(19, 16, 2, 2, '#f0e4d2') + rPx(26, 15, 4, 3, midColor) + rPx(27, 16, 2, 2, '#f0e4d2');
+      }
+      var dx = 0, dy = 0;
+      if (eyeMode === 'left') dx = -1;
+      else if (eyeMode === 'right') dx = 1;
+      else if (eyeMode === 'up-right') { dx = 1; dy = -1; }
+      var lx = 18 + dx, rx = 26 + dx, ey = 15 + dy;
+      s += rPx(lx, ey, 4, 4, haloColor, '0.55') + rPx(lx + 1, ey, 2, 4, midColor) + rPx(lx, ey + 1, 4, 2, midColor) + rPx(lx + 1, ey + 1, 2, 2, coreColor);
+      s += rPx(rx, ey, 4, 4, haloColor, '0.55') + rPx(rx + 1, ey, 2, 4, midColor) + rPx(rx, ey + 1, 4, 2, midColor) + rPx(rx + 1, ey + 1, 2, 2, coreColor);
+      if (state === 'speaking') {
+        var mf = t % 4;
+        if (mf === 0) s += rPx(22, 21, 4, 1, '#f58216');
+        else if (mf === 1 || mf === 3) s += rPx(21, 20, 6, 2, '#f58216') + rPx(22, 20, 4, 1, '#f0e4d2');
+        else s += rPx(21, 20, 6, 3, '#f58216') + rPx(22, 21, 4, 1, '#f0e4d2');
+      }
+      return s;
+    }
+
+    function buildPetalHead(bloomStage, eyeMode, t, state) {
+      var s = '';
+      if (bloomStage === 0) {
+        s += rPx(23, 5, 2, 1, '#171716') + rPx(18, 6, 3, 1, '#171716') + rPx(22, 6, 4, 2, '#171716') + rPx(27, 6, 3, 1, '#171716');
+        s += rPx(16, 7, 16, 2, '#171716') + rPx(14, 9, 20, 3, '#171716') + rPx(12, 12, 24, 9, '#171716') + rPx(13, 21, 22, 3, '#171716');
+        s += rPx(13, 13, 22, 10, '#9d5300') + rPx(16, 23, 16, 2, '#9d5300');
+        s += rPx(17, 7, 3, 2, '#f58216') + rPx(15, 9, 5, 4, '#f58216') + rPx(13, 12, 6, 9, '#d06f13') + rPx(14, 13, 4, 6, '#f58216');
+        s += rPx(28, 7, 3, 2, '#f58216') + rPx(28, 9, 5, 4, '#f58216') + rPx(29, 12, 6, 9, '#d06f13') + rPx(30, 13, 4, 6, '#f58216');
+        s += rPx(23, 6, 2, 2, '#f58216') + rPx(22, 8, 4, 3, '#f58216') + rPx(20, 10, 8, 12, '#f58216');
+        return s;
+      }
+      if (bloomStage === 1) {
+        s += rPx(22, 5, 4, 1, '#171716') + rPx(15, 6, 5, 2, '#171716') + rPx(21, 6, 6, 3, '#171716') + rPx(28, 6, 5, 2, '#171716');
+        s += rPx(13, 8, 22, 4, '#171716') + rPx(11, 12, 26, 9, '#171716') + rPx(13, 21, 22, 3, '#171716');
+        s += rPx(15, 7, 4, 3, '#f58216') + rPx(12, 9, 6, 11, '#d06f13') + rPx(13, 10, 4, 7, '#f58216');
+        s += rPx(29, 7, 4, 3, '#f58216') + rPx(30, 9, 6, 11, '#d06f13') + rPx(31, 10, 4, 7, '#f58216');
+        s += rPx(22, 6, 4, 3, '#f58216') + rPx(21, 8, 6, 3, '#d06f13') + rPx(18, 11, 12, 10, '#171716');
+        return s + buildDualOrangeEyes(eyeMode, t, 1, state);
+      }
+      if (bloomStage === 2) {
+        s += rPx(15, 9, 18, 15, '#171716') + rPx(14, 11, 20, 12, '#171716');
+        s += rPx(21, 4, 6, 1, '#171716') + rPx(20, 5, 8, 5, '#171716') + rPx(21, 5, 6, 4, '#d06f13') + rPx(22, 5, 4, 3, '#f58216');
+        s += rPx(13, 6, 6, 2, '#171716') + rPx(11, 8, 8, 5, '#171716') + rPx(12, 8, 6, 4, '#d06f13') + rPx(13, 8, 4, 3, '#f58216');
+        s += rPx(29, 6, 6, 2, '#171716') + rPx(29, 8, 8, 5, '#171716') + rPx(30, 8, 6, 4, '#d06f13') + rPx(31, 8, 4, 3, '#f58216');
+        s += rPx(9, 13, 7, 8, '#171716') + rPx(10, 14, 5, 6, '#d06f13') + rPx(11, 14, 3, 4, '#f58216');
+        s += rPx(32, 13, 7, 8, '#171716') + rPx(33, 14, 5, 6, '#d06f13') + rPx(34, 14, 3, 4, '#f58216');
+        s += rPx(16, 11, 16, 12, '#1e1e1c');
+        return s + buildDualOrangeEyes(eyeMode, t, 2, state);
+      }
+      s += rPx(15, 8, 18, 16, '#171716') + rPx(13, 10, 22, 13, '#171716');
+      s += rPx(21, 3, 6, 1, '#171716') + rPx(20, 4, 8, 6, '#171716') + rPx(21, 4, 6, 5, '#d06f13') + rPx(22, 4, 4, 4, '#f58216') + rPx(23, 4, 2, 1, '#f0e4d2', '0.6');
+      s += rPx(11, 5, 6, 2, '#171716') + rPx(10, 7, 9, 5, '#171716') + rPx(12, 11, 7, 3, '#171716') + rPx(11, 7, 7, 4, '#d06f13') + rPx(12, 6, 4, 4, '#f58216') + rPx(12, 6, 2, 1, '#f0e4d2', '0.55');
+      s += rPx(31, 5, 6, 2, '#171716') + rPx(29, 7, 9, 5, '#171716') + rPx(29, 11, 7, 3, '#171716') + rPx(30, 7, 7, 4, '#d06f13') + rPx(32, 6, 4, 4, '#f58216') + rPx(34, 6, 2, 1, '#f0e4d2', '0.45');
+      s += rPx(6, 13, 5, 1, '#171716') + rPx(7, 14, 9, 6, '#171716') + rPx(10, 20, 8, 4, '#171716') + rPx(8, 14, 7, 5, '#d06f13') + rPx(9, 14, 4, 3, '#f58216');
+      s += rPx(37, 13, 5, 1, '#171716') + rPx(32, 14, 9, 6, '#171716') + rPx(30, 20, 8, 4, '#171716') + rPx(33, 14, 7, 5, '#d06f13') + rPx(35, 14, 4, 3, '#f58216');
+      s += rPx(16, 24, 16, 3, '#171716') + rPx(17, 24, 14, 2, '#9d5300') + rPx(19, 24, 10, 1, '#d06f13');
+      s += rPx(16, 11, 16, 13, '#1e1e1c');
+      return s + buildDualOrangeEyes(eyeMode, t, 3, state);
+    }
+
+    function buildMascotMarkup(state, t, showShadow) {
+      var bloomStage = 3, eyeMode = 'center', bodyY = 0, headY = 0, leftFootY = 0, rightFootY = 0;
+      var leftArmPose = 'sway-down', rightArmPose = 'sway-down', floatClass = 'mascot-float-idle', shadowClass = 'mascot-shadow-idle';
+      if (state === 'idle') {
+        var c = t % 120;
+        if (c >= 102 && c <= 111) bloomStage = 0;
+        else if (c === 101 || c === 112) bloomStage = 1;
+        else if (c === 100 || c === 113) bloomStage = 2;
+        if (bloomStage >= 2) {
+          if (c === 16 || c === 18 || c === 54 || c === 56 || c === 88 || c === 90) eyeMode = 'half';
+          else if (c === 17 || c === 55 || c === 89) eyeMode = 'closed';
+          else if (c >= 28 && c <= 35) eyeMode = 'right';
+          else if (c >= 36 && c <= 43) eyeMode = 'left';
+          else if (c >= 68 && c <= 74) eyeMode = 'up-right';
+        }
+        var br = (t % 12 >= 6) ? -1 : 0;
+        bodyY = br; headY = br;
+        leftArmPose = (t % 12 >= 7 || t % 12 === 0) ? 'sway-up' : 'sway-down';
+        rightArmPose = leftArmPose;
+      } else if (state === 'listening') {
+        eyeMode = (t % 24 < 12) ? 'left' : 'center';
+        bodyY = (t % 14 >= 7) ? -1 : 0; headY = bodyY;
+        leftArmPose = 'ear-listen';
+      } else if (state === 'thinking') {
+        var seq = ['right', 'right', 'up-right', 'up-right', 'right', 'left', 'half'];
+        eyeMode = seq[Math.floor(t / 4) % seq.length];
+        bodyY = (t % 10 >= 5) ? -1 : 0; headY = bodyY;
+        leftArmPose = (t % 8 < 4) ? 'chin-1' : 'chin-2';
+        rightArmPose = (t % 8 < 4) ? 'flashlight-up' : 'flashlight-down';
+      } else if (state === 'working') {
+        eyeMode = (t % 16 === 15) ? 'half' : 'focused';
+        floatClass = 'mascot-work';
+        var ws = t % 4;
+        bodyY = (ws === 0 || ws === 2) ? -1 : 0; headY = bodyY;
+        leftArmPose = (ws < 2) ? 'cheer-mid' : 'sway-down';
+        rightArmPose = (ws < 2) ? 'sway-down' : 'cheer-mid';
+        leftFootY = (ws === 0) ? -1 : 0; rightFootY = (ws === 2) ? -1 : 0;
+      } else if (state === 'speaking') {
+        eyeMode = (t % 20 === 18) ? 'half' : 'center';
+        var ss = Math.floor(t / 2) % 4;
+        bodyY = (ss === 1 || ss === 3) ? -1 : 0; headY = bodyY;
+        leftArmPose = (ss < 2) ? 'wave-mid' : 'sway-up';
+        rightArmPose = (ss >= 2) ? 'wave-mid' : 'sway-up';
+      }
+      var s = '';
+      if (showShadow) {
+        s += '<g class="' + shadowClass + '">' + rPx(15, 43, 18, 1, '#171716', '0.26') + rPx(17, 44, 14, 1, '#171716', '0.16') + '</g>';
+      }
+      s += '<g class="' + floatClass + '">';
+      s += '<g transform="translate(0,' + leftFootY + ')">' + rPx(17, 34, 5, 7, '#171716') + rPx(16, 40, 6, 2, '#171716') + rPx(18, 34, 3, 6, '#262624') + '</g>';
+      s += '<g transform="translate(0,' + rightFootY + ')">' + rPx(26, 34, 5, 7, '#171716') + rPx(26, 40, 6, 2, '#171716') + rPx(27, 34, 3, 6, '#262624') + '</g>';
+      s += '<g transform="translate(0,' + bodyY + ')">' + rPx(17, 26, 14, 10, '#171716') + rPx(16, 27, 16, 8, '#171716') + rPx(18, 27, 12, 8, '#262624') + rPx(20, 29, 8, 5, '#2e2e2c');
+      if (leftArmPose === 'ear-listen') s += rPx(12, 22, 4, 5, '#171716') + rPx(13, 23, 2, 3, '#262624');
+      else if (leftArmPose === 'chin-1' || leftArmPose === 'chin-2') { var cy = leftArmPose === 'chin-1' ? 25 : 26; s += rPx(13, cy, 4, 4, '#171716') + rPx(14, cy + 1, 2, 2, '#262624'); }
+      else if (leftArmPose === 'cheer-mid' || leftArmPose === 'wave-mid') s += rPx(12, 25, 4, 4, '#171716') + rPx(13, 26, 2, 2, '#262624');
+      else if (leftArmPose === 'sway-up') s += rPx(13, 27, 3, 5, '#171716') + rPx(14, 28, 2, 3, '#262624');
+      else s += rPx(13, 28, 3, 5, '#171716') + rPx(14, 29, 2, 3, '#262624');
+      if (rightArmPose === 'flashlight-up' || rightArmPose === 'flashlight-down') {
+        var fy = rightArmPose === 'flashlight-up' ? 26 : 27;
+        s += rPx(32, fy + 1, 3, 4, '#171716') + rPx(32, fy + 2, 2, 2, '#262624') + rPx(34, fy, 4, 3, '#434340') + rPx(38, fy - 1, 1, 5, '#171716') + rPx(38, fy, 1, 3, '#f0e4d2');
+        s += rPx(39, fy, 3, 3, '#f58216', t % 6 < 3 ? '0.78' : '0.48') + rPx(42, fy - 1, 3, 5, '#f58216', '0.42');
+      } else if (rightArmPose === 'cheer-mid' || rightArmPose === 'wave-mid') s += rPx(32, 25, 4, 4, '#171716') + rPx(33, 26, 2, 2, '#262624');
+      else if (rightArmPose === 'sway-up') s += rPx(32, 27, 3, 5, '#171716') + rPx(32, 28, 2, 3, '#262624');
+      else s += rPx(32, 28, 3, 5, '#171716') + rPx(32, 29, 2, 3, '#262624');
+      s += '</g>';
+      s += '<g transform="translate(0,' + headY + ')">' + buildPetalHead(bloomStage, eyeMode, t, state) + rPx(20, 26, 8, 3, '#171716') + rPx(21, 26, 2, 3, '#f58216') + rPx(25, 26, 2, 3, '#f58216') + rPx(23, 27, 2, 1, '#d06f13') + '</g>';
+      if (state === 'listening') {
+        var lv = t % 6;
+        s += rPx(3, 14, 1, 6, '#f58216', lv < 3 ? '0.85' : '0.3') + rPx(5, 16, 1, 3, '#f0e4d2', lv >= 2 ? '0.95' : '0.4');
+      } else if (state === 'working') {
+        var sp = t % 4;
+        if (sp < 2) s += rPx(6, 20, 2, 1, '#f58216') + rPx(40, 21, 2, 1, '#f58216');
+        else s += rPx(5, 23, 2, 1, '#f0e4d2') + rPx(41, 18, 2, 1, '#f0e4d2');
+      } else if (state === 'speaking') {
+        var wv = t % 6;
+        s += rPx(42, 15, 1, 4, '#f58216', wv < 3 ? '0.95' : '0.4') + rPx(44, 13, 1, 8, '#f58216', wv >= 2 ? '0.85' : '0.25');
+      }
+      return s + '</g>';
+    }
+
+    var JAMES_CODE_GIFS = {
+      idle: '../assets/mascot/working.gif',
+      listening: '../assets/mascot/listening.gif',
+      thinking: '../assets/mascot/thinking.gif',
+      working: '../assets/mascot/working.gif',
+      speaking: '../assets/mascot/speaking.gif'
+    };
+
+    function renderCodeMascot() {
+      var hero = document.getElementById('jamesHeroMascot');
+      var heroHost = document.getElementById('jamesHeroMascotSvg');
+      if (hero && !heroHost && hero.parentElement) {
+        heroHost = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        heroHost.setAttribute('id', 'jamesHeroMascotSvg');
+        heroHost.setAttribute('viewBox', '0 0 48 48');
+        heroHost.setAttribute('shape-rendering', 'crispEdges');
+        heroHost.setAttribute('aria-hidden', 'true');
+        heroHost.setAttribute('class', 'w-full h-full');
+        heroHost.style.imageRendering = 'pixelated';
+        hero.style.display = 'none';
+        hero.parentElement.appendChild(heroHost);
+      }
+      if (heroHost) {
+        var st = (autoJamesState === 'idle') ? 'working' : autoJamesState;
+        heroHost.innerHTML = buildMascotMarkup(st || 'working', autoTick, true);
+      }
+    }
+
+    if (!prefersReduced) {
+      setInterval(function () {
+        autoTick = (autoTick + 1) % 240;
+        renderCodeMascot();
+      }, 160);
+    }
+
+    function setAutoJamesState(state, statusLabel) {
+      autoJamesState = state;
+      var st = document.getElementById('jamesAutoStatus');
+      if (st && statusLabel) st.textContent = statusLabel;
+      renderCodeMascot();
+    }
+
+    function onUserListening() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      setAutoJamesState('listening', micActive ? 'Ouvindo instrução por voz…' : 'Ouvindo…');
+    }
+
+    function onUserIdle() {
+      if (micActive) return;
+      setAutoJamesState('idle', 'Repouso · pronto na sandbox local');
+    }
+
+    function toggleMicListening() {
+      micActive = !micActive;
+      var btn = document.getElementById('micToggleBtn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', micActive ? 'true' : 'false');
+        btn.className = micActive
+          ? 'w-10 h-10 rounded bg-light-acao-suave dark:bg-dark-acao-suave border border-light-acao-tinta dark:border-dark-acao-tinta text-light-acao-tinta dark:text-dark-acao-tinta flex items-center justify-center shrink-0 cursor-pointer'
+          : 'w-10 h-10 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-center shrink-0 transition-colors duration-snappy ease-snappy cursor-pointer';
+      }
+      if (micActive) onUserListening(); else onUserIdle();
+    }
+
+    function triggerCodeApply(e) {
+      e.preventDefault();
+      micActive = false;
+      if (autoTimer) clearTimeout(autoTimer);
+      setAutoJamesState('thinking', 'Pensando no diff…');
+      autoTimer = setTimeout(function () {
+        setAutoJamesState('working', 'Trabalhando na sandbox…');
+        autoTimer = setTimeout(function () {
+          setAutoJamesState('speaking', 'Explicando alterações…');
+          autoTimer = setTimeout(function () {
+            setAutoJamesState('idle', 'Repouso · pronto na sandbox local');
+          }, 2200);
+        }, 1400);
+      }, 1000);
+    }
+
+    function triggerCodeRun() {
+      if (autoTimer) clearTimeout(autoTimer);
+      setAutoJamesState('working', 'Executando pytest na sandbox…');
+      autoTimer = setTimeout(function () {
+        setAutoJamesState('speaking', '4 testes passaram · resumindo saída…');
+        autoTimer = setTimeout(function () {
+          setAutoJamesState('idle', 'Repouso · pronto na sandbox local');
+        }, 2000);
+      }, 1500);
+    }
+
+    function toggleFilesPanel() {
+      var panel = document.getElementById('filesPanel');
+      var btn = document.getElementById('filesToggleBtn');
+      var chev = document.getElementById('filesChevron');
+      if (!panel || !btn) return;
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var next = !expanded;
+      btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      btn.setAttribute('aria-label', next ? 'Recolher Arquivos' : 'Expandir Arquivos');
+      btn.title = next ? 'Recolher Arquivos' : 'Expandir Arquivos';
+      panel.querySelectorAll('.files-expanded').forEach(function (el) {
+        el.classList.toggle('hidden', !next);
+      });
+      if (next) {
+        panel.classList.remove('xl:w-12', 'items-center');
+        panel.classList.add('xl:w-56');
+        if (chev) chev.style.transform = '';
+      } else {
+        panel.classList.remove('xl:w-56');
+        panel.classList.add('xl:w-12', 'items-center');
+        if (chev) chev.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    renderCodeMascot();
+    if (!prefersReduced) {
+      setInterval(function () {
+        autoTick += 1;
+        renderCodeMascot();
+      }, 110);
+    }
+  </script>
+<script>
+  function toggleUserMenu(btn) {
+    var wrap = btn ? btn.closest("[data-user-menu]") : null;
+    var pop = wrap ? wrap.querySelector(".user-menu-popover") : null;
+    if (!pop) return;
+    var isHidden = pop.classList.contains("hidden");
+    document.querySelectorAll(".user-menu-popover").forEach(function (p) { p.classList.add("hidden"); });
+    document.querySelectorAll("[data-user-menu] button").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    if (isHidden) {
+      pop.classList.remove("hidden");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-user-menu]")) {
+      document.querySelectorAll(".user-menu-popover").forEach(function (p) { p.classList.add("hidden"); });
+      document.querySelectorAll("[data-user-menu] button").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    }
+  });
+</script>
+  <!-- Global Search Palette -->
+  <div id="cmdPalette" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
+    <div class="fixed inset-0 bg-black/45" onclick="closeCmdPalette()"></div>
+    <div role="dialog" aria-label="Busca global" class="relative z-10 w-full max-w-lg rounded-lg bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte shadow-xl overflow-hidden">
+      <div class="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-light-linha dark:border-dark-linha">
+        <svg class="w-4 h-4 text-light-tinta-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="cmdInput" type="text" oninput="filterCmdPalette()" placeholder="Ir para módulo, lançamento ou busca..." class="w-full bg-transparent border-0 text-body-md text-light-tinta dark:text-dark-tinta placeholder:text-light-tinta-3 focus:outline-none focus:ring-0">
+        <button type="button" onclick="closeCmdPalette()" class="px-1.5 py-0.5 rounded-xs bg-light-rebaixo dark:bg-dark-rebaixo font-mono text-mono-sm text-light-tinta-3 cursor-pointer">Esc</button>
+      </div>
+      <div id="cmdList" class="max-h-72 overflow-y-auto p-1.5 flex flex-col gap-0.5">
+        <a href="../hoje/index.html" class="cmd-item h-9 px-2.5 rounded-sm hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between text-body-md text-light-tinta dark:text-dark-tinta"><span>Hoje — Feed do Dia</span><span class="font-mono text-mono-sm text-light-tinta-3">Módulo</span></a>
+        <a href="index.html" class="cmd-item h-9 px-2.5 rounded-sm hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between text-body-md text-light-tinta dark:text-dark-tinta"><span>Chat Central</span><span class="font-mono text-mono-sm text-light-tinta-3">Assistente</span></a>
+        <a href="../financas/index.html" class="cmd-item h-9 px-2.5 rounded-sm hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças — Dashboard</span><span class="font-mono text-mono-sm text-light-tinta-3">Módulo</span></a>
+        <a href="../agenda/janela-de-aviso.html" class="cmd-item h-9 px-2.5 rounded-sm hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between text-body-md text-light-tinta dark:text-dark-tinta"><span>Janela de Aviso</span><span class="font-mono text-mono-sm text-light-tinta-3">Prazos</span></a>
+        <a href="../agenda/index.html" class="cmd-item h-9 px-2.5 rounded-sm hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between text-body-md text-light-tinta dark:text-dark-tinta"><span>Agenda e Tarefas</span><span class="font-mono text-mono-sm text-light-tinta-3">Módulo</span></a>
+        <a href="../sistema/configuracoes.html" class="cmd-item h-9 px-2.5 rounded-sm hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between text-body-md text-light-tinta dark:text-dark-tinta"><span>Configurações</span><span class="font-mono text-mono-sm text-light-tinta-3">Sistema</span></a>
+      </div>
+    </div>
+  </div>
+<script data-shell-v3-script>
+  function toggleNovoMenu(btn) {
+    var wrap = btn ? btn.closest('[data-novo-menu]') : null;
+    var pop = wrap ? wrap.querySelector('.novo-menu-popover') : null;
+    if (!pop) return;
+    var isHidden = pop.classList.contains('hidden');
+    document.querySelectorAll('.novo-menu-popover, .user-menu-popover').forEach(function (p) { p.classList.add('hidden'); });
+    if (isHidden) {
+      pop.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-novo-menu]')) {
+      document.querySelectorAll('.novo-menu-popover').forEach(function (p) { p.classList.add('hidden'); });
+      document.querySelectorAll('[data-novo-menu] button').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    }
+  });
+  (function () {
+    var railWrap = document.querySelector('[data-rail-wrap]');
+    if (railWrap) {
+      railWrap.addEventListener('mouseenter', function () { document.body.classList.add('rail-overlay-active'); });
+      railWrap.addEventListener('mouseleave', function () { document.body.classList.remove('rail-overlay-active'); });
+    }
+  })();
+</script>
+<script data-cmd-palette-anim>
+  (function () {
+    var cmdTimer = null;
+    function prefersReduced() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    function getTriggerRect() {
+      var btn = document.querySelector('#desktopTopHeader button[onclick="openCmdPalette()"]');
+      if (!btn) return null;
+      var r = btn.getBoundingClientRect();
+      return (r.width > 0 && r.height > 0) ? r : null;
+    }
+    function getDelta(panel, triggerRect) {
+      var pr = panel.getBoundingClientRect();
+      if (!pr.width || !pr.height || !triggerRect) return null;
+      var dx = (triggerRect.left + triggerRect.width / 2) - (pr.left + pr.width / 2);
+      var dy = (triggerRect.top + triggerRect.height / 2) - (pr.top + pr.height / 2);
+      var sx = Math.max(0.25, Math.min(1, triggerRect.width / pr.width));
+      var sy = Math.max(0.12, Math.min(1, triggerRect.height / pr.height));
+      return { dx: dx, dy: dy, sx: sx, sy: sy };
+    }
+    window.openCmdPalette = function () {
+      var el = document.getElementById('cmdPalette');
+      if (!el) return;
+      clearTimeout(cmdTimer);
+      var panel = el.firstElementChild;
+      el.classList.remove('hidden');
+      var inp = document.getElementById('cmdInput');
+      if (inp) { inp.value = ''; if (typeof filterCmdPalette === 'function') filterCmdPalette(); }
+
+      var tr = getTriggerRect();
+      if (!panel || prefersReduced() || !tr) {
+        el.style.opacity = '';
+        if (panel) { panel.style.transform = ''; panel.style.opacity = ''; panel.style.transition = ''; }
+        if (inp) inp.focus();
+        return;
+      }
+
+      el.style.transition = 'opacity 190ms ease-out';
+      el.style.opacity = '0';
+      panel.style.transition = 'none';
+      panel.style.transformOrigin = 'center center';
+      var d = getDelta(panel, tr);
+      if (d) {
+        panel.style.transform = 'translate(' + d.dx.toFixed(1) + 'px,' + d.dy.toFixed(1) + 'px) scale(' + d.sx.toFixed(3) + ',' + d.sy.toFixed(3) + ')';
+      }
+      panel.style.opacity = '0.35';
+      void panel.offsetWidth;
+
+      el.style.opacity = '1';
+      panel.style.transition = 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease-out';
+      panel.style.transform = 'translate(0px,0px) scale(1,1)';
+      panel.style.opacity = '1';
+      if (inp) inp.focus();
+    };
+
+    window.closeCmdPalette = function (immediate) {
+      var el = document.getElementById('cmdPalette');
+      if (!el || el.classList.contains('hidden')) return;
+      clearTimeout(cmdTimer);
+      var panel = el.firstElementChild;
+      var tr = getTriggerRect();
+      if (immediate || !panel || prefersReduced() || !tr) {
+        el.classList.add('hidden');
+        el.style.opacity = '';
+        el.style.transition = '';
+        if (panel) { panel.style.transform = ''; panel.style.opacity = ''; panel.style.transition = ''; }
+        return;
+      }
+
+      var d = getDelta(panel, tr);
+      el.style.transition = 'opacity 180ms ease-out';
+      el.style.opacity = '0';
+      panel.style.transition = 'transform 180ms cubic-bezier(0.4, 0, 0.2, 1), opacity 160ms ease-out';
+      if (d) {
+        panel.style.transform = 'translate(' + d.dx.toFixed(1) + 'px,' + d.dy.toFixed(1) + 'px) scale(' + d.sx.toFixed(3) + ',' + d.sy.toFixed(3) + ')';
+      }
+      panel.style.opacity = '0';
+      cmdTimer = setTimeout(function () {
+        el.classList.add('hidden');
+        el.style.opacity = '';
+        el.style.transition = '';
+        panel.style.transform = '';
+        panel.style.opacity = '';
+        panel.style.transition = '';
+      }, 190);
+    };
+
+    document.addEventListener('click', function (e) {
+      var el = document.getElementById('cmdPalette');
+      if (!el || el.classList.contains('hidden')) return;
+      if (e.target === el) {
+        window.closeCmdPalette(false);
+        return;
+      }
+      if (e.target.closest('#cmdList a.cmd-item')) {
+        window.closeCmdPalette(true);
+      }
+    });
+  })();
+</script>
+<script data-nav-groups-script>
+  (function () {
+    var STORAGE_KEY = 'james_sidebar_groups';
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    function saveState(st) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    window.toggleNavGroup = function (btn) {
+      var grp = btn ? btn.closest('[data-nav-group]') : null;
+      if (!grp) return;
+      var id = grp.getAttribute('data-nav-group');
+      var nextCollapsed = grp.getAttribute('data-collapsed') !== 'true';
+      grp.setAttribute('data-collapsed', nextCollapsed ? 'true' : 'false');
+      btn.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+      var st = loadState();
+      st[id] = nextCollapsed;
+      saveState(st);
+    };
+    function initGroups() {
+      var st = loadState();
+      document.querySelectorAll('[data-nav-group]').forEach(function (grp) {
+        var id = grp.getAttribute('data-nav-group');
+        var hasActive = !!grp.querySelector('[aria-current="page"]');
+        grp.setAttribute('data-has-active', hasActive ? 'true' : 'false');
+        var collapsed;
+        if (hasActive) {
+          collapsed = false;
+        } else if (Object.prototype.hasOwnProperty.call(st, id)) {
+          collapsed = !!st[id];
+        } else {
+          collapsed = grp.getAttribute('data-collapsed') === 'true';
+        }
+        grp.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
+        var btn = grp.querySelector('.nav-group-header');
+        if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGroups);
+    } else {
+      initGroups();
+    }
+  })();
+</script>
+
+</body></html>

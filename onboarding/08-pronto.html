@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding 08 — Pronto · James</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/icons/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes bounceHappy { 0%, 100% { transform: translateY(0px); } 45% { transform: translateY(-2.5px); } }
+    @keyframes shadowHappy { 0%, 100% { transform: scaleX(1); opacity: 0.26; } 45% { transform: scaleX(0.78); opacity: 0.14; } }
+    .mascot-bounce-happy { animation: bounceHappy 0.7s ease-in-out infinite; }
+    .mascot-shadow-happy { transform-origin: 24px 43.5px; animation: shadowHappy 0.7s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-bounce-happy, .mascot-shadow-happy { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-fundo dark:bg-dark-fundo text-light-tinta dark:text-dark-tinta font-body antialiased" style="background-image: radial-gradient(rgba(118, 110, 100, 0.16) 1px, transparent 1px); background-size: 24px 24px;">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="max-w-5xl w-full mx-auto px-8 pt-7 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt class="w-full h-full object-contain" style="image-rendering: pixelated;" alt="James">
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">v2.0.0</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-ok dark:text-dark-ok">Concluído</span>
+        <div class="w-32 h-1.5 rounded-full bg-light-rebaixo dark:bg-dark-rebaixo overflow-hidden" aria-hidden="true">
+          <div class="h-full w-full rounded-full bg-light-ok dark:bg-dark-ok"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="flex-1 flex items-center justify-center px-8 py-8">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Mascot Host (Celebrating) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-xl bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha p-6 flex flex-col items-center justify-center gap-4">
+            <div class="w-48 h-48 rounded-lg bg-dark-sidebar-bg border border-dark-linha-forte p-2 flex items-center justify-center overflow-hidden">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAEgCAYAAAAUg66AAAAABHNCSVQICAgIfAhkiAAAAL96VFh0UmF3IHByb2ZpbGUgdHlwZSBBUFAxAAAYlX1PWw4CIQz85xR7hOljCxyHmNVsYtTs/T8sArqbqNPQwtB22nBZbsu2nqbHdj+v1yVMFQwEzZq5AEhoEIAYVKP7hh6F/OZFiP3NLVpOEbrLKzhg9gwTo+inFVSXWx8dssJu3qPgmzbqkDsNHjf5wc9HvpTxX7QmcefT2LvD1CfJ4t5IolCdSdjI1DdgEcF/G0O8dPmz38zeNXXuuDe96xzhCdxJVehgEYYRAAAGYklEQVR4nO3dMWgeZRzH8YupHYS8CAFBdH0pgYiDoHSyEKfsgcydugfHTp27Z3IWsjkECn0hW7HoIC2GktUmIGSp0KFS6tAMRe5JfV7v8nvvvc9nfDkul7xvvjy8f+65pgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIB/W0lfABlbW7fepK/hXbPZkc/iCH2QvgBgvAQIiBEgIEaAgBgBAmKupS+AfpWmXfc3n7QeP11fbX39o6+/qfq5Lx//3Pr6yfnr1tf3mvbrNB1bblZAQIwAATECBMQIEBAjQECMKdgF90ZdrjTV6srx8bNez+/9XUxWQECMAAExAgTECBAQI0BAjCnYezz8fq3q+Npp0XS//d4rrsZP3/5edXztPXGf3f6l6vixsQICYgQIiBEgIEaAgBgBAmJGNwWr3SHw5eN+p1SHO69aX997Wnfv0tjuLaq9t6v0/jZN3ftbO+U83CnsAFl4f8f2PloBATECBMQIEBAjQECMAAExo5uCDUVparN9cL319dJUqLjT4Gb7y6XndqXU/l6lqeKi6XsHyKGwAgJiBAiIESAgRoCAGAECYkzB5rRo06LaqUppmrZo+p4WdfU+TtftbDkPKyAgRoCAGAECYgQIiBEgIMYU7D0WbdrFYvI5mY8VEBAjQECMAAExAgTECBAQYwp2ofbeqK523hvKPVlD4X0cFisgIEaAgBgBAmIECIgRICBmJX0Bi676eVvwjtPTM/9jl7ACAmIECIgRICBGgIAYAQJiBv8NfWlK1RXTLv6PjY0bvZ5/Njsa9P+wFRAQI0BAjAABMQIExAgQEDOYb9BL0677m09aj5+ur/Z6PbXPgbJj3rDU7pSY+rztPf2i9fWhTMesgIAYAQJiBAiIESAgRoCAGM8FgwEb+r2KVkBAjAABMQIExAgQECNAQIwAATECBMQIEBAjQECMAAExAgTELO29YLU7Fg7FyZ323+vv2w+rzvPhD9+1vj7d73lnv4Fff8myft76ZgUExAgQECNAQIwAATECBMQs7RRsbEpToaEY+vUzHysgIEaAgBgBAmIECIgRICBmJX0B/9XW1q03ba939VykezfPOjlPrbuPPo38XN5a1vf99PRsEP/bVkBAjAABMQIExAgQECNAQMxg7gWbzY46+Va/NE1rmrppyFefr3dwNaR19T7++sd5J+cZyvSqK1ZAQIwAATECBMQIEBAjQECMAAExAgTECBAQI0BAjAABMQIExAzmXrC+2ZlwnLYPrnd0Jp+feVgBATECBMQIEBAjQECMAAExo9p9Lanv55rRrbHtTJhiBQTECBAQI0BAjAABMQIExPim/0L5eWHdqJ123btZ95yy3S8/qTp+ur9adXzfTu68rjr+x9/+rDq+9l6/jY0bVcfX6uo5d0NnBQTECBAQI0BAjAABMQIExIxuR8TStOv589NOzv/ixV+dnKdvpalT39Ox2mlXSmlqOZmsdXL+0udwbNMxKyAgRoCAGAECYgQIiBEgIGZU37g3zfJOwfqeLtXee1V7b1qt1L1sXU3BSp+Tse3EaAUExAgQECNAQIwAATECBMSM7l6wlNJ0o6up3Mn5edXx2wfXq45vmrodBe8+qjv74c6rquMnk4+rjq+dOvU9LeUtKyAgRoCAGAECYgQIiBEgIMYUbEnsPlivOn4y6elC5rT7IH0FJFgBATECBMQIEBAjQECMAAExo5uClZ67VLr3p/R8KMapqx0vx7bzYYkVEBAjQECMAAExAgTECBAQ45v4MDvvXQ3P4VpMVkBAjAABMQIExAgQECNAQIwAATECBMQIEBAjQECMAAExAgTECBAQI0BAjAABMQIExAgQECNAQIzd4BaU55R1y86Hi8kKCIgRICBGgIAYAQJiBAiIuZa+AOpMJmudnCf1nKy+n4NW+r1YTFZAQIwAATECBMQIEBAjQECMAAExAgTECBAQI0BAjAABMQIExAgQECNAQIwAATECBMQIEBAjQECMAAExAgTECBAQI0BAjAABMQIExHguWFjpOVnHx8+u+lKi+n6eV+nvPJsd9focNC5nBQTECBAQI0BAjAABMQIExJiCMQpjmyoOhRUQECNAQIwAATECBMQIEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAj/4Bz6dKrTkgmm0AAAAASUVORK5CYII=" alt="Mascote James comemorando" class="w-full h-full object-contain select-none" style="image-rendering: pixelated;">
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+              <span class="w-2 h-2 rounded-full bg-light-acao dark:bg-dark-acao"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">Comemorando · tudo pronto!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary & CTA -->
+        <section class="lg:col-span-7 flex flex-col gap-6" aria-labelledby="done-heading">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-ok dark:text-dark-ok">Espaço pronto</span>
+            <h1 id="done-heading" data-design-text-token="display-md" class="font-headline text-display-md text-light-tinta dark:text-dark-tinta text-balance">Tudo pronto, <span id="ownerNameDisplay">Lucas</span>!</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-light-tinta-2 dark:text-dark-tinta-2 text-pretty">Teu James já está configurado com o essencial. O que ficou para depois pode ser ajustado sem pressa em Configurações.</p>
+          </div>
+
+          <!-- Compact Summary Card -->
+          <div class="rounded-lg bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha divide-y divide-light-linha dark:divide-dark-linha">
+            <div class="px-4 py-3 flex items-center justify-between gap-4">
+              <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2">Conta do dono</span>
+              <span id="summaryAccount" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta dark:text-dark-tinta">Lucas · lucas@pessoal.dev</span>
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between gap-4">
+              <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2">Dados pessoais</span>
+              <span id="summaryPersonal" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Pulado por agora</span>
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between gap-4">
+              <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2">Tema</span>
+              <span id="summaryTheme" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta dark:text-dark-tinta">Claro</span>
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between gap-4">
+              <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2">Moeda padrão</span>
+              <span id="summaryCurrency" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta dark:text-dark-tinta">Real (R$)</span>
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between gap-4">
+              <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2">Fuso horário</span>
+              <span id="summaryTimezone" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta dark:text-dark-tinta">America/Sao_Paulo</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <a href="07-fuso.html" class="px-4 py-2.5 rounded border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo font-label text-label-lg text-light-tinta dark:text-dark-tinta inline-flex items-center gap-2 transition-colors duration-snappy">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+              <span data-design-text-token="label-lg">Voltar</span>
+            </a>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="../index.html" class="px-3.5 py-2.5 rounded font-label text-label-lg text-light-acao-tinta dark:text-dark-acao-tinta hover:bg-light-acao-suave dark:hover:bg-dark-acao-suave transition-colors duration-snappy">
+                <span data-design-text-token="label-lg">Abrir Dashboard</span>
+              </a>
+              <a id="goToDayBtn" href="../hoje/index.html" class="px-6 py-3 rounded bg-light-acao hover:bg-light-acao-hover text-light-acao-texto font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-snappy focus:outline-none focus:ring-2 focus:ring-light-foco">
+                <span data-design-text-token="label-lg">Ir para o meu dia</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-8 pb-6 flex items-center justify-between gap-4">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Instalação pessoal privada</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Enter para entrar</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(sessionStorage.getItem('james_onboarding') || '{}');
+        if (saved.theme === 'dark') document.documentElement.classList.add('dark');
+
+        var ownerName = saved.name || 'Lucas';
+        var ownerEmail = saved.email || 'lucas@pessoal.dev';
+        document.getElementById('ownerNameDisplay').textContent = ownerName;
+        document.getElementById('summaryAccount').textContent = ownerName + ' · ' + ownerEmail;
+
+        var skipped = saved.skipped || {};
+        var personalEl = document.getElementById('summaryPersonal');
+        if (saved.personalData && !skipped.personalData) {
+          var pdCount = Object.keys(saved.personalData).length;
+          personalEl.textContent = pdCount + (pdCount === 1 ? ' campo preenchido' : ' campos preenchidos');
+          personalEl.className = 'font-mono text-mono-sm text-light-tinta dark:text-dark-tinta';
+        } else {
+          personalEl.textContent = 'Pulado por agora';
+          personalEl.className = 'font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3';
+        }
+
+        var themeMap = { light: 'Claro', dark: 'Escuro', system: 'Sistema' };
+        var currMap = { BRL: 'Real (R$)', USD: 'Dólar (US$)', EUR: 'Euro (€)' };
+
+        var themeEl = document.getElementById('summaryTheme');
+        if (skipped.theme) {
+          themeEl.textContent = 'Pulado por agora (padrão Claro)';
+          themeEl.className = 'font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3';
+        } else {
+          themeEl.textContent = themeMap[saved.theme || 'light'] || 'Claro';
+        }
+
+        var currEl = document.getElementById('summaryCurrency');
+        if (skipped.currency) {
+          currEl.textContent = 'Pulado por agora (padrão R$)';
+          currEl.className = 'font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3';
+        } else {
+          currEl.textContent = currMap[saved.currency || 'BRL'] || 'Real (R$)';
+        }
+
+        var tzEl = document.getElementById('summaryTimezone');
+        if (skipped.timezone) {
+          tzEl.textContent = 'Pulado por agora (America/Sao_Paulo)';
+          tzEl.className = 'font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3';
+        } else {
+          tzEl.textContent = saved.timezone || 'America/Sao_Paulo';
+        }
+      } catch (e) {}
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.tagName !== 'A') {
+          window.location.href = document.getElementById('goToDayBtn').href;
+        }
+      });
+
+      function r(x, y, w, h, fill, op) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (op ? ' opacity="' + op + '"' : '') + ' />';
+      }
+      function renderMascot(t) {
+        var svg = document.getElementById('jamesMascotSvg');
+        if (!svg) return;
+        var glowPulse = (t % 8 < 4);
+        var coreColor = glowPulse ? '#f0e4d2' : '#ffb84d';
+        var danceStep = Math.floor(t / 3) % 4;
+        var bodyY = (danceStep === 0 || danceStep === 2) ? -1 : 0;
+        var happyEyes = (t % 14 < 10);
+        var alt = (t % 6 < 3);
+        var c1 = alt ? '#f58216' : '#f0e4d2';
+        var c2 = alt ? '#f0e4d2' : '#58a6ff';
+        var c3 = alt ? '#58a6ff' : '#f58216';
+        var s = '';
+        s += '<g class="mascot-shadow-happy">' + r(15, 43, 18, 1, '#171716', '0.26') + r(17, 44, 14, 1, '#171716', '0.16') + '</g>';
+        s += '<g class="mascot-bounce-happy">';
+        s += '<g transform="translate(0,' + (danceStep === 0 ? -1 : 0) + ')">' + r(17, 34, 5, 7, '#171716') + r(16, 40, 6, 2, '#171716') + r(18, 34, 3, 6, '#262624') + '</g>';
+        s += '<g transform="translate(0,' + (danceStep === 2 ? -1 : 0) + ')">' + r(26, 34, 5, 7, '#171716') + r(26, 40, 6, 2, '#171716') + r(27, 34, 3, 6, '#262624') + '</g>';
+        s += '<g transform="translate(0,' + bodyY + ')">';
+        s += r(17, 26, 14, 10, '#171716') + r(16, 27, 16, 8, '#171716') + r(18, 27, 12, 8, '#262624') + r(20, 29, 8, 5, '#2e2e2c');
+        if (danceStep < 2) s += r(12, 23, 4, 4, '#171716') + r(13, 24, 2, 2, '#262624');
+        else s += r(12, 25, 4, 4, '#171716') + r(13, 26, 2, 2, '#262624');
+        if (danceStep >= 2) s += r(32, 23, 4, 4, '#171716') + r(33, 24, 2, 2, '#262624');
+        else s += r(32, 25, 4, 4, '#171716') + r(33, 26, 2, 2, '#262624');
+        s += '</g>';
+        s += '<g transform="translate(0,' + bodyY + ')">';
+        s += r(15, 8, 18, 16, '#171716') + r(13, 10, 22, 13, '#171716');
+        s += r(21, 3, 6, 1, '#171716') + r(20, 4, 8, 6, '#171716') + r(21, 4, 6, 5, '#d06f13') + r(22, 4, 4, 4, '#f58216') + r(23, 4, 2, 1, '#f0e4d2', '0.6');
+        s += r(11, 5, 6, 2, '#171716') + r(10, 7, 9, 5, '#171716') + r(12, 11, 7, 3, '#171716') + r(11, 7, 7, 4, '#d06f13') + r(12, 6, 4, 4, '#f58216') + r(13, 9, 4, 3, '#d06f13') + r(12, 6, 2, 1, '#f0e4d2', '0.55');
+        s += r(31, 5, 6, 2, '#171716') + r(29, 7, 9, 5, '#171716') + r(29, 11, 7, 3, '#171716') + r(30, 7, 7, 4, '#d06f13') + r(32, 6, 4, 4, '#f58216') + r(31, 9, 4, 3, '#d06f13') + r(34, 6, 2, 1, '#f0e4d2', '0.45');
+        s += r(6, 13, 5, 1, '#171716') + r(7, 14, 9, 6, '#171716') + r(10, 20, 8, 4, '#171716') + r(8, 14, 7, 5, '#d06f13') + r(9, 14, 4, 3, '#f58216') + r(11, 19, 6, 3, '#9d5300') + r(13, 20, 4, 2, '#d06f13');
+        s += r(37, 13, 5, 1, '#171716') + r(32, 14, 9, 6, '#171716') + r(30, 20, 8, 4, '#171716') + r(33, 14, 7, 5, '#d06f13') + r(35, 14, 4, 3, '#f58216') + r(31, 19, 6, 3, '#9d5300') + r(31, 20, 4, 2, '#d06f13');
+        s += r(16, 24, 16, 3, '#171716') + r(17, 24, 14, 2, '#9d5300') + r(19, 24, 10, 1, '#d06f13');
+        s += r(16, 11, 16, 13, '#1e1e1c');
+        if (happyEyes) {
+          s += r(18, 18, 1, 1, '#f58216') + r(19, 17, 2, 1, coreColor) + r(21, 18, 1, 1, '#f58216');
+          s += r(26, 18, 1, 1, '#f58216') + r(27, 17, 2, 1, coreColor) + r(29, 18, 1, 1, '#f58216');
+        } else {
+          s += r(18, 15, 4, 4, '#9d5300', '0.55') + r(19, 15, 2, 4, '#f58216') + r(18, 16, 4, 2, '#f58216') + r(19, 16, 2, 2, coreColor);
+          s += r(26, 15, 4, 4, '#9d5300', '0.55') + r(27, 15, 2, 4, '#f58216') + r(26, 16, 4, 2, '#f58216') + r(27, 16, 2, 2, coreColor);
+        }
+        s += r(20, 26, 8, 3, '#171716') + r(21, 26, 2, 3, '#f58216') + r(25, 26, 2, 3, '#f58216') + r(23, 27, 2, 1, '#d06f13');
+        s += '</g>';
+        s += r(11, 13, 1, 1, c1) + r(16, 9, 1, 1, c2) + r(31, 9, 1, 1, c3) + r(36, 13, 1, 1, c1);
+        s += r(15, 29, 1, 1, c2) + r(29, 31, 1, 1, c1) + r(18, 33, 1, 1, c3);
+        if (alt) s += r(6, 7, 1, 3, '#f58216') + r(5, 8, 3, 1, '#f58216') + r(41, 6, 1, 3, '#f58216') + r(40, 7, 3, 1, '#f58216');
+        else s += r(7, 5, 1, 1, '#f0e4d2') + r(40, 9, 1, 1, '#f0e4d2');
+        s += '</g>';
+        svg.innerHTML = s;
+      }
+
+      var tick = 0;
+      renderMascot(tick);
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        setInterval(function () { tick += 1; renderMascot(tick); }, 110);
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -282,14 +282,15 @@
     document.addEventListener('touchstart', handle, { passive: true });
   }
 
-  // 5. Atalho global Alt+H volta ao índice do protótipo
+  // 5. Atalho global Alt+H abre o catálogo de telas (telas.html)
   function bindShortcuts() {
     document.addEventListener('keydown', function (ev) {
       if (ev.altKey && (ev.key === 'h' || ev.key === 'H')) {
         ev.preventDefault();
-        if (location.pathname.indexOf('/index.html') === -1) {
-          location.href = '../index.html';
-        }
+        if (location.pathname.indexOf('/telas.html') !== -1) return;
+        var s = document.querySelector('script[src*="james-proto.js"]');
+        var base = s ? s.getAttribute('src').replace(/assets\/james-proto\.js.*$/, '') : '';
+        location.href = base + 'telas.html';
       }
     });
   }

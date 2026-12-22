@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro — Falha de sincronização · James</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/icons/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-fundo dark:bg-dark-fundo text-light-tinta dark:text-dark-tinta font-body antialiased" style="background-image: radial-gradient(rgba(118, 110, 100, 0.16) 1px, transparent 1px); background-size: 24px 24px;">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Top Bar -->
+    <header class="max-w-5xl w-full mx-auto px-8 pt-7 flex items-center justify-between gap-4">
+      <a href="../hoje/index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt class="w-full h-full object-contain" style="image-rendering: pixelated;" alt="James">
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">v2.0.0</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Sync</span>
+    </header>
+
+    <!-- Main Fullscreen Stage -->
+    <main class="flex-1 flex items-center justify-center px-8 py-8">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Mascot Stage (Falha de sincronização) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-xl bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha p-6 flex flex-col items-center justify-center gap-4">
+            <div class="w-52 h-52 rounded-lg bg-dark-sidebar-bg border border-dark-linha-forte p-2 flex items-center justify-center overflow-hidden">
+              <img id="mascotGif" src="data:image/png;base64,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" alt="Mascote James com setas de sincronização paradas" class="w-full h-full object-contain select-none" style="image-rendering: pixelated;">
+              <canvas id="mascotStatic" class="hidden w-full h-full object-contain select-none" style="image-rendering: pixelated;" aria-label="Mascote James com setas de sincronização paradas"></canvas>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+              <span class="w-2 h-2 rounded-xs bg-light-ok dark:bg-dark-ok"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">Dados locais salvos e seguros</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message & Actions -->
+        <section class="lg:col-span-7 flex flex-col gap-6" aria-labelledby="errSync-title">
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="mono-sm" class="self-start inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">
+              <span class="font-semibold text-light-acao-tinta dark:text-dark-acao-tinta">Sync</span>
+              <span aria-hidden="true">·</span>
+              <span>Falha de sincronização</span>
+            </span>
+            <h1 id="errSync-title" data-design-text-token="display-md" class="font-headline text-display-md text-light-tinta dark:text-dark-tinta text-balance">Não consegui sincronizar agora.</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-light-tinta-2 dark:text-dark-tinta-2 max-w-prose text-pretty">Algo tropeçou na hora de atualizar teus dados, mas fica tranquilo: tudo o que fizeste localmente está salvo e seguro aqui no teu aparelho.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="retrySync()" class="px-6 py-3 rounded bg-light-acao hover:bg-light-acao-hover text-light-acao-texto font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-snappy focus:outline-none focus:ring-2 focus:ring-light-foco cursor-pointer">
+              <span data-design-text-token="label-lg">Tentar de novo</span>
+            </button>
+            <a href="../hoje/index.html" class="px-4 py-3 rounded border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo font-label text-label-lg text-light-tinta dark:text-dark-tinta transition-colors duration-snappy">
+              <span data-design-text-token="label-lg">Voltar para Hoje</span>
+            </a>
+          </div>
+          <p id="syncStatus" class="hidden font-mono text-mono-sm text-light-acao-tinta dark:text-dark-acao-tinta" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-8 pb-6 flex items-center justify-between gap-4">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Cópia local preservada</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Sincronização pendente</span>
+    </footer>
+  </div>
+
+  <script>
+    function retrySync() {
+      var status = document.getElementById('syncStatus');
+      status.textContent = 'Tentando sincronizar novamente…';
+      status.classList.remove('hidden');
+      setTimeout(function () { window.location.reload(); }, 600);
+    }
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) return;
+      var img = document.getElementById('mascotGif');
+      var canvas = document.getElementById('mascotStatic');
+      function freeze() {
+        if (!img.naturalWidth) return;
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        img.classList.add('hidden');
+        canvas.classList.remove('hidden');
+      }
+      if (img.complete) freeze(); else img.addEventListener('load', freeze);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro 500 — Falha interna · James</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/icons/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes workShake { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
+    @keyframes shadowIdle { 0%, 100% { transform: scaleX(1); opacity: 0.26; } 50% { transform: scaleX(0.92); opacity: 0.18; } }
+    .mascot-work { animation: workShake 0.45s ease-in-out infinite; }
+    .mascot-shadow-idle { transform-origin: 24px 43.5px; animation: shadowIdle 0.9s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-work, .mascot-shadow-idle { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-fundo dark:bg-dark-fundo text-light-tinta dark:text-dark-tinta font-body antialiased" style="background-image: radial-gradient(rgba(118, 110, 100, 0.16) 1px, transparent 1px); background-size: 24px 24px;">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Top Bar -->
+    <header class="max-w-5xl w-full mx-auto px-8 pt-7 flex items-center justify-between gap-4">
+      <a href="../hoje/index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt class="w-full h-full object-contain" style="image-rendering: pixelated;" alt="James">
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">v2.0.0</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">500</span>
+    </header>
+
+    <!-- Main Fullscreen Stage -->
+    <main class="flex-1 flex items-center justify-center px-8 py-8">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Mascot Stage (Working / Fixing 500) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-xl bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha p-6 flex flex-col items-center justify-center gap-4">
+            <div class="w-52 h-52 rounded-lg bg-dark-sidebar-bg border border-dark-linha-forte p-2 flex items-center justify-center overflow-hidden">
+              <img src="data:image/png;base64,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" alt="Mascote James consertando a falha interna" class="w-full h-full object-contain select-none" style="image-rendering: pixelated;">
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+              <span class="w-2 h-2 rounded-full bg-light-acao dark:bg-dark-acao"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">Trabalhando · apertando os parafusos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message & Actions -->
+        <section class="lg:col-span-7 flex flex-col gap-6" aria-labelledby="err500-title">
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="mono-sm" class="self-start inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha font-mono text-mono-sm tabular-nums text-light-tinta-2 dark:text-dark-tinta-2">
+              <span class="font-semibold text-light-acao-tinta dark:text-dark-acao-tinta">500</span>
+              <span aria-hidden="true">·</span>
+              <span>Falha interna</span>
+            </span>
+            <h1 id="err500-title" data-design-text-token="display-md" class="font-headline text-display-md text-light-tinta dark:text-dark-tinta text-balance">Quebrou aqui do meu lado — já tô consertando.</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-light-tinta-2 dark:text-dark-tinta-2 max-w-prose text-pretty">Deu um tropeço interno na hora de montar essa tela, mas teus dados continuam intactos e seguros. Tenta recarregar em um instante.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="retryBtn" type="button" onclick="window.location.reload()" class="px-6 py-3 rounded bg-light-acao hover:bg-light-acao-hover text-light-acao-texto font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-snappy focus:outline-none focus:ring-2 focus:ring-light-foco cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+              <span data-design-text-token="label-lg">Tentar de novo</span>
+            </button>
+            <a href="../hoje/index.html" class="px-4 py-3 rounded border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo font-label text-label-lg text-light-tinta dark:text-dark-tinta inline-flex items-center gap-2 transition-colors duration-snappy">
+              <span data-design-text-token="label-lg">Voltar para Hoje</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-8 pb-6 flex items-center justify-between gap-4">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Seus dados locais estão preservados</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">James v2.0.0</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      function r(x, y, w, h, fill, op) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (op ? ' opacity="' + op + '"' : '') + ' />';
+      }
+      function renderMascot500(t) {
+        var svg = document.getElementById('jamesMascotSvg');
+        if (!svg) return;
+        var wStep = t % 4;
+        var bodyY = (wStep === 0 || wStep === 2) ? -1 : 0;
+        var eyeHalf = (t % 16 === 15);
+        var wrenchUp = (wStep < 2);
+        var smokeStep = Math.floor(t / 3) % 4;
+
+        var s = '';
+        s += '<g class="mascot-shadow-idle">' + r(15, 43, 18, 1, '#171716', '0.26') + r(17, 44, 14, 1, '#171716', '0.16') + '</g>';
+        s += '<g class="mascot-work">';
+        // Feet stepping with effort
+        s += '<g transform="translate(0,' + (wStep === 0 ? -1 : 0) + ')">' + r(17, 34, 5, 7, '#171716') + r(16, 40, 6, 2, '#171716') + r(18, 34, 3, 6, '#262624') + '</g>';
+        s += '<g transform="translate(0,' + (wStep === 2 ? -1 : 0) + ')">' + r(26, 34, 5, 7, '#171716') + r(26, 40, 6, 2, '#171716') + r(27, 34, 3, 6, '#262624') + '</g>';
+
+        // Torso + Arms
+        s += '<g transform="translate(0,' + bodyY + ')">';
+        s += r(17, 26, 14, 10, '#171716') + r(16, 27, 16, 8, '#171716') + r(18, 27, 12, 8, '#262624') + r(20, 29, 8, 5, '#2e2e2c');
+        // Left arm bracing
+        if (wrenchUp) s += r(12, 25, 4, 4, '#171716') + r(13, 26, 2, 2, '#262624');
+        else s += r(13, 28, 3, 5, '#171716') + r(14, 29, 2, 3, '#262624');
+        // Right arm swinging pixel wrench
+        var wy = wrenchUp ? 23 : 25;
+        s += r(32, wy + 2, 4, 4, '#171716') + r(33, wy + 3, 2, 2, '#262624');
+        // Pixel wrench / chave
+        s += r(35, wy, 2, 5, '#766e64') + r(36, wy - 2, 3, 2, '#b4b4ae') + r(35, wy - 3, 2, 2, '#b4b4ae') + r(38, wy - 3, 2, 2, '#b4b4ae');
+        s += '</g>';
+
+        // Head with one drooped petal ("pétala meio caída")
+        s += '<g transform="translate(0,' + bodyY + ')">';
+        s += r(15, 8, 18, 16, '#171716') + r(13, 10, 22, 13, '#171716');
+        // Top petal
+        s += r(21, 3, 6, 1, '#171716') + r(20, 4, 8, 6, '#171716') + r(21, 4, 6, 5, '#d06f13') + r(22, 4, 4, 4, '#f58216') + r(23, 4, 2, 1, '#f0e4d2', '0.6');
+        // Left upper petal (normal)
+        s += r(11, 5, 6, 2, '#171716') + r(10, 7, 9, 5, '#171716') + r(12, 11, 7, 3, '#171716') + r(11, 7, 7, 4, '#d06f13') + r(12, 6, 4, 4, '#f58216') + r(13, 9, 4, 3, '#d06f13') + r(12, 6, 2, 1, '#f0e4d2', '0.55');
+        // Right upper petal (slightly drooped / tilted down)
+        s += r(32, 7, 6, 2, '#171716') + r(30, 9, 9, 5, '#171716') + r(31, 10, 7, 3, '#d06f13') + r(33, 9, 4, 3, '#f58216');
+        // Side petals
+        s += r(6, 13, 5, 1, '#171716') + r(7, 14, 9, 6, '#171716') + r(10, 20, 8, 4, '#171716') + r(8, 14, 7, 5, '#d06f13') + r(9, 14, 4, 3, '#f58216') + r(11, 19, 6, 3, '#9d5300') + r(13, 20, 4, 2, '#d06f13');
+        s += r(37, 14, 5, 1, '#171716') + r(32, 15, 9, 6, '#171716') + r(30, 21, 8, 3, '#171716') + r(33, 15, 7, 5, '#d06f13') + r(35, 15, 4, 3, '#f58216') + r(31, 20, 6, 3, '#9d5300');
+        s += r(16, 24, 16, 3, '#171716') + r(17, 24, 14, 2, '#9d5300') + r(19, 24, 10, 1, '#d06f13');
+        // Face & focused working eyes
+        s += r(16, 11, 16, 13, '#1e1e1c');
+        if (eyeHalf) {
+          s += r(18, 17, 4, 2, '#f58216') + r(19, 17, 2, 1, '#f0e4d2');
+          s += r(26, 17, 4, 2, '#f58216') + r(27, 17, 2, 1, '#f0e4d2');
+        } else {
+          s += r(18, 15, 4, 3, '#f58216') + r(19, 16, 2, 2, '#f0e4d2');
+          s += r(26, 15, 4, 3, '#f58216') + r(27, 16, 2, 2, '#f0e4d2');
+        }
+        s += r(20, 26, 8, 3, '#171716') + r(21, 26, 2, 3, '#f58216') + r(25, 26, 2, 3, '#f58216') + r(23, 27, 2, 1, '#d06f13');
+        s += '</g>';
+
+        // Sparks (faíscas) around wrench & body
+        if (t % 4 < 2) {
+          s += r(6, 20, 2, 1, '#f58216') + r(41, 19, 2, 1, '#f58216') + r(43, 22, 1, 2, '#f0e4d2');
+        } else {
+          s += r(5, 23, 2, 1, '#f0e4d2') + r(40, 17, 2, 1, '#f0e4d2') + r(42, 25, 2, 1, '#f58216');
+        }
+
+        // Gentle puff of smoke (fumacinha) rising from top right
+        var sy = 6 - smokeStep;
+        s += r(34, sy, 2, 2, '#b4b4ae', '0.55') + r(36, sy - 2, 3, 2, '#b4b4ae', '0.35');
+        s += '</g>';
+        svg.innerHTML = s;
+      }
+
+      var tick = 0;
+      renderMascot500(tick);
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        setInterval(function () { tick += 1; renderMascot500(tick); }, 110);
+      }
+    })();
+  </script>
+
+</body></html>
