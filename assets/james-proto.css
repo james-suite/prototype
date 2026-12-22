@@ -1,0 +1,191 @@
+/* James 2.0 — Protótipo unificado (referência: james/resources/css/radio-block.css) */
+:root {
+  --duration-fast: 250ms;
+  --duration-shell: 220ms;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================================
+   1. Transições suaves entre telas e mudanças de sidebar
+   ========================================================================= */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(james-sidebar),
+::view-transition-group(james-subsidebar),
+::view-transition-group(james-main) {
+  animation-duration: var(--duration-shell);
+  animation-timing-function: var(--ease-smooth-out);
+}
+
+::view-transition-old(james-main),
+::view-transition-new(james-main) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-smooth-out);
+}
+
+::view-transition-new(james-subsidebar) {
+  animation: james-sub-in var(--duration-shell) var(--ease-smooth-out) both;
+}
+
+::view-transition-old(james-subsidebar) {
+  animation: james-sub-out 160ms var(--ease-smooth-out) both;
+}
+
+@keyframes james-sub-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes james-sub-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-12px); }
+}
+
+@keyframes james-main-in {
+  from { opacity: 0.01; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Identidade para View Transitions nativas */
+#appSidebar,
+[data-rail-wrap] {
+  view-transition-name: james-sidebar;
+}
+
+#moduleSubSidebar {
+  view-transition-name: james-subsidebar;
+}
+
+main {
+  view-transition-name: james-main;
+}
+
+/* Fallback suave para file:// e navegadores sem cross-document VT */
+.james-shell-morphing [data-rail-wrap],
+.james-shell-morphing #appSidebar,
+.james-shell-morphing #appSidebarRail {
+  transition: width var(--duration-shell) var(--ease-smooth-out) !important;
+  will-change: width;
+}
+
+.james-shell-morphing #moduleSubSidebar {
+  transition:
+    opacity var(--duration-shell) var(--ease-smooth-out),
+    transform var(--duration-shell) var(--ease-smooth-out) !important;
+  will-change: opacity, transform;
+}
+
+.james-main-enter {
+  animation: james-main-in 180ms var(--ease-smooth-out) both;
+}
+
+/* Grupos retráteis da sidebar com animação fluida */
+[data-nav-group] > .nav-group-items {
+  display: grid !important;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 200ms var(--ease-smooth-out),
+    opacity 160ms ease-out;
+  opacity: 1;
+}
+
+[data-nav-group][data-collapsed="true"] > .nav-group-items {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-nav-group] > .nav-group-items > div,
+[data-nav-group] > .nav-group-items > ul {
+  overflow: hidden;
+  min-height: 0;
+}
+
+[data-nav-group] .nav-group-chevron,
+[data-nav-group] .nav-group-header svg:last-child {
+  transition: transform 200ms var(--ease-smooth-out);
+}
+
+/* =========================================================================
+   2. Sliding Radio Block Group — fiel ao <x-radio-block-group> do James Laravel
+   ========================================================================= */
+.james-radio-group {
+  position: relative;
+  isolation: isolate;
+  background-color: #f1f1ee !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+  border: 1px solid #e5e5e2;
+}
+
+.dark .james-radio-group {
+  background-color: #2e2e2c !important;
+  border-color: #31312f;
+}
+
+.james-radio-group > .james-radio-indicator {
+  position: absolute;
+  inset: 4px auto auto 4px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(31 29 26 / 0.04);
+  transform: translate(0, 0);
+  transition:
+    transform var(--duration-fast) var(--ease-bounce),
+    width var(--duration-fast) var(--ease-bounce),
+    height var(--duration-fast) var(--ease-bounce);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dark .james-radio-group > .james-radio-indicator {
+  background-color: #262624;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3), 0 0 0 1px #434340;
+}
+
+.james-radio-group > button,
+.james-radio-group > label {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  transition: color 150ms ease-out;
+}
+
+.james-radio-group > button:focus-visible,
+.james-radio-group > label:focus-within {
+  outline: 2px solid #ea7100;
+  outline-offset: -2px;
+}
+
+/* Remove qualquer blur residual acidental */
+[class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .james-radio-group > .james-radio-indicator,
+  .james-shell-morphing [data-rail-wrap],
+  .james-shell-morphing #appSidebar,
+  .james-shell-morphing #appSidebarRail,
+  .james-shell-morphing #moduleSubSidebar,
+  [data-nav-group] > .nav-group-items,
+  [data-nav-group] .nav-group-chevron,
+  [data-nav-group] .nav-group-header svg:last-child {
+    transition-duration: 0ms !important;
+  }
+  .james-main-enter,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0ms !important;
+  }
+}

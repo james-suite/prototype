@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro 403 — Acesso negado · James</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon_48414e.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon_96x96_369ef6.png/screen.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple_touch_icon_2dcf7d.png/screen.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-fundo dark:bg-dark-fundo text-light-tinta dark:text-dark-tinta font-body antialiased" style="background-image: radial-gradient(rgba(118, 110, 100, 0.16) 1px, transparent 1px); background-size: 24px 24px;">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Top Bar -->
+    <header class="max-w-5xl w-full mx-auto px-8 pt-7 flex items-center justify-between gap-4">
+      <a href="../hoje_feed_do_dia/code.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt class="w-full h-full object-contain" style="image-rendering: pixelated;" alt="James">
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">v2.0.0</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">403</span>
+    </header>
+
+    <!-- Main Fullscreen Stage -->
+    <main class="flex-1 flex items-center justify-center px-8 py-8">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Mascot Stage (403 Acesso negado) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-xl bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha p-6 flex flex-col items-center justify-center gap-4">
+            <div class="w-52 h-52 rounded-lg bg-dark-sidebar-bg border border-dark-linha-forte p-2 flex items-center justify-center overflow-hidden">
+              <img id="mascotGif" src="data:image/png;base64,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" alt="Mascote James segurando um cadeado laranja" class="w-full h-full object-contain select-none" style="image-rendering: pixelated;">
+              <canvas id="mascotStatic" class="hidden w-full h-full object-contain select-none" style="image-rendering: pixelated;" aria-label="Mascote James segurando um cadeado laranja"></canvas>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+              <span class="w-2 h-2 rounded-xs bg-light-acao dark:bg-dark-acao"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">Área trancada · sem permissão</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message & Actions -->
+        <section class="lg:col-span-7 flex flex-col gap-6" aria-labelledby="err403-title">
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="mono-sm" class="self-start inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha font-mono text-mono-sm tabular-nums text-light-tinta-2 dark:text-dark-tinta-2">
+              <span class="font-semibold text-light-acao-tinta dark:text-dark-acao-tinta">403</span>
+              <span aria-hidden="true">·</span>
+              <span>Acesso negado</span>
+            </span>
+            <h1 id="err403-title" data-design-text-token="display-md" class="font-headline text-display-md text-light-tinta dark:text-dark-tinta text-balance">Essa porta está trancada pra ti.</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-light-tinta-2 dark:text-dark-tinta-2 max-w-prose text-pretty">Tu não tens permissão para ver esta área ou este registro no momento. Se achares que deveria estar liberado, vale conferir com quem administra a conta.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="../hoje_feed_do_dia/code.html" class="px-6 py-3 rounded bg-light-acao hover:bg-light-acao-hover text-light-acao-texto font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-snappy focus:outline-none focus:ring-2 focus:ring-light-foco">
+              <span data-design-text-token="label-lg">Voltar para Hoje</span>
+            </a>
+            <a href="../hoje_feed_do_dia/code.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }" class="px-4 py-3 rounded border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo font-label text-label-lg text-light-tinta dark:text-dark-tinta transition-colors duration-snappy">
+              <span data-design-text-token="label-lg">Página anterior</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-8 pb-6 flex items-center justify-between gap-4">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Acesso protegido localmente</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Nenhum dado foi exposto</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) return;
+      var img = document.getElementById('mascotGif');
+      var canvas = document.getElementById('mascotStatic');
+      function freeze() {
+        if (!img.naturalWidth) return;
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        img.classList.add('hidden');
+        canvas.classList.remove('hidden');
+      }
+      if (img.complete) freeze(); else img.addEventListener('load', freeze);
+    })();
+  </script>
+
+
+</body></html>

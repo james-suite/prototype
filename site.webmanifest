@@ -1,0 +1,20 @@
+{
+  "name": "James — Protótipo 2.0",
+  "short_name": "James",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f8f6",
+  "theme_color": "#171716",
+  "icons": [
+    {
+      "src": "./web_app_manifest_192x192_2e4117.png/screen.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./web_app_manifest_512x512_c9bf82.png/screen.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

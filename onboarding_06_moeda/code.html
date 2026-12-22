@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding 06 — Moeda · James</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon_48414e.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon_96x96_369ef6.png/screen.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple_touch_icon_2dcf7d.png/screen.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes floatIdle { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-1.5px); } }
+    @keyframes shadowIdle { 0%, 100% { transform: scaleX(1); opacity: 0.26; } 50% { transform: scaleX(0.92); opacity: 0.18; } }
+    .mascot-float-idle { animation: floatIdle 2.5s ease-in-out infinite; }
+    .mascot-shadow-idle { transform-origin: 24px 43.5px; animation: shadowIdle 2.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-float-idle, .mascot-shadow-idle { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-fundo dark:bg-dark-fundo text-light-tinta dark:text-dark-tinta font-body antialiased" style="background-image: radial-gradient(rgba(118, 110, 100, 0.16) 1px, transparent 1px); background-size: 24px 24px;">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="max-w-5xl w-full mx-auto px-8 pt-7 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt class="w-full h-full object-contain" style="image-rendering: pixelated;" alt="James">
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">v2.0.0</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Passo 6 de 7</span>
+          <div class="w-32 h-1.5 rounded-full bg-light-rebaixo dark:bg-dark-rebaixo overflow-hidden" aria-hidden="true">
+            <div class="h-full w-[85%] rounded-full bg-light-acao dark:bg-dark-acao"></div>
+          </div>
+        </div>
+        <button id="skipAllBtn" type="button" class="px-2.5 py-1 rounded-sm font-label text-label-sm text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo transition-colors cursor-pointer">
+          <span data-design-text-token="label-sm">Pular o resto</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="flex-1 flex items-center justify-center px-8 py-8">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Mascot Host (Thinking) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-xl bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha p-6 flex flex-col items-center justify-center gap-4">
+            <div class="w-48 h-48 rounded-lg bg-dark-sidebar-bg border border-dark-linha-forte p-2 flex items-center justify-center overflow-hidden">
+              <img src="data:image/png;base64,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" alt="Mascote James pensando na moeda" class="w-full h-full object-contain select-none" style="image-rendering: pixelated;">
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+              <span class="w-2 h-2 rounded-full bg-light-alerta dark:bg-dark-alerta"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">Pensando · moeda principal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Form -->
+        <form id="stepForm" class="lg:col-span-7 flex flex-col gap-6" novalidate>
+          <div class="flex flex-col gap-2">
+            <h1 data-design-text-token="display-md" class="font-headline text-display-md text-light-tinta dark:text-dark-tinta text-balance">Em que moeda tu pensas?</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-light-tinta-2 dark:text-dark-tinta-2 text-pretty">Uso essa moeda como padrão para teus resumos, metas e orçamentos.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Moeda principal">
+            <button type="button" data-currency-opt="BRL" class="currency-card text-left rounded-lg border-2 border-light-acao dark:border-dark-acao bg-light-acao-suave dark:bg-dark-acao-suave p-4 flex flex-col gap-2 cursor-pointer transition-colors">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-tinta dark:text-dark-tinta tabular-nums">R$</span>
+                <span class="currency-dot w-2.5 h-2.5 rounded-full bg-light-acao dark:bg-dark-acao"></span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-tinta dark:text-dark-tinta">Real brasileiro</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">BRL</span>
+              </div>
+            </button>
+
+            <button type="button" data-currency-opt="USD" class="currency-card text-left rounded-lg border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo p-4 flex flex-col gap-2 cursor-pointer transition-colors">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-tinta dark:text-dark-tinta tabular-nums">US$</span>
+                <span class="currency-dot w-2.5 h-2.5 rounded-full border border-light-linha-forte dark:border-dark-linha-forte"></span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-tinta dark:text-dark-tinta">Dólar americano</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">USD</span>
+              </div>
+            </button>
+
+            <button type="button" data-currency-opt="EUR" class="currency-card text-left rounded-lg border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo p-4 flex flex-col gap-2 cursor-pointer transition-colors">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-tinta dark:text-dark-tinta tabular-nums">€</span>
+                <span class="currency-dot w-2.5 h-2.5 rounded-full border border-light-linha-forte dark:border-dark-linha-forte"></span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-tinta dark:text-dark-tinta">Euro</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">EUR</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <a href="../onboarding_05_tema/code.html" class="px-4 py-2.5 rounded border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo font-label text-label-lg text-light-tinta dark:text-dark-tinta inline-flex items-center gap-2 transition-colors duration-snappy">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+              <span data-design-text-token="label-lg">Voltar</span>
+            </a>
+            <div class="flex items-center gap-3">
+              <button id="skipStepBtn" type="button" class="px-3.5 py-2.5 rounded font-label text-label-lg text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo transition-colors cursor-pointer">
+                <span data-design-text-token="label-lg">Pular por agora</span>
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded bg-light-acao hover:bg-light-acao-hover text-light-acao-texto font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-snappy focus:outline-none focus:ring-2 focus:ring-light-foco cursor-pointer">
+                <span data-design-text-token="label-lg">Continuar</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-8 pb-6 flex items-center justify-between gap-4">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Instalação pessoal privada</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Enter para avançar</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var selectedCurrency = 'BRL';
+      var cards = document.querySelectorAll('.currency-card');
+
+      function selectCurrency(code) {
+        selectedCurrency = code;
+        cards.forEach(function (card) {
+          var active = card.getAttribute('data-currency-opt') === code;
+          var dot = card.querySelector('.currency-dot');
+          if (active) {
+            card.className = 'currency-card text-left rounded-lg border-2 border-light-acao dark:border-dark-acao bg-light-acao-suave dark:bg-dark-acao-suave p-4 flex flex-col gap-2 cursor-pointer transition-colors';
+            dot.className = 'currency-dot w-2.5 h-2.5 rounded-full bg-light-acao dark:bg-dark-acao';
+          } else {
+            card.className = 'currency-card text-left rounded-lg border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo p-4 flex flex-col gap-2 cursor-pointer transition-colors';
+            dot.className = 'currency-dot w-2.5 h-2.5 rounded-full border border-light-linha-forte dark:border-dark-linha-forte';
+          }
+        });
+      }
+
+      try {
+        var saved = JSON.parse(sessionStorage.getItem('james_onboarding') || '{}');
+        if (saved.theme === 'dark') document.documentElement.classList.add('dark');
+        if (saved.currency) selectCurrency(saved.currency);
+      } catch (e) {}
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectCurrency(card.getAttribute('data-currency-opt'));
+        });
+      });
+
+      function saveAndGo(nextUrl, skipped) {
+        try {
+          var data = JSON.parse(sessionStorage.getItem('james_onboarding') || '{}');
+          data.skipped = data.skipped || {};
+          if (skipped) {
+            data.skipped.currency = true;
+          } else {
+            data.currency = selectedCurrency;
+            delete data.skipped.currency;
+          }
+          sessionStorage.setItem('james_onboarding', JSON.stringify(data));
+        } catch (ex) {}
+        window.location.href = nextUrl;
+      }
+
+      document.getElementById('stepForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveAndGo('../onboarding_07_fuso_hor_rio/code.html', false);
+      });
+      document.getElementById('skipStepBtn').addEventListener('click', function () {
+        saveAndGo('../onboarding_07_fuso_hor_rio/code.html', true);
+      });
+      document.getElementById('skipAllBtn').addEventListener('click', function () {
+        try {
+          var data = JSON.parse(sessionStorage.getItem('james_onboarding') || '{}');
+          data.skipped = Object.assign(data.skipped || {}, { currency: true, timezone: true });
+          sessionStorage.setItem('james_onboarding', JSON.stringify(data));
+        } catch (ex) {}
+        window.location.href = '../onboarding-08-pronto/Onboarding08Pronto.html';
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+          saveAndGo('../onboarding_07_fuso_hor_rio/code.html', false);
+        }
+      });
+
+      function r(x, y, w, h, fill, op) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (op ? ' opacity="' + op + '"' : '') + ' />';
+      }
+      function renderMascot(t) {
+        var svg = document.getElementById('jamesMascotSvg');
+        if (!svg) return;
+        var glowPulse = (t % 8 < 4);
+        var coreColor = glowPulse ? '#f0e4d2' : '#ffb84d';
+        var bodyY = (t % 10 >= 5) ? -1 : 0;
+        var lookSeq = [1, 1, 1, 1, -1, 0];
+        var dx = lookSeq[Math.floor(t / 4) % lookSeq.length];
+        var dy = (Math.floor(t / 4) % lookSeq.length === 2 || Math.floor(t / 4) % lookSeq.length === 3) ? -1 : 0;
+        var lx = 18 + dx, rx = 26 + dx, ey = 15 + dy;
+        var cy = (t % 8 < 4) ? 25 : 26;
+        var fy = (t % 8 < 4) ? 26 : 27;
+        var beamPulse = (t % 6 < 3) ? '0.78' : '0.48';
+        var s = '';
+        s += '<g class="mascot-shadow-idle">' + r(15, 43, 18, 1, '#171716', '0.26') + r(17, 44, 14, 1, '#171716', '0.16') + '</g>';
+        s += '<g class="mascot-float-idle">';
+        s += r(17, 34, 5, 7, '#171716') + r(16, 40, 6, 2, '#171716') + r(18, 34, 3, 6, '#262624');
+        s += r(26, 34, 5, 7, '#171716') + r(26, 40, 6, 2, '#171716') + r(27, 34, 3, 6, '#262624');
+        s += '<g transform="translate(0,' + bodyY + ')">';
+        s += r(17, 26, 14, 10, '#171716') + r(16, 27, 16, 8, '#171716') + r(18, 27, 12, 8, '#262624') + r(20, 29, 8, 5, '#2e2e2c');
+        s += r(13, cy, 4, 4, '#171716') + r(14, cy + 1, 2, 2, '#262624');
+        s += r(32, fy + 1, 3, 4, '#171716') + r(32, fy + 2, 2, 2, '#262624') + r(34, fy, 4, 3, '#434340') + r(38, fy - 1, 1, 5, '#171716') + r(38, fy, 1, 3, '#f0e4d2');
+        s += r(39, fy, 3, 3, '#f58216', beamPulse) + r(42, fy - 1, 3, 5, '#f58216', '0.42') + r(45, fy - 2, 2, 7, '#f58216', '0.20');
+        s += '</g>';
+        s += '<g transform="translate(0,' + bodyY + ')">';
+        s += r(15, 8, 18, 16, '#171716') + r(13, 10, 22, 13, '#171716');
+        s += r(21, 3, 6, 1, '#171716') + r(20, 4, 8, 6, '#171716') + r(21, 4, 6, 5, '#d06f13') + r(22, 4, 4, 4, '#f58216') + r(23, 4, 2, 1, '#f0e4d2', '0.6');
+        s += r(11, 5, 6, 2, '#171716') + r(10, 7, 9, 5, '#171716') + r(12, 11, 7, 3, '#171716') + r(11, 7, 7, 4, '#d06f13') + r(12, 6, 4, 4, '#f58216') + r(13, 9, 4, 3, '#d06f13') + r(12, 6, 2, 1, '#f0e4d2', '0.55');
+        s += r(31, 5, 6, 2, '#171716') + r(29, 7, 9, 5, '#171716') + r(29, 11, 7, 3, '#171716') + r(30, 7, 7, 4, '#d06f13') + r(32, 6, 4, 4, '#f58216') + r(31, 9, 4, 3, '#d06f13') + r(34, 6, 2, 1, '#f0e4d2', '0.45');
+        s += r(6, 13, 5, 1, '#171716') + r(7, 14, 9, 6, '#171716') + r(10, 20, 8, 4, '#171716') + r(8, 14, 7, 5, '#d06f13') + r(9, 14, 4, 3, '#f58216') + r(11, 19, 6, 3, '#9d5300') + r(13, 20, 4, 2, '#d06f13');
+        s += r(37, 13, 5, 1, '#171716') + r(32, 14, 9, 6, '#171716') + r(30, 20, 8, 4, '#171716') + r(33, 14, 7, 5, '#d06f13') + r(35, 14, 4, 3, '#f58216') + r(31, 19, 6, 3, '#9d5300') + r(31, 20, 4, 2, '#d06f13');
+        s += r(16, 24, 16, 3, '#171716') + r(17, 24, 14, 2, '#9d5300') + r(19, 24, 10, 1, '#d06f13');
+        s += r(16, 11, 16, 13, '#1e1e1c');
+        s += r(lx, ey, 4, 4, '#9d5300', '0.55') + r(lx + 1, ey, 2, 4, '#f58216') + r(lx, ey + 1, 4, 2, '#f58216') + r(lx + 1, ey + 1, 2, 2, coreColor);
+        s += r(rx, ey, 4, 4, '#9d5300', '0.55') + r(rx + 1, ey, 2, 4, '#f58216') + r(rx, ey + 1, 4, 2, '#f58216') + r(rx + 1, ey + 1, 2, 2, coreColor);
+        s += r(20, 26, 8, 3, '#171716') + r(21, 26, 2, 3, '#f58216') + r(25, 26, 2, 3, '#f58216') + r(23, 27, 2, 1, '#d06f13');
+        s += '</g>';
+        s += '</g>';
+        svg.innerHTML = s;
+      }
+
+      var tick = 0;
+      renderMascot(tick);
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        setInterval(function () { tick += 1; renderMascot(tick); }, 110);
+      }
+    })();
+  </script>
+
+
+</body></html>

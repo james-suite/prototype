@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro — Falha na importação · James</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon_48414e.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon_96x96_369ef6.png/screen.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple_touch_icon_2dcf7d.png/screen.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-fundo dark:bg-dark-fundo text-light-tinta dark:text-dark-tinta font-body antialiased" style="background-image: radial-gradient(rgba(118, 110, 100, 0.16) 1px, transparent 1px); background-size: 24px 24px;">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Top Bar -->
+    <header class="max-w-5xl w-full mx-auto px-8 pt-7 flex items-center justify-between gap-4">
+      <a href="../hoje_feed_do_dia/code.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt class="w-full h-full object-contain" style="image-rendering: pixelated;" alt="James">
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">v2.0.0</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Importação</span>
+    </header>
+
+    <!-- Main Fullscreen Stage -->
+    <main class="flex-1 flex items-center justify-center px-8 py-8">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Mascot Stage (Falha na importação) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-xl bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha p-6 flex flex-col items-center justify-center gap-4">
+            <div class="w-52 h-52 rounded-lg bg-dark-sidebar-bg border border-dark-linha-forte p-2 flex items-center justify-center overflow-hidden">
+              <img id="mascotGif" src="data:image/png;base64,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" alt="Mascote James segurando um arquivo que não pôde ser importado" class="w-full h-full object-contain select-none" style="image-rendering: pixelated;">
+              <canvas id="mascotStatic" class="hidden w-full h-full object-contain select-none" style="image-rendering: pixelated;" aria-label="Mascote James segurando um arquivo que não pôde ser importado"></canvas>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+              <span class="w-2 h-2 rounded-xs bg-light-ok dark:bg-dark-ok"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">Nada foi alterado por aqui</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message & Actions -->
+        <section class="lg:col-span-7 flex flex-col gap-6" aria-labelledby="errImport-title">
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="mono-sm" class="self-start inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">
+              <span class="font-semibold text-light-acao-tinta dark:text-dark-acao-tinta">Importação</span>
+              <span aria-hidden="true">·</span>
+              <span>Arquivo não importado</span>
+            </span>
+            <h1 id="errImport-title" data-design-text-token="display-md" class="font-headline text-display-md text-light-tinta dark:text-dark-tinta text-balance">Não deu para importar esse arquivo.</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-light-tinta-2 dark:text-dark-tinta-2 max-w-prose text-pretty">Encontrei um problema ao ler o arquivo que tu enviaste. Fica tranquilo: nada foi importado e nenhum dado teu foi alterado.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="../migra_o_e_portabilidade_james_v2.0.0/code.html" class="px-6 py-3 rounded bg-light-acao hover:bg-light-acao-hover text-light-acao-texto font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-snappy focus:outline-none focus:ring-2 focus:ring-light-foco">
+              <span data-design-text-token="label-lg">Revisar arquivo</span>
+            </a>
+            <a href="../migra_o_e_portabilidade_james_v2.0.0/code.html" class="px-4 py-3 rounded border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo font-label text-label-lg text-light-tinta dark:text-dark-tinta transition-colors duration-snappy">
+              <span data-design-text-token="label-lg">Tentar outro arquivo</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-8 pb-6 flex items-center justify-between gap-4">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Teus registros seguem intactos</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Importação cancelada com segurança</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) return;
+      var img = document.getElementById('mascotGif');
+      var canvas = document.getElementById('mascotStatic');
+      function freeze() {
+        if (!img.naturalWidth) return;
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        img.classList.add('hidden');
+        canvas.classList.remove('hidden');
+      }
+      if (img.complete) freeze(); else img.addEventListener('load', freeze);
+    })();
+  </script>
+
+
+</body></html>

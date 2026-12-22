@@ -1,0 +1,1467 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investimentos — Nova Movimentação</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon_48414e.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon_96x96_369ef6.png/screen.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple_touch_icon_2dcf7d.png/screen.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style data-shell-rail-style>
+    @media (min-width: 1024px) {
+      [data-rail-wrap] {
+        width: 60px;
+        flex-shrink: 0;
+        position: relative;
+      }
+      [data-rail-wrap] #appSidebarRail {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 60px;
+        z-index: 40;
+        transition:
+          width 180ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 180ms ease-out,
+          box-shadow 180ms ease-out;
+        will-change: width;
+      }
+      [data-rail-wrap] #appSidebarRail .rail-center {
+        justify-content: flex-start;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      [data-rail-wrap] #appSidebarRail .rail-hide {
+        opacity: 0;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity 150ms ease-out, max-width 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      [data-rail-wrap]:hover #appSidebarRail,
+      [data-rail-wrap].rail-open #appSidebarRail {
+        width: 278px;
+        background-color: #ffffff;
+        border-color: #d2d2cd;
+        box-shadow: 0 14px 32px rgba(28, 25, 23, 0.12), 0 2px 8px rgba(28, 25, 23, 0.06);
+      }
+      .dark [data-rail-wrap]:hover #appSidebarRail,
+      .dark [data-rail-wrap].rail-open #appSidebarRail {
+        background-color: #262624;
+        border-color: #434340;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+      }
+      [data-rail-wrap]:hover #appSidebarRail .rail-hide,
+      [data-rail-wrap].rail-open #appSidebarRail .rail-hide {
+        opacity: 1;
+        max-width: 200px;
+        pointer-events: auto;
+      }
+      [data-rail-wrap] ~ #moduleSubSidebar {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        transition:
+          opacity 160ms ease-out,
+          transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+          visibility 0s linear 0s;
+      }
+      [data-rail-wrap]:hover ~ #moduleSubSidebar,
+      [data-rail-wrap].rail-open ~ #moduleSubSidebar,
+      body.rail-overlay-active #moduleSubSidebar {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transform: translateX(-8px);
+        border-color: transparent !important;
+        box-shadow: none !important;
+        pointer-events: none;
+        transition:
+          opacity 140ms ease-out,
+          transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          visibility 0s linear 140ms;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-rail-wrap] #appSidebarRail,
+      [data-rail-wrap] #appSidebarRail .rail-hide,
+      [data-rail-wrap] ~ #moduleSubSidebar {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <style data-nav-groups-style>
+    .nav-group-body {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-out;
+    }
+    .nav-group-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+    [data-nav-group][data-collapsed="true"] .nav-group-body {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+    }
+    [data-nav-group][data-collapsed="true"] .nav-group-chevron {
+      transform: rotate(-90deg);
+    }
+    [data-nav-group][data-collapsed="true"][data-has-active="true"] [data-group-active-dot] {
+      opacity: 1;
+    }
+    @media (min-width: 1024px) {
+      [data-rail-wrap] #appSidebarRail .nav-group-header.rail-hide {
+        height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin: 0;
+      }
+      [data-rail-wrap]:hover #appSidebarRail .nav-group-header.rail-hide,
+      [data-rail-wrap].rail-open #appSidebarRail .nav-group-header.rail-hide {
+        height: auto;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+      }
+      [data-rail-wrap]:hover #appSidebarRail .rail-group-sep,
+      [data-rail-wrap].rail-open #appSidebarRail .rail-group-sep {
+        display: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-group-body, .nav-group-chevron {
+        transition: none !important;
+      }
+    }
+  </style>
+  <style data-james-controls-style>
+    /* Custom Scrollbars */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #d2d2cd transparent;
+    }
+    .dark * {
+      scrollbar-color: #434340 transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: #d2d2cd;
+      border-radius: 9999px;
+    }
+    .dark *::-webkit-scrollbar-thumb {
+      background: #434340;
+    }
+    /* Custom Checkbox */
+    .j-checkbox-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+    .j-checkbox-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .j-checkbox-box {
+      width: 1rem;
+      height: 1rem;
+      border-radius: 4px;
+      border: 1.5px solid #d2d2cd;
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: background-color 140ms ease-out, border-color 140ms ease-out;
+      pointer-events: none;
+    }
+    .dark .j-checkbox-box {
+      border-color: #434340;
+      background-color: #2e2e2c;
+    }
+    .j-checkbox-box svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 120ms ease-out, transform 120ms ease-out;
+    }
+    .j-checkbox-input:checked + .j-checkbox-box {
+      background-color: #f58216;
+      border-color: #f58216;
+    }
+    .dark .j-checkbox-input:checked + .j-checkbox-box {
+      background-color: #c76a00;
+      border-color: #c76a00;
+    }
+    .j-checkbox-input:checked + .j-checkbox-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .j-checkbox-input:focus-visible + .j-checkbox-box {
+      outline: 2px solid #ea7100;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .j-checkbox-box, .j-checkbox-box svg {
+        transition: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-sidebar-bg dark:bg-dark-sidebar-bg text-light-tinta dark:text-dark-tinta font-body antialiased">
+  <div class="min-h-[1024px] lg:h-[1024px] lg:overflow-hidden flex flex-col lg:p-2 lg:gap-2" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:h-[1024px]===lg:h-[100dvh]">
+
+    <!-- Mobile Topbar -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-light-sidebar-bg dark:bg-dark-sidebar-bg border-b border-light-linha dark:border-dark-linha">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="toggleMobileNav()" aria-label="Abrir menu" class="w-8 h-8 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-light-tinta dark:text-dark-tinta flex items-center justify-center shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <div class="w-7 h-7 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte text-brand-orange flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt="Mascote James" class="w-full h-full object-contain" style="image-rendering: pixelated;">
+        </div>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-tinta dark:text-dark-tinta">James</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="openCmdPalette()" aria-label="Buscar" class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span data-design-text-token="label-sm" class="text-label-sm">Buscar</span>
+        </button>
+        <button type="button" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema" class="w-8 h-8 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-center transition-colors duration-snappy ease-snappy shrink-0 cursor-pointer">
+          <svg class="w-3.5 h-3.5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          <svg class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+      </div>
+    </header>
+
+      <div id="moldToast" class="hidden px-4 py-2.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-label-md font-semibold">Salvo! Pronto para criar o próximo.</div>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden fixed inset-0 z-50 lg:hidden flex">
+      <div class="fixed inset-0 bg-black/45" onclick="toggleMobileNav()"></div>
+      <aside class="relative z-10 w-64 max-w-[85vw] h-full overflow-y-auto flex flex-col bg-light-sidebar-bg dark:bg-dark-sidebar-bg border-r border-light-linha dark:border-dark-linha p-3 gap-3">
+        <div class="flex items-center justify-between px-1 py-0.5">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte text-brand-orange flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true"><img src="../assets/cached-b7fa373141.svg" alt="Mascote James" class="w-full h-full object-contain" style="image-rendering: pixelated;"></div>
+            <span class="font-headline text-label-lg text-light-tinta dark:text-dark-tinta">James</span><span class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">v2.0.0</span>
+          </div>
+          <button type="button" onclick="toggleMobileNav()" aria-label="Fechar menu" class="w-8 h-8 rounded bg-light-rebaixo dark:bg-dark-rebaixo text-light-tinta-2 flex items-center justify-center cursor-pointer">✕</button>
+        </div>
+        <nav aria-label="Menu móvel" class="flex flex-col gap-0.5">
+          <a href="../dashboard_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="9" rx="2"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="11" width="7" height="10" rx="2"></rect><rect x="3" y="15" width="8" height="6" rx="1.5"></rect></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Início</span>
+            </span>
+          </a>
+          <a href="../chat_central_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h10a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 17 17H9l-4.5 3.5V5.5Z"></path><path d="M12 7.5v5M9.5 10h5"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Chat</span>
+            </span>
+          </a>
+          <a href="../finan_as_dashboard/code.html" aria-current="page" class="h-9 px-2.5 rounded bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19"></path><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Finanças</span>
+            </span>
+          </a>
+          <a href="../acertos_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16l-4-4 4-4M3 12h11M17 8l4 4-4 4M21 12H10"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Acertos</span>
+            </span>
+          </a>
+          <a href="../contatos_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.25"></circle><path d="M3.5 19.5c0-3.1 2.7-5 6-5s6 1.9 6 5"></path><circle cx="17" cy="9.5" r="2.25"></circle><path d="M17.5 14.75c1.9.4 3.25 1.85 3.25 4.25"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Contatos</span>
+            </span>
+          </a>
+          <a href="../agenda_e_tarefas_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path><path d="m9 14.5 2 2 4-4"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Agenda</span>
+            </span>
+          </a>
+          <a href="../produtos_e_pre_os_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.25" fill="currentColor" stroke="none"></circle></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Produtos</span>
+            </span>
+          </a>
+          <a href="../ve_culos_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.8-5a2 2 0 0 1 1.9-1.3h6.6a2 2 0 0 1 1.9 1.3L19 13"></path><rect x="3.5" y="13" width="17" height="5" rx="1.5"></rect><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="16.5" cy="18" r="1.5"></circle></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Veículos</span>
+            </span>
+          </a>
+          <a href="#" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Casa</span>
+            </span>
+          </a>
+          <a href="../patrim_nio_e_bens_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Patrimônio</span>
+            </span>
+          </a>
+          <a href="../sa_de_e_treinos_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5.2 5.2 0 0 1 9-4.5A5.2 5.2 0 0 1 21 12c-2 4.5-9 9-9 9Z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Saúde</span>
+            </span>
+          </a>
+          <a href="#" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Mídia</span>
+            </span>
+          </a>
+          <a href="#" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16M6 11v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7M9 7V4M12 7V4M15 7V4"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Cozinha</span>
+            </span>
+          </a>
+          <a href="#" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Viagens</span>
+            </span>
+          </a>
+          <a href="#" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Links</span>
+            </span>
+          </a>
+          <a href="../di_rio_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Diário</span>
+            </span>
+          </a>
+          <a href="../documentos_e_comprovantes_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Documentos</span>
+            </span>
+          </a>
+          <a href="../lugares_e_visitas_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5a6 6 0 1 1 12 0C18 15.7 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2"></circle></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Lugares</span>
+            </span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-3 border-t border-light-linha dark:border-dark-linha flex flex-col gap-0.5">
+          <a href="../notifica_es_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4.5 2 6.5 2 6.5H4.5s2-2 2-6.5Z"></path><path d="M10 19.5a2.2 2.2 0 0 0 4 0"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Notificações</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-xs bg-erro-solido text-white whitespace-nowrap shrink-0"><span data-design-text-token="label-sm" class="text-label-sm tabular-nums">3</span></span>
+          </a>
+          <a href="../logs_e_auditoria_james_v2.0.0/code.html" class="h-9 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-between gap-2 transition-colors duration-snappy ease-snappy">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"></path><path d="M14.5 3.5V8H19"></path><path d="M8.5 13h7M8.5 16.5h4.5"></path></svg>
+              <span data-design-text-token="body-md" class="text-body-md truncate">Auditoria</span>
+            </span>
+          </a>
+        <div class="relative mt-1" data-user-menu>
+          <button type="button" onclick="toggleUserMenu(this)" aria-expanded="false" aria-haspopup="menu" class="w-full flex items-center gap-2.5 px-2 py-1.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta transition-colors duration-snappy ease-snappy cursor-pointer">
+            <span class="w-6 h-6 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta dark:text-dark-tinta flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="text-label-sm">UL</span>
+            </span>
+            <span data-design-text-token="body-md" class="text-body-md flex-1 text-left truncate">Usuário Local</span>
+            <svg class="w-3.5 h-3.5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+          </button>
+          <div role="menu" class="user-menu-popover hidden absolute bottom-full left-0 right-0 mb-1.5 bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte rounded-md p-1.5 shadow-lg z-30 flex flex-col gap-0.5">
+            <a role="menuitem" href="../configura_es_e_perfil/code.html#perfil" class="h-8 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md transition-colors duration-snappy ease-snappy"><span>Perfil</span></a>
+            <a role="menuitem" href="../configura_es_e_perfil/code.html" class="h-8 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md transition-colors duration-snappy ease-snappy"><span>Configurações</span></a>
+            <a role="menuitem" href="../configura_es_e_perfil/code.html#dados" class="h-8 px-2.5 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md transition-colors duration-snappy ease-snappy"><span>Portabilidade/backup</span></a>
+            <a role="menuitem" href="../acesso_james_v2.0.0/code.html" class="h-8 px-2.5 rounded text-light-erro dark:text-dark-erro hover:bg-light-erro-suave dark:hover:bg-dark-erro-suave flex items-center gap-2 text-body-md transition-colors duration-snappy ease-snappy"><span>Sair</span></a>
+          </div>
+        </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Desktop Fixed Top Header -->
+    <header id="desktopTopHeader" class="hidden lg:flex items-center justify-between gap-4 h-12 px-3 bg-light-sidebar-bg dark:bg-dark-sidebar-bg shrink-0 z-30">
+      <!-- Brand -->
+      <a href="../dashboard_james_v2.0.0/code.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <div class="w-7 h-7 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt="Mascote James" class="w-full h-full object-contain" style="image-rendering: pixelated;">
+        </div>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">v2.0.0</span>
+        <span class="w-2 h-2 rounded-full bg-light-ok dark:bg-dark-ok shrink-0" title="Ollama online"></span>
+      </a>
+
+      <!-- Global Search -->
+      <button type="button" onclick="openCmdPalette()" title="Busca global (Ctrl+K)" class="flex-1 max-w-md h-8 px-3 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha hover:border-light-acao-tinta dark:hover:border-dark-acao-tinta text-light-tinta-2 dark:text-dark-tinta-2 flex items-center justify-between gap-2 transition-colors duration-snappy cursor-pointer">
+        <span class="flex items-center gap-2 min-w-0">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span data-design-text-token="body-md" class="text-body-md truncate">Busca global...</span>
+        </span>
+        <span data-shortcut-k data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 shrink-0">Ctrl+K</span>
+      </button>
+
+      <!-- Right Actions: + Novo, Notificações, Tema, Perfil -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- + Novo Dropdown -->
+        <div class="relative" data-novo-menu>
+          <button type="button" onclick="toggleNovoMenu(this)" aria-expanded="false" aria-haspopup="menu" class="h-8 px-3 rounded-sm bg-light-acao dark:bg-dark-acao hover:bg-light-acao-hover text-light-acao-texto dark:text-dark-acao-texto text-label-sm font-semibold inline-flex items-center gap-1.5 transition-colors duration-snappy cursor-pointer">
+            <span>+ Novo</span>
+            <svg class="w-3.5 h-3.5 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div role="menu" class="novo-menu-popover hidden absolute right-0 top-full mt-1.5 w-52 bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte rounded-md p-1.5 shadow-lg z-50 flex flex-col gap-0.5">
+            <a role="menuitem" href="../finan_as_nova_transa_o/code.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Nova transação</a>
+            <a role="menuitem" href="../agenda_novo_compromisso/code.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Novo compromisso</a>
+            <a role="menuitem" href="../acertos_novo_acerto/code.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Novo acerto</a>
+            <a role="menuitem" href="../agenda_nova_tarefa/code.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Nova tarefa</a>
+            <a role="menuitem" href="../di_rio_nova_entrada/code.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Nova entrada no Diário</a>
+            <a role="menuitem" href="../links_ler_depois/code.html" class="h-8 px-2.5 rounded-sm text-body-md text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2">Salvar link</a>
+          </div>
+        </div>
+
+        <!-- Notificações -->
+        <a href="../notifica_es_james_v2.0.0/code.html" title="Notificações" aria-label="Notificações (3)" class="relative h-8 w-8 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha hover:border-light-linha-forte text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-center transition-colors duration-snappy">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4.5 2 6.5 2 6.5H4.5s2-2 2-6.5Z"></path><path d="M10 19.5a2.2 2.2 0 0 0 4 0"></path></svg>
+          <span class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-xs bg-erro-solido text-white font-mono text-[10px] leading-4 text-center tabular-nums">3</span>
+        </a>
+
+        <!-- Tema -->
+        <button type="button" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema" class="w-8 h-8 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta hover:border-light-linha-forte flex items-center justify-center transition-colors duration-snappy cursor-pointer shrink-0">
+          <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+
+        <!-- Perfil / Usuário -->
+        <div class="relative" data-user-menu>
+          <button type="button" onclick="toggleUserMenu(this)" aria-expanded="false" aria-haspopup="menu" class="h-8 px-2 rounded-sm bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha hover:border-light-linha-forte text-light-tinta dark:text-dark-tinta flex items-center gap-2 transition-colors duration-snappy cursor-pointer">
+            <span class="w-5 h-5 rounded-xs bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta text-label-sm font-semibold flex items-center justify-center shrink-0">UL</span>
+            <span class="text-label-sm font-medium hidden xl:inline">Usuário Local</span>
+            <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div role="menu" class="user-menu-popover hidden absolute right-0 top-full mt-1.5 w-52 bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte rounded-md p-1.5 shadow-lg z-50 flex flex-col gap-0.5">
+            <a role="menuitem" href="../configura_es_e_perfil/code.html#perfil" class="h-8 px-2.5 rounded-sm text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md">Perfil</a>
+            <a role="menuitem" href="../configura_es_e_perfil/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md">Configurações</a>
+            <a role="menuitem" href="../configura_es_e_perfil/code.html#dados" class="h-8 px-2.5 rounded-sm text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta flex items-center gap-2 text-body-md">Portabilidade/backup</a>
+            <a role="menuitem" href="../acesso_james_v2.0.0/code.html" class="h-8 px-2.5 rounded-sm text-light-erro dark:text-dark-erro hover:bg-light-erro-suave dark:hover:bg-dark-erro-suave flex items-center gap-2 text-body-md">Sair</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Desktop Shell Body -->
+    <div class="flex-1 min-h-0 flex flex-col lg:flex-row lg:gap-2 relative">
+    <!-- Rail (60px -> expands in overlay on hover) -->
+    <div data-rail-wrap class="hidden lg:flex shrink-0 lg:h-full relative z-30">
+      <aside id="appSidebarRail" class="h-full overflow-hidden flex flex-col bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg px-1.5 py-1.5 gap-1">
+        <nav aria-label="Módulos principais" class="flex-1 min-h-0 overflow-hidden flex flex-col gap-px">
+          <a href="../dashboard_james_v2.0.0/code.html" title="Início" aria-label="Início" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="9" rx="2"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="11" width="7" height="10" rx="2"></rect><rect x="3" y="15" width="8" height="6" rx="1.5"></rect></svg>
+            <span class="rail-hide text-body-md truncate">Início</span>
+          </a>
+          <a href="../hoje_feed_do_dia/code.html" title="Hoje" aria-label="Hoje" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            <span class="rail-hide text-body-md truncate">Hoje</span>
+          </a>
+          <a href="../chat_central_james_v2.0.0/code.html" title="Chat" aria-label="Chat" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h10a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 17 17H9l-4.5 3.5V5.5Z"></path><path d="M12 7.5v5M9.5 10h5"></path></svg>
+            <span class="rail-hide text-body-md truncate">Chat</span>
+          </a>
+<div class="rail-group-sep my-0.5 border-t border-light-linha dark:border-dark-linha"></div>
+        <div data-nav-group="dinheiro" data-collapsed="false" data-has-active="true" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="true" class="nav-group-header rail-hide w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Dinheiro</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../finan_as_dashboard/code.html" title="Finanças" aria-label="Finanças" aria-current="page" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19"></path><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            <span class="rail-hide text-body-md truncate">Finanças</span>
+          </a>
+          <a href="../acertos_james_v2.0.0/code.html" title="Acertos" aria-label="Acertos" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16l-4-4 4-4M3 12h11M17 8l4 4-4 4M21 12H10"></path></svg>
+            <span class="rail-hide text-body-md truncate">Acertos</span>
+          </a>
+          <a href="../produtos_e_pre_os_james_v2.0.0/code.html" title="Produtos" aria-label="Produtos" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.25" fill="currentColor" stroke="none"></circle></svg>
+            <span class="rail-hide text-body-md truncate">Produtos</span>
+          </a>
+          <a href="../patrim_nio_e_bens_james_v2.0.0/code.html" title="Patrimônio" aria-label="Patrimônio" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+            <span class="rail-hide text-body-md truncate">Patrimônio</span>
+          </a>
+          </div></div>
+        </div>
+<div class="rail-group-sep my-0.5 border-t border-light-linha dark:border-dark-linha"></div>
+        <div data-nav-group="organizacao" data-collapsed="false" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="true" class="nav-group-header rail-hide w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Organização</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../agenda_e_tarefas_james_v2.0.0/code.html" title="Agenda" aria-label="Agenda" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path><path d="m9 14.5 2 2 4-4"></path></svg>
+            <span class="rail-hide text-body-md truncate">Agenda</span>
+          </a>
+          <a href="../contatos_james_v2.0.0/code.html" title="Contatos" aria-label="Contatos" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.25"></circle><path d="M3.5 19.5c0-3.1 2.7-5 6-5s6 1.9 6 5"></path><circle cx="17" cy="9.5" r="2.25"></circle><path d="M17.5 14.75c1.9.4 3.25 1.85 3.25 4.25"></path></svg>
+            <span class="rail-hide text-body-md truncate">Contatos</span>
+          </a>
+          <a href="../viagens_roteiro_e_carona/code.html" title="Viagens" aria-label="Viagens" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+            <span class="rail-hide text-body-md truncate">Viagens</span>
+          </a>
+          <a href="../lugares_e_visitas_james_v2.0.0/code.html" title="Lugares" aria-label="Lugares" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5a6 6 0 1 1 12 0C18 15.7 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2"></circle></svg>
+            <span class="rail-hide text-body-md truncate">Lugares</span>
+          </a>
+          <a href="../links_ler_depois/code.html" title="Links" aria-label="Links" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span class="rail-hide text-body-md truncate">Links</span>
+          </a>
+          </div></div>
+        </div>
+<div class="rail-group-sep my-0.5 border-t border-light-linha dark:border-dark-linha"></div>
+        <div data-nav-group="memoria" data-collapsed="true" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="false" class="nav-group-header rail-hide w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Memória</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../di_rio_james_v2.0.0/code.html" title="Diário" aria-label="Diário" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span class="rail-hide text-body-md truncate">Diário</span>
+          </a>
+          <a href="../documentos_e_comprovantes_james_v2.0.0/code.html" title="Documentos" aria-label="Documentos" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>
+            <span class="rail-hide text-body-md truncate">Documentos</span>
+          </a>
+          <a href="../m_dia_biblioteca/code.html" title="Mídia" aria-label="Mídia" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m10 9 5 3-5 3V9z"></path></svg>
+            <span class="rail-hide text-body-md truncate">Mídia</span>
+          </a>
+          </div></div>
+        </div>
+<div class="rail-group-sep my-0.5 border-t border-light-linha dark:border-dark-linha"></div>
+        <div data-nav-group="bens-saude" data-collapsed="false" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="true" class="nav-group-header rail-hide w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Bens e saúde</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../ve_culos_james_v2.0.0/code.html" title="Veículos" aria-label="Veículos" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.8-5a2 2 0 0 1 1.9-1.3h6.6a2 2 0 0 1 1.9 1.3L19 13"></path><rect x="3.5" y="13" width="17" height="5" rx="1.5"></rect><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="16.5" cy="18" r="1.5"></circle></svg>
+            <span class="rail-hide text-body-md truncate">Veículos</span>
+          </a>
+          <a href="../casa_im_veis_e_c_modos/code.html" title="Casa" aria-label="Casa" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path></svg>
+            <span class="rail-hide text-body-md truncate">Casa</span>
+          </a>
+          <a href="../cozinha_receita_viva_e_despensa/code.html" title="Cozinha" aria-label="Cozinha" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+            <span class="rail-hide text-body-md truncate">Cozinha</span>
+          </a>
+          <a href="../sa_de_e_treinos_james_v2.0.0/code.html" title="Saúde" aria-label="Saúde" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"></path></svg>
+            <span class="rail-hide text-body-md truncate">Saúde</span>
+          </a>
+          </div></div>
+        </div>
+        </nav>
+        <div class="pt-1 border-t border-light-linha dark:border-dark-linha flex flex-col gap-px shrink-0">
+<div class="rail-group-sep my-0.5 border-t border-light-linha dark:border-dark-linha"></div>
+        <div data-nav-group="sistema" data-collapsed="false" data-has-active="false" class="flex flex-col gap-px mt-1">
+          <button type="button" onclick="toggleNavGroup(this)" aria-expanded="true" class="nav-group-header rail-hide w-full px-2.5 py-0.5 flex items-center justify-between gap-1.5 text-label-sm uppercase tracking-wider text-light-tinta-3 dark:text-dark-tinta-3 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors duration-snappy">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="truncate">Sistema</span>
+              <span data-group-active-dot class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 opacity-0 transition-opacity duration-snappy"></span>
+            </span>
+            <svg class="nav-group-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-snappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-group-body"><div class="nav-group-inner flex flex-col gap-px">
+          <a href="../logs_e_auditoria_james_v2.0.0/code.html" title="Auditoria" aria-label="Auditoria" class="rail-center h-7 px-2.5 rounded-sm flex items-center gap-2.5 transition-colors duration-snappy text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"></path><path d="M14.5 3.5V8H19"></path><path d="M8.5 13h7M8.5 16.5h4.5"></path></svg>
+            <span class="rail-hide text-body-md truncate">Auditoria</span>
+          </a>
+          </div></div>
+        </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Compact Contextual Sidebar (~210px) -->
+    <aside id="moduleSubSidebar" class="hidden lg:flex lg:w-[210px] shrink-0 lg:h-full lg:overflow-hidden flex-col bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-2.5 gap-2">
+      <div class="px-2.5 pb-1.5 flex items-center justify-between">
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-tinta dark:text-dark-tinta">Finanças</span>
+      </div>
+      <nav aria-label="Sub-navegação de Finanças" class="flex-1 min-h-0 overflow-hidden flex flex-col gap-0.5">
+        <a href="../finan_as_dashboard/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="9" rx="2"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="11" width="7" height="10" rx="2"></rect><rect x="3" y="15" width="8" height="6" rx="1.5"></rect></svg>
+            <span class="text-body-md truncate">Dashboard</span>
+          </span>
+          
+        </a>
+        <a href="../finan_as_transa_es/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0 3-3m-3 3-3-3"></path></svg>
+            <span class="text-body-md truncate">Transações</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha font-mono text-mono-sm text-light-tinta dark:text-dark-tinta tabular-nums">148</span>
+        </a>
+        <a href="../finan_as_contas/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 18h18M12 4l9 6H3l9-6Z"></path></svg>
+            <span class="text-body-md truncate">Contas</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha font-mono text-mono-sm text-light-tinta dark:text-dark-tinta tabular-nums">4</span>
+        </a>
+        <a href="../finan_as_cart_es/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19"></path><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            <span class="text-body-md truncate">Cartões</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha font-mono text-mono-sm text-light-tinta dark:text-dark-tinta tabular-nums">3</span>
+        </a>
+        <div class="my-1.5 border-t border-light-linha dark:border-dark-linha"></div>
+        <a href="../finan_as_assinaturas/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>
+            <span class="text-body-md truncate">Assinaturas</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha font-mono text-mono-sm text-light-tinta dark:text-dark-tinta tabular-nums">9</span>
+        </a>
+        <a href="../finan_as_recorr_ncias/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <span class="text-body-md truncate">Recorrências</span>
+          </span>
+          
+        </a>
+        <a href="../finan_as_relat_rios/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path></svg>
+            <span class="text-body-md truncate">Relatórios</span>
+          </span>
+          
+        </a>
+        <a href="../finan_as_investimentos/code.html" aria-current="page" class="h-8 px-2.5 rounded-sm bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M16 7h5v5"></path></svg>
+            <span class="text-body-md truncate">Investimentos</span>
+          </span>
+          
+        </a>
+        <a href="../finan_as_tags/code.html" class="h-8 px-2.5 rounded-sm text-light-tinta dark:text-dark-tinta font-medium hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo flex items-center justify-between gap-2 transition-colors duration-snappy">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7.5" cy="7.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            <span class="text-body-md truncate">Tags</span>
+          </span>
+          
+        </a>
+      </nav>
+    </aside>
+
+    <main class="flex-1 min-w-0 min-h-0 m-2 lg:m-0 rounded-lg border border-light-linha dark:border-dark-linha bg-light-fundo dark:bg-dark-fundo p-6 flex flex-col gap-gutter-md lg:overflow-y-auto" style="background-image: radial-gradient(rgba(118, 110, 100, 0.22) 1px, transparent 1px); background-size: 22px 22px;">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-md text-light-tinta-3 dark:text-dark-tinta-3">
+            <a href="../finan_as_investimentos/code.html" class="hover:text-light-tinta dark:hover:text-dark-tinta transition-colors">Investimentos</a>
+            <span aria-hidden="true">›</span>
+            <span id="formBreadcrumbTitle" class="text-light-tinta-2 dark:text-dark-tinta-2 font-medium">Nova Movimentação</span>
+          </nav>
+          <h1 id="formPageTitle" data-design-text-token="headline-lg" class="font-display text-headline-lg font-extrabold tracking-tight text-light-tinta dark:text-dark-tinta">Nova Movimentação</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="moldCancel(&#39;../finan_as_investimentos/code.html&#39;)" class="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded bg-transparent text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo hover:text-light-tinta dark:hover:text-dark-tinta transition-colors whitespace-nowrap cursor-pointer"><span data-design-text-token="label-lg" class="text-label-lg">Cancelar</span></button>
+          <button type="button" onclick="moldSaveAnother()" class="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded bg-light-acao-suave dark:bg-dark-acao-suave border border-light-acao/30 dark:border-dark-acao/30 text-light-acao-tinta dark:text-dark-acao-tinta hover:bg-light-acao/15 transition-colors whitespace-nowrap cursor-pointer"><span data-design-text-token="label-lg" class="text-label-lg">Salvar e criar outra</span></button>
+          <a href="../finan_as_investimentos/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg hover:bg-light-acao-hover dark:hover:bg-dark-acao-hover transition-colors whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+            <span id="formSaveLabel" data-design-text-token="label-lg" class="text-label-lg">Registrar Movimentação</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-start">
+        <div class="lg:col-span-2 flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-ativo" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Ativo / Ticker</label>
+    <input id="inv-ativo" type="text" value="Tesouro Selic 2029" placeholder="Ex: PETR4, HGLG11, CDB 110%..." class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta">
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-tipo" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Operação</label>
+    <select id="inv-tipo" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta">
+      <option selected>Aporte / Compra</option><option>Resgate / Venda</option><option>Provento / Dividendo</option><option>Rendimento / Juros</option>
+    </select>
+  </div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-qtd" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Quantidade</label>
+    <input id="inv-qtd" type="text" value="10" placeholder="0" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte font-mono tabular-nums text-body-md text-light-tinta dark:text-dark-tinta">
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-preco" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Valor Unitário / Total (R$)</label>
+    <input id="inv-preco" type="text" value="1.500,00" placeholder="0,00" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte font-mono tabular-nums text-body-md text-light-tinta dark:text-dark-tinta">
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-data" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Data da Operação</label>
+    <input id="inv-data" type="text" value="12/12/2026" placeholder="dd/mm/aaaa" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte font-mono tabular-nums text-body-md text-light-tinta dark:text-dark-tinta">
+  </div></div>
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-obs" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Notas da Operação</label>
+    <textarea id="inv-obs" rows="3" placeholder class="p-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta">Aporte mensal da reserva de liquidez.</textarea>
+  </div>
+          </article>
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="label-sm" class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3 uppercase tracking-wider font-semibold">Configurações</h2>
+
+    <div class="flex flex-col gap-1.5" data-seg-group>
+      <span class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Operação</span>
+      <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Operação">
+        
+          <button type="button" onclick="pickMoldSeg(this, &#39;&#39;, &#39;&#39;)" class="flex flex-col items-center justify-center gap-1 h-16 px-3 rounded-md border border-light-acao dark:border-dark-acao bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold cursor-pointer transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+            <span class="text-label-md">Aporte</span>
+          </button>
+          <button type="button" onclick="pickMoldSeg(this, &#39;&#39;, &#39;&#39;)" class="flex flex-col items-center justify-center gap-1 h-16 px-3 rounded-md border border-light-linha-forte dark:border-dark-linha-forte bg-light-rebaixo dark:bg-dark-rebaixo text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
+            <span class="text-label-md">Resgate</span>
+          </button>
+      </div>
+    </div>
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-corretora" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Corretora / Instituição</label>
+    <select id="inv-corretora" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta">
+      <option selected>Corretora Gama</option><option>Banco Beta Invest</option><option>Tesouro Direto</option>
+    </select>
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-classe" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Classe</label>
+    <select id="inv-classe" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta">
+      <option selected>Renda Fixa</option><option>Fundos Imobiliários</option><option>Ações</option><option>Internacional</option><option>Cripto</option>
+    </select>
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <label for="inv-origem" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Conta de Origem</label>
+    <select id="inv-origem" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta">
+      <option selected>Banco Beta Principal</option><option>Saldo na Corretora</option>
+    </select>
+  </div>
+          </article>
+        </div>
+      </section>
+      <script>
+        if (new URLSearchParams(location.search).get("modo") === "editar") {
+          document.title = "Editar Movimentação";
+          var b = document.getElementById("formBreadcrumbTitle");
+          var h = document.getElementById("formPageTitle");
+          var s = document.getElementById("formSaveLabel");
+          if (b) b.textContent = "Editar Movimentação";
+          if (h) h.textContent = "Editar Movimentação";
+          if (s) s.textContent = "Salvar Alterações";
+        }
+      </script>
+    </main>
+    </div>
+  </div>
+
+  <!-- Quick Search / Command Palette Modal -->
+  <div id="cmdPalette" role="dialog" aria-modal="true" aria-label="Busca rápida" class="hidden fixed inset-0 z-50 bg-black/45 flex items-start justify-center pt-16 sm:pt-24 px-4">
+    <div class="w-full max-w-xl bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte rounded-lg overflow-hidden shadow-lg">
+      <div class="flex items-center gap-2.5 px-3.5 py-3 border-b border-light-linha dark:border-dark-linha">
+        <svg class="w-4 h-4 text-light-tinta-2 dark:text-dark-tinta-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="cmdInput" type="text" oninput="filterCmdPalette()" placeholder="Buscar módulo, transação, contato, veículo ou comando..." class="flex-1 bg-transparent border-0 p-0 text-body-md text-light-tinta dark:text-dark-tinta placeholder:text-light-tinta-3 dark:placeholder:text-dark-tinta-3 focus:ring-0">
+        <button type="button" onclick="closeCmdPalette()" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-xs bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 cursor-pointer">Esc</button>
+      </div>
+      <div id="cmdList" class="p-2 flex flex-col gap-0.5 max-h-80 overflow-y-auto">
+        <a href="../chat_central_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Chat Central · James IA</span><span class="font-mono text-mono-sm text-light-tinta-3">IA</span></a>
+        <a href="../dashboard_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Dashboard</span><span class="font-mono text-mono-sm text-light-tinta-3">Visão Geral</span></a>
+        <a href="../finan_as_dashboard/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Dashboard</span><span class="font-mono text-mono-sm text-light-tinta-3">R$ 1.656,98</span></a>
+        <a href="../finan_as_transa_es/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Transações</span><span class="font-mono text-mono-sm text-light-tinta-3">Extrato</span></a>
+        <a href="../finan_as_cart_es/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Cartões</span><span class="font-mono text-mono-sm text-light-tinta-3">Faturas</span></a>
+        <a href="../finan_as_relat_rios/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Relatórios</span><span class="font-mono text-mono-sm text-light-tinta-3">Sankey</span></a>
+        <a href="../finan_as_investimentos/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Investimentos</span><span class="font-mono text-mono-sm text-light-tinta-3">R$ 84.320,00</span></a>
+        <a href="../produtos_e_pre_os_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Produtos e Preços</span><span class="font-mono text-mono-sm text-light-tinta-3">NFC-e</span></a>
+        <a href="../acertos_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Acertos e Divisões</span><span class="font-mono text-mono-sm text-light-tinta-3">Contato Alpha R$ 85,00</span></a>
+        <a href="../contatos_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Contatos</span><span class="font-mono text-mono-sm text-light-tinta-3">CRM</span></a>
+        <a href="../agenda_e_tarefas_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Agenda e Tarefas</span><span class="font-mono text-mono-sm text-light-tinta-3">CalDAV</span></a>
+        <a href="../ve_culos_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Veículos · Veículo Compacto 1.6</span><span class="font-mono text-mono-sm text-light-tinta-3">RAX-4B21</span></a>
+        <a href="../sa_de_e_treinos_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Saúde e Treinos</span><span class="font-mono text-mono-sm text-light-tinta-3">Rotina</span></a>
+        <a href="../di_rio_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Diário Pessoal</span><span class="font-mono text-mono-sm text-light-tinta-3">Notas</span></a>
+        <a href="../documentos_e_comprovantes_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Documentos e Comprovantes</span><span class="font-mono text-mono-sm text-light-tinta-3">Cofre</span></a>
+        <a href="../patrim_nio_e_bens_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Patrimônio e Bens</span><span class="font-mono text-mono-sm text-light-tinta-3">8 bens</span></a>
+        <a href="../lugares_e_visitas_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Lugares e Visitas</span><span class="font-mono text-mono-sm text-light-tinta-3">Locais</span></a>
+        <a href="../notifica_es_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Notificações</span><span class="font-mono text-mono-sm text-light-tinta-3">3 não lidas</span></a>
+        <a href="../logs_e_auditoria_james_v2.0.0/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Logs e Auditoria</span><span class="font-mono text-mono-sm text-light-tinta-3">Histórico</span></a>
+        <a href="../configura_es_e_perfil/code.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Configurações</span><span class="font-mono text-mono-sm text-light-tinta-3">Sistema</span></a>
+        <a href="../configura_es_e_perfil/code.html#perfil" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Conta e Dados Pessoais</span><span class="font-mono text-mono-sm text-light-tinta-3">Usuário</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Nova Transação (com NFC-e e Rateio Automático) -->
+
+  <script>
+    function setTheme(mode) {
+      var html = document.documentElement;
+      if (mode === 'dark') { html.classList.add('dark'); } else { html.classList.remove('dark'); }
+      try { localStorage.setItem('james_tema', mode); } catch (e) {}
+      try { window.name = 'james_tema=' + mode; } catch (e) {}
+    }
+    function toggleTheme() {
+      setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    }
+    function toggleMobileNav() {
+      var d = document.getElementById('mobileNavDrawer');
+      if (d) d.classList.toggle('hidden');
+    }
+    function openCmdPalette() {
+      var el = document.getElementById('cmdPalette');
+      if (!el) return;
+      el.classList.remove('hidden');
+      var inp = document.getElementById('cmdInput');
+      if (inp) { inp.value = ''; filterCmdPalette(); inp.focus(); }
+    }
+    function closeCmdPalette() {
+      var el = document.getElementById('cmdPalette');
+      if (el) el.classList.add('hidden');
+    }
+    function filterCmdPalette() {
+      var inp = document.getElementById('cmdInput');
+      var q = inp ? inp.value.toLowerCase().trim() : '';
+      document.querySelectorAll('#cmdList .cmd-item').forEach(function (item) {
+        item.style.display = item.textContent.toLowerCase().indexOf(q) !== -1 ? 'flex' : 'none';
+      });
+    }
+    function applyShortcutLabels() {
+      var isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+      var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      document.querySelectorAll('[data-shortcut-k]').forEach(function (el) {
+        if (isTouch) { el.classList.add('hidden'); }
+        else { el.textContent = isMac ? '⌘K' : 'Ctrl+K'; }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdPalette();
+      } else if (e.key === 'Escape') {
+        closeCmdPalette();
+      }
+    });
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('james_tema'); } catch (e) {}
+      if (!saved) {
+        try {
+          if (window.name && window.name.indexOf('james_tema=') === 0) {
+            saved = window.name.split('=')[1];
+          }
+        } catch (e) {}
+      }
+      if (saved === 'dark') { setTheme('dark'); }
+      applyShortcutLabels();
+    })();
+  </script>
+<script>
+  function toggleUserMenu(btn) {
+    var wrap = btn ? btn.closest("[data-user-menu]") : null;
+    var pop = wrap ? wrap.querySelector(".user-menu-popover") : null;
+    if (!pop) return;
+    var isHidden = pop.classList.contains("hidden");
+    document.querySelectorAll(".user-menu-popover").forEach(function (p) { p.classList.add("hidden"); });
+    document.querySelectorAll("[data-user-menu] button").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    if (isHidden) {
+      pop.classList.remove("hidden");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-user-menu]")) {
+      document.querySelectorAll(".user-menu-popover").forEach(function (p) { p.classList.add("hidden"); });
+      document.querySelectorAll("[data-user-menu] button").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    }
+  });
+</script>
+<script data-shell-v3-script>
+  function toggleNovoMenu(btn) {
+    var wrap = btn ? btn.closest('[data-novo-menu]') : null;
+    var pop = wrap ? wrap.querySelector('.novo-menu-popover') : null;
+    if (!pop) return;
+    var isHidden = pop.classList.contains('hidden');
+    document.querySelectorAll('.novo-menu-popover, .user-menu-popover').forEach(function (p) { p.classList.add('hidden'); });
+    if (isHidden) {
+      pop.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-novo-menu]')) {
+      document.querySelectorAll('.novo-menu-popover').forEach(function (p) { p.classList.add('hidden'); });
+      document.querySelectorAll('[data-novo-menu] button').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    }
+  });
+  (function () {
+    var railWrap = document.querySelector('[data-rail-wrap]');
+    if (railWrap) {
+      railWrap.addEventListener('mouseenter', function () { document.body.classList.add('rail-overlay-active'); });
+      railWrap.addEventListener('mouseleave', function () { document.body.classList.remove('rail-overlay-active'); });
+    }
+  })();
+</script>
+<script data-cmd-palette-anim>
+  (function () {
+    var cmdTimer = null;
+    function prefersReduced() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    function getTriggerRect() {
+      var btn = document.querySelector('#desktopTopHeader button[onclick="openCmdPalette()"]');
+      if (!btn) return null;
+      var r = btn.getBoundingClientRect();
+      return (r.width > 0 && r.height > 0) ? r : null;
+    }
+    function getDelta(panel, triggerRect) {
+      var pr = panel.getBoundingClientRect();
+      if (!pr.width || !pr.height || !triggerRect) return null;
+      var dx = (triggerRect.left + triggerRect.width / 2) - (pr.left + pr.width / 2);
+      var dy = (triggerRect.top + triggerRect.height / 2) - (pr.top + pr.height / 2);
+      var sx = Math.max(0.25, Math.min(1, triggerRect.width / pr.width));
+      var sy = Math.max(0.12, Math.min(1, triggerRect.height / pr.height));
+      return { dx: dx, dy: dy, sx: sx, sy: sy };
+    }
+    window.openCmdPalette = function () {
+      var el = document.getElementById('cmdPalette');
+      if (!el) return;
+      clearTimeout(cmdTimer);
+      var panel = el.firstElementChild;
+      el.classList.remove('hidden');
+      var inp = document.getElementById('cmdInput');
+      if (inp) { inp.value = ''; if (typeof filterCmdPalette === 'function') filterCmdPalette(); }
+
+      var tr = getTriggerRect();
+      if (!panel || prefersReduced() || !tr) {
+        el.style.opacity = '';
+        if (panel) { panel.style.transform = ''; panel.style.opacity = ''; panel.style.transition = ''; }
+        if (inp) inp.focus();
+        return;
+      }
+
+      el.style.transition = 'opacity 190ms ease-out';
+      el.style.opacity = '0';
+      panel.style.transition = 'none';
+      panel.style.transformOrigin = 'center center';
+      var d = getDelta(panel, tr);
+      if (d) {
+        panel.style.transform = 'translate(' + d.dx.toFixed(1) + 'px,' + d.dy.toFixed(1) + 'px) scale(' + d.sx.toFixed(3) + ',' + d.sy.toFixed(3) + ')';
+      }
+      panel.style.opacity = '0.35';
+      void panel.offsetWidth;
+
+      el.style.opacity = '1';
+      panel.style.transition = 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease-out';
+      panel.style.transform = 'translate(0px,0px) scale(1,1)';
+      panel.style.opacity = '1';
+      if (inp) inp.focus();
+    };
+
+    window.closeCmdPalette = function (immediate) {
+      var el = document.getElementById('cmdPalette');
+      if (!el || el.classList.contains('hidden')) return;
+      clearTimeout(cmdTimer);
+      var panel = el.firstElementChild;
+      var tr = getTriggerRect();
+      if (immediate || !panel || prefersReduced() || !tr) {
+        el.classList.add('hidden');
+        el.style.opacity = '';
+        el.style.transition = '';
+        if (panel) { panel.style.transform = ''; panel.style.opacity = ''; panel.style.transition = ''; }
+        return;
+      }
+
+      var d = getDelta(panel, tr);
+      el.style.transition = 'opacity 180ms ease-out';
+      el.style.opacity = '0';
+      panel.style.transition = 'transform 180ms cubic-bezier(0.4, 0, 0.2, 1), opacity 160ms ease-out';
+      if (d) {
+        panel.style.transform = 'translate(' + d.dx.toFixed(1) + 'px,' + d.dy.toFixed(1) + 'px) scale(' + d.sx.toFixed(3) + ',' + d.sy.toFixed(3) + ')';
+      }
+      panel.style.opacity = '0';
+      cmdTimer = setTimeout(function () {
+        el.classList.add('hidden');
+        el.style.opacity = '';
+        el.style.transition = '';
+        panel.style.transform = '';
+        panel.style.opacity = '';
+        panel.style.transition = '';
+      }, 190);
+    };
+
+    document.addEventListener('click', function (e) {
+      var el = document.getElementById('cmdPalette');
+      if (!el || el.classList.contains('hidden')) return;
+      if (e.target === el) {
+        window.closeCmdPalette(false);
+        return;
+      }
+      if (e.target.closest('#cmdList a.cmd-item')) {
+        window.closeCmdPalette(true);
+      }
+    });
+  })();
+</script>
+<script data-nav-groups-script>
+  (function () {
+    var STORAGE_KEY = 'james_sidebar_groups';
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    function saveState(st) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    window.toggleNavGroup = function (btn) {
+      var grp = btn ? btn.closest('[data-nav-group]') : null;
+      if (!grp) return;
+      var id = grp.getAttribute('data-nav-group');
+      var nextCollapsed = grp.getAttribute('data-collapsed') !== 'true';
+      grp.setAttribute('data-collapsed', nextCollapsed ? 'true' : 'false');
+      btn.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+      var st = loadState();
+      st[id] = nextCollapsed;
+      saveState(st);
+    };
+    function initGroups() {
+      var st = loadState();
+      document.querySelectorAll('[data-nav-group]').forEach(function (grp) {
+        var id = grp.getAttribute('data-nav-group');
+        var hasActive = !!grp.querySelector('[aria-current="page"]');
+        grp.setAttribute('data-has-active', hasActive ? 'true' : 'false');
+        var collapsed;
+        if (hasActive) {
+          collapsed = false;
+        } else if (Object.prototype.hasOwnProperty.call(st, id)) {
+          collapsed = !!st[id];
+        } else {
+          collapsed = grp.getAttribute('data-collapsed') === 'true';
+        }
+        grp.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
+        var btn = grp.querySelector('.nav-group-header');
+        if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGroups);
+    } else {
+      initGroups();
+    }
+  })();
+</script>
+<script data-james-controls-script>
+  (function () {
+    function closeAllJPopovers(except) {
+      document.querySelectorAll('.j-select-menu, .j-cal-popover, .j-time-popover').forEach(function (m) {
+        if (m !== except) {
+          m.classList.add('hidden');
+          var wrap = m.closest('[data-j-select], [data-j-datepicker], [data-j-timepicker]');
+          var btn = wrap ? wrap.querySelector('[aria-expanded]') : null;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    window.toggleJSelect = function (btn) {
+      var wrap = btn.closest('[data-j-select]');
+      var menu = wrap ? wrap.querySelector('.j-select-menu') : null;
+      if (!menu) return;
+      var willOpen = menu.classList.contains('hidden');
+      closeAllJPopovers(willOpen ? menu : null);
+      if (willOpen) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        var search = menu.querySelector('.j-select-search');
+        if (search) {
+          search.value = '';
+          window.filterJSelect(search);
+          search.focus();
+        } else {
+          var sel = menu.querySelector('[aria-selected="true"]') || menu.querySelector('[role="option"]');
+          if (sel) sel.focus();
+        }
+      } else {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    window.filterJSelect = function (inp) {
+      var q = (inp.value || '').toLowerCase().trim();
+      var menu = inp.closest('.j-select-menu');
+      if (!menu) return;
+      menu.querySelectorAll('[role="option"]').forEach(function (opt) {
+        opt.style.display = opt.textContent.toLowerCase().indexOf(q) !== -1 ? 'flex' : 'none';
+      });
+    };
+
+    window.pickJSelect = function (opt) {
+      var wrap = opt.closest('[data-j-select]');
+      var menu = opt.closest('.j-select-menu');
+      var btn = wrap.querySelector('button[role="combobox"]');
+      var labelEl = btn ? btn.querySelector('.j-select-label') : null;
+      var val = opt.getAttribute('data-value') || opt.textContent.trim();
+      wrap.setAttribute('data-value', val);
+      if (labelEl) labelEl.textContent = opt.getAttribute('data-label') || opt.textContent.trim();
+      menu.querySelectorAll('[role="option"]').forEach(function (o) {
+        var isSel = o === opt;
+        o.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        o.classList.toggle('bg-light-acao-suave', isSel);
+        o.classList.toggle('dark:bg-dark-acao-suave', isSel);
+        o.classList.toggle('text-light-acao-tinta', isSel);
+        o.classList.toggle('dark:text-dark-acao-tinta', isSel);
+        o.classList.toggle('font-semibold', isSel);
+        var chk = o.querySelector('.j-opt-check');
+        if (chk) chk.classList.toggle('opacity-0', !isSel);
+      });
+      menu.classList.add('hidden');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+      var fn = wrap.getAttribute('data-onchange');
+      if (fn) {
+        try { new Function(fn).call(wrap); } catch (e) {}
+      }
+    };
+
+    // Date Picker (dd/mm/aaaa)
+    var MONTHS_PT = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    function renderCal(wrap, year, month) {
+      var pop = wrap.querySelector('.j-cal-popover');
+      if (!pop) return;
+      wrap.setAttribute('data-cal-y', year);
+      wrap.setAttribute('data-cal-m', month);
+      var title = pop.querySelector('.j-cal-title');
+      if (title) title.textContent = MONTHS_PT[month] + ' ' + year;
+      var grid = pop.querySelector('.j-cal-grid');
+      if (!grid) return;
+      var firstDay = new Date(year, month, 1).getDay();
+      var daysInMonth = new Date(year, month + 1, 0).getDate();
+      var inp = wrap.querySelector('input');
+      var curVal = inp ? inp.value.trim() : '';
+      var html = '';
+      for (var i = 0; i < firstDay; i++) html += '<span></span>';
+      for (var d = 1; d <= daysInMonth; d++) {
+        var dd = (d < 10 ? '0' : '') + d;
+        var mm = (month + 1 < 10 ? '0' : '') + (month + 1);
+        var ds = dd + '/' + mm + '/' + year;
+        var isSel = ds === curVal;
+        var cls = isSel
+          ? 'bg-light-acao dark:bg-dark-acao text-light-acao-texto dark:text-dark-acao-texto font-semibold'
+          : 'text-light-tinta dark:text-dark-tinta hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo';
+        html += '<button type="button" data-date="' + ds + '" onclick="pickJDate(this)" class="h-7 w-7 rounded-xs text-label-sm tabular-nums flex items-center justify-center cursor-pointer ' + cls + '">' + d + '</button>';
+      }
+      grid.innerHTML = html;
+    }
+
+    window.toggleJDatePicker = function (btn) {
+      var wrap = btn.closest('[data-j-datepicker]');
+      var pop = wrap ? wrap.querySelector('.j-cal-popover') : null;
+      if (!pop) return;
+      var willOpen = pop.classList.contains('hidden');
+      closeAllJPopovers(willOpen ? pop : null);
+      if (willOpen) {
+        var inp = wrap.querySelector('input');
+        var y = 2026, m = 11;
+        if (inp && /^\d{2}\/\d{2}\/\d{4}$/.test(inp.value)) {
+          var pts = inp.value.split('/');
+          m = parseInt(pts[1], 10) - 1;
+          y = parseInt(pts[2], 10);
+        }
+        renderCal(wrap, y, m);
+        pop.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        pop.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    window.stepJCalMonth = function (btn, delta) {
+      var wrap = btn.closest('[data-j-datepicker]');
+      var y = parseInt(wrap.getAttribute('data-cal-y') || '2026', 10);
+      var m = parseInt(wrap.getAttribute('data-cal-m') || '11', 10) + delta;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      renderCal(wrap, y, m);
+    };
+
+    window.pickJDate = function (dayBtn) {
+      var wrap = dayBtn.closest('[data-j-datepicker]');
+      var inp = wrap.querySelector('input');
+      if (inp) inp.value = dayBtn.getAttribute('data-date');
+      var pop = wrap.querySelector('.j-cal-popover');
+      if (pop) pop.classList.add('hidden');
+      var trig = wrap.querySelector('[aria-expanded]');
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+    };
+
+    // Time Picker (HH:MM)
+    window.toggleJTimePicker = function (btn) {
+      var wrap = btn.closest('[data-j-timepicker]');
+      var pop = wrap ? wrap.querySelector('.j-time-popover') : null;
+      if (!pop) return;
+      var willOpen = pop.classList.contains('hidden');
+      closeAllJPopovers(willOpen ? pop : null);
+      pop.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    };
+
+    window.pickJTime = function (btn) {
+      var wrap = btn.closest('[data-j-timepicker]');
+      var inp = wrap.querySelector('input');
+      if (inp) inp.value = btn.textContent.trim();
+      var pop = wrap.querySelector('.j-time-popover');
+      if (pop) pop.classList.add('hidden');
+      var trig = wrap.querySelector('[aria-expanded]');
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+    };
+
+    // Keyboard & outside click
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-j-select], [data-j-datepicker], [data-j-timepicker]')) {
+        closeAllJPopovers(null);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      var openMenu = document.querySelector('.j-select-menu:not(.hidden)');
+      if (!openMenu) return;
+      var opts = Array.prototype.slice.call(openMenu.querySelectorAll('[role="option"]')).filter(function (o) { return o.style.display !== 'none'; });
+      if (!opts.length) return;
+      var idx = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        opts[(idx + 1) % opts.length].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        opts[(idx - 1 + opts.length) % opts.length].focus();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        var wrap = openMenu.closest('[data-j-select]');
+        var btn = wrap ? wrap.querySelector('button[role="combobox"]') : null;
+        closeAllJPopovers(null);
+        if (btn) btn.focus();
+      }
+    });
+  })();
+</script>
+
+  <script>
+    var moldDirty = false;
+    document.addEventListener('input', function () { moldDirty = true; });
+    window.addEventListener('beforeunload', function (e) {
+      if (moldDirty) { e.preventDefault(); e.returnValue = ''; }
+    });
+    function pickMoldSeg(btn, showSel, hideSel) {
+      moldDirty = true;
+      var act = 'flex flex-col items-center justify-center gap-1 h-16 px-3 rounded-md border border-light-acao dark:border-dark-acao bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta font-semibold cursor-pointer transition-colors';
+      var inact = 'flex flex-col items-center justify-center gap-1 h-16 px-3 rounded-md border border-light-linha-forte dark:border-dark-linha-forte bg-light-rebaixo dark:bg-dark-rebaixo text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta cursor-pointer transition-colors';
+      btn.parentElement.querySelectorAll('button').forEach(function (b) { b.className = inact; });
+      btn.className = act;
+      if (showSel) { var el = document.querySelector(showSel); if (el) el.classList.remove('hidden'); }
+      if (hideSel) { var el2 = document.querySelector(hideSel); if (el2) el2.classList.add('hidden'); }
+    }
+    function moldCancel(backHref) {
+      if (moldDirty && !confirm('Você tem alterações não salvas. Deseja sair sem salvar?')) return;
+      moldDirty = false;
+      window.location.href = backHref;
+    }
+    function moldSaveAnother() {
+      moldDirty = false;
+      document.querySelectorAll('main input[type="text"], main input[type="number"], main textarea').forEach(function (el) {
+        if (!el.readOnly) el.value = '';
+      });
+      var first = document.querySelector('main input[type="text"]');
+      if (first) first.focus();
+      var toast = document.getElementById('moldToast');
+      if (toast) { toast.classList.remove('hidden'); setTimeout(function () { toast.classList.add('hidden'); }, 3500); }
+    }
+  </script>
+
+
+</body></html>

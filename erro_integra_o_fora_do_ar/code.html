@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro — Integração fora do ar · James</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon_48414e.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon_96x96_369ef6.png/screen.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple_touch_icon_2dcf7d.png/screen.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#f58216',
+        'erro-solido': '#c0262d',
+        'erro-solido-hover': '#a31f25',
+        'light-fundo': '#f8f8f6',
+        'light-sidebar-bg': '#f2f2ef',
+        'light-superficie': '#ffffff',
+        'light-rebaixo': '#f1f1ee',
+        'light-tinta': '#1f1d1a',
+        'light-tinta-2': '#524c44',
+        'light-tinta-3': '#766e64',
+        'light-linha': '#e5e5e2',
+        'light-linha-forte': '#d2d2cd',
+        'light-primary': '#f58216',
+        'light-acao': '#f58216',
+        'light-acao-hover': '#d06f13',
+        'light-acao-suave': '#f7efe7',
+        'light-acao-texto': '#1f1d1a',
+        'light-acao-tinta': '#9d5300',
+        'light-foco': '#ea7100',
+        'light-ok': '#137638',
+        'light-ok-suave': '#e7f5ec',
+        'light-alerta': '#a15c07',
+        'light-alerta-suave': '#fdf3e3',
+        'light-erro': '#c0262d',
+        'light-erro-suave': '#fdecec',
+        'light-info': '#284b63',
+        'light-info-suave': '#e9eff4',
+        'dark-fundo': '#1f1f1e',
+        'dark-sidebar-bg': '#171716',
+        'dark-superficie': '#262624',
+        'dark-rebaixo': '#2e2e2c',
+        'dark-tinta': '#ecece8',
+        'dark-tinta-2': '#b4b4ae',
+        'dark-tinta-3': '#8e8e88',
+        'dark-linha': '#31312f',
+        'dark-linha-forte': '#434340',
+        'dark-primary': '#c76a00',
+        'dark-acao': '#c76a00',
+        'dark-acao-hover': '#a95a00',
+        'dark-acao-suave': '#412e1d',
+        'dark-acao-texto': '#171716',
+        'dark-acao-tinta': '#f58216',
+        'dark-foco': '#ea7100',
+        'dark-ok': '#4ade80',
+        'dark-ok-suave': '#26392c',
+        'dark-alerta': '#f0b45a',
+        'dark-alerta-suave': '#3c3326',
+        'dark-erro': '#f38b8b',
+        'dark-erro-suave': '#3c2d2d',
+        'dark-info': '#7eb6d9',
+        'dark-info-suave': '#2c3439',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-padding': '16px',
+        'section': '28px',
+        'page-margin': '28px',
+        'sidebar-width': '256px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['49px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['31px', { lineHeight: '36px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md': ['39px', { lineHeight: '45px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['25px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['31px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-md': ['25px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'snappy': '120ms',
+        'card-hover': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'snappy': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
+</head>
+<body class="bg-light-fundo dark:bg-dark-fundo text-light-tinta dark:text-dark-tinta font-body antialiased" style="background-image: radial-gradient(rgba(118, 110, 100, 0.16) 1px, transparent 1px); background-size: 24px 24px;">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Top Bar -->
+    <header class="max-w-5xl w-full mx-auto px-8 pt-7 flex items-center justify-between gap-4">
+      <a href="../hoje_feed_do_dia/code.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-sm bg-dark-sidebar-bg border border-dark-linha-forte flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <img src="../assets/cached-b7fa373141.svg" alt class="w-full h-full object-contain" style="image-rendering: pixelated;" alt="James">
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-tinta dark:text-dark-tinta">James</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">v2.0.0</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Integração</span>
+    </header>
+
+    <!-- Main Fullscreen Stage -->
+    <main class="flex-1 flex items-center justify-center px-8 py-8">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Mascot Stage (Integração fora do ar) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-xl bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha p-6 flex flex-col items-center justify-center gap-4">
+            <div class="w-52 h-52 rounded-lg bg-dark-sidebar-bg border border-dark-linha-forte p-2 flex items-center justify-center overflow-hidden">
+              <img id="mascotGif" src="data:image/png;base64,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" alt="Mascote James segurando um plugue desconectado" class="w-full h-full object-contain select-none" style="image-rendering: pixelated;">
+              <canvas id="mascotStatic" class="hidden w-full h-full object-contain select-none" style="image-rendering: pixelated;" aria-label="Mascote James segurando um plugue desconectado"></canvas>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+              <span class="w-2 h-2 rounded-xs bg-light-acao dark:bg-dark-acao"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">Serviço externo sem resposta</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message & Actions -->
+        <section class="lg:col-span-7 flex flex-col gap-6" aria-labelledby="errIntegracao-title">
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="mono-sm" class="self-start inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2">
+              <span class="font-semibold text-light-acao-tinta dark:text-dark-acao-tinta">Integração</span>
+              <span aria-hidden="true">·</span>
+              <span>Serviço externo indisponível</span>
+            </span>
+            <h1 id="errIntegracao-title" data-design-text-token="display-md" class="font-headline text-display-md text-light-tinta dark:text-dark-tinta text-balance">Um serviço de fora não respondeu.</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-light-tinta-2 dark:text-dark-tinta-2 max-w-prose text-pretty">Tentei conversar com uma integração conectada (como o Google), mas ela está fora do ar por lá. Podes tentar de novo ou seguir usando o James sem ela.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="retryIntegration()" class="px-6 py-3 rounded bg-light-acao hover:bg-light-acao-hover text-light-acao-texto font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-snappy focus:outline-none focus:ring-2 focus:ring-light-foco cursor-pointer">
+              <span data-design-text-token="label-lg">Tentar de novo</span>
+            </button>
+            <a href="../hoje_feed_do_dia/code.html" class="px-4 py-3 rounded border border-light-linha-forte dark:border-dark-linha-forte bg-light-superficie dark:bg-dark-superficie hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo font-label text-label-lg text-light-tinta dark:text-dark-tinta transition-colors duration-snappy">
+              <span data-design-text-token="label-lg">Seguir sem ela</span>
+            </a>
+          </div>
+          <p id="integStatus" class="hidden font-mono text-mono-sm text-light-acao-tinta dark:text-dark-acao-tinta" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-8 pb-6 flex items-center justify-between gap-4">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">O restante do James segue normal</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Integração externa pausada</span>
+    </footer>
+  </div>
+
+  <script>
+    function retryIntegration() {
+      var status = document.getElementById('integStatus');
+      status.textContent = 'Testando conexão com o serviço externo…';
+      status.classList.remove('hidden');
+      setTimeout(function () { window.location.reload(); }, 600);
+    }
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) return;
+      var img = document.getElementById('mascotGif');
+      var canvas = document.getElementById('mascotStatic');
+      function freeze() {
+        if (!img.naturalWidth) return;
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        img.classList.add('hidden');
+        canvas.classList.remove('hidden');
+      }
+      if (img.complete) freeze(); else img.addEventListener('load', freeze);
+    })();
+  </script>
+
+
+</body></html>

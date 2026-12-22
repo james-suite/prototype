@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>James 2.0 — Índice do protótipo (89 telas)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon_48414e.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon_96x96_369ef6.png/screen.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple_touch_icon_2dcf7d.png/screen.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f8f6;
+      --surface: #ffffff;
+      --recess: #f1f1ee;
+      --ink: #1f1d1a;
+      --ink-2: #524c44;
+      --ink-3: #766e64;
+      --line: #e5e5e2;
+      --line-strong: #d2d2cd;
+      --accent: #f58216;
+      --accent-soft: #f7efe7;
+      --accent-ink: #1f1d1a;
+      --accent-text: #9d5300;
+      --focus: #ea7100;
+    }
+    html.dark {
+      --bg: #1f1f1e;
+      --surface: #262624;
+      --recess: #2e2e2c;
+      --ink: #ecece8;
+      --ink-2: #b4b4ae;
+      --ink-3: #8e8e88;
+      --line: #31312f;
+      --line-strong: #434340;
+      --accent: #c76a00;
+      --accent-soft: #412e1d;
+      --accent-ink: #171716;
+      --accent-text: #f58216;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #171716;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 13px/1 "Instrument Sans", sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--recess); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { filter: brightness(0.94); background: var(--accent); }
+    .btn:focus-visible, .search:focus-visible, .screen-card:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .search {
+      flex: 1 1 280px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: 400 14px/1 "Instrument Sans", sans-serif;
+    }
+    .count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .group { margin-bottom: 28px; }
+    .group-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--recess);
+      border: 1px solid var(--line);
+      font: 500 11px/1.2 "JetBrains Mono", monospace;
+      color: var(--ink-2);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .screen-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+    .screen-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .screen-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .screen-path {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--ink-3);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <img src="./favicon_48414e.svg" alt="James">
+        <div>
+          <h1>James 2.0 — Protótipo</h1>
+          <p class="sub">89 telas conectadas · atalho <code>Alt+H</code> volta para cá de qualquer tela</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="./dashboard_james_v2.0.0/code.html">Abrir Dashboard</a>
+        <a class="btn" href="./finan_as_nova_transa_o/code.html">Nova Transação</a>
+        <a class="btn" href="./hoje_feed_do_dia/code.html">Hoje</a>
+        <button class="btn" type="button" id="themeBtn">Tema</button>
+      </div>
+    </header>
+    <div class="toolbar">
+      <input class="search" id="searchInput" type="search" placeholder="Filtrar telas por nome, módulo ou pasta...">
+      <span class="count" id="countLabel">89 telas</span>
+    </div>
+    <main>
+      <section class="group" data-group="Início e Hoje"><div class="group-head"><h2>Início e Hoje</h2><span class="badge">3</span></div><div class="grid"><a class="screen-card" data-search="dashboard dashboard_james_v2.0.0 início e hoje" href="./dashboard_james_v2.0.0/code.html"><span class="screen-title">Dashboard</span><span class="screen-path">dashboard_james_v2.0.0</span></a><a class="screen-card" data-search="hoje — feed do dia hoje_feed_do_dia início e hoje" href="./hoje_feed_do_dia/code.html"><span class="screen-title">Hoje — Feed do Dia</span><span class="screen-path">hoje_feed_do_dia</span></a><a class="screen-card" data-search="hoje — revisão guiada hoje_revis_o_guiada início e hoje" href="./hoje_revis_o_guiada/code.html"><span class="screen-title">Hoje — Revisão Guiada</span><span class="screen-path">hoje_revis_o_guiada</span></a></div></section><section class="group" data-group="Finanças"><div class="group-head"><h2>Finanças</h2><span class="badge">15</span></div><div class="grid"><a class="screen-card" data-search="finanças — assinaturas finan_as_assinaturas finanças" href="./finan_as_assinaturas/code.html"><span class="screen-title">Finanças — Assinaturas</span><span class="screen-path">finan_as_assinaturas</span></a><a class="screen-card" data-search="finanças — cartões finan_as_cart_es finanças" href="./finan_as_cart_es/code.html"><span class="screen-title">Finanças — Cartões</span><span class="screen-path">finan_as_cart_es</span></a><a class="screen-card" data-search="finanças — contas finan_as_contas finanças" href="./finan_as_contas/code.html"><span class="screen-title">Finanças — Contas</span><span class="screen-path">finan_as_contas</span></a><a class="screen-card" data-search="finanças — dashboard finan_as_dashboard finanças" href="./finan_as_dashboard/code.html"><span class="screen-title">Finanças — Dashboard</span><span class="screen-path">finan_as_dashboard</span></a><a class="screen-card" data-search="finanças — detalhe da transação finan_as_detalhe_da_transa_o finanças" href="./finan_as_detalhe_da_transa_o/code.html"><span class="screen-title">Finanças — Detalhe da Transação</span><span class="screen-path">finan_as_detalhe_da_transa_o</span></a><a class="screen-card" data-search="finanças — investimentos finan_as_investimentos finanças" href="./finan_as_investimentos/code.html"><span class="screen-title">Finanças — Investimentos</span><span class="screen-path">finan_as_investimentos</span></a><a class="screen-card" data-search="finanças — nova assinatura finan_as_nova_assinatura finanças" href="./finan_as_nova_assinatura/code.html"><span class="screen-title">Finanças — Nova Assinatura</span><span class="screen-path">finan_as_nova_assinatura</span></a><a class="screen-card" data-search="finanças — nova recorrência finan_as_nova_recorr_ncia finanças" href="./finan_as_nova_recorr_ncia/code.html"><span class="screen-title">Finanças — Nova Recorrência</span><span class="screen-path">finan_as_nova_recorr_ncia</span></a><a class="screen-card" data-search="finanças — nova transação finan_as_nova_transa_o finanças" href="./finan_as_nova_transa_o/code.html"><span class="screen-title">Finanças — Nova Transação</span><span class="screen-path">finan_as_nova_transa_o</span></a><a class="screen-card" data-search="finanças — novo cartão finan_as_novo_cart_o finanças" href="./finan_as_novo_cart_o/code.html"><span class="screen-title">Finanças — Novo Cartão</span><span class="screen-path">finan_as_novo_cart_o</span></a><a class="screen-card" data-search="finanças — recorrências finan_as_recorr_ncias finanças" href="./finan_as_recorr_ncias/code.html"><span class="screen-title">Finanças — Recorrências</span><span class="screen-path">finan_as_recorr_ncias</span></a><a class="screen-card" data-search="finanças — relatórios finan_as_relat_rios finanças" href="./finan_as_relat_rios/code.html"><span class="screen-title">Finanças — Relatórios</span><span class="screen-path">finan_as_relat_rios</span></a><a class="screen-card" data-search="finanças — tags finan_as_tags finanças" href="./finan_as_tags/code.html"><span class="screen-title">Finanças — Tags</span><span class="screen-path">finan_as_tags</span></a><a class="screen-card" data-search="finanças — transações finan_as_transa_es finanças" href="./finan_as_transa_es/code.html"><span class="screen-title">Finanças — Transações</span><span class="screen-path">finan_as_transa_es</span></a><a class="screen-card" data-search="investimentos — nova movimentação investimentos_nova_movimenta_o finanças" href="./investimentos_nova_movimenta_o/code.html"><span class="screen-title">Investimentos — Nova Movimentação</span><span class="screen-path">investimentos_nova_movimenta_o</span></a></div></section><section class="group" data-group="Acertos"><div class="group-head"><h2>Acertos</h2><span class="badge">5</span></div><div class="grid"><a class="screen-card" data-search="acertos — contas divididas acertos_contas_divididas acertos" href="./acertos_contas_divididas/code.html"><span class="screen-title">Acertos — Contas Divididas</span><span class="screen-path">acertos_contas_divididas</span></a><a class="screen-card" data-search="acertos — detalhe do contato acertos_detalhe_do_contato acertos" href="./acertos_detalhe_do_contato/code.html"><span class="screen-title">Acertos — Detalhe do Contato</span><span class="screen-path">acertos_detalhe_do_contato</span></a><a class="screen-card" data-search="acertos — histórico global acertos_hist_rico_global acertos" href="./acertos_hist_rico_global/code.html"><span class="screen-title">Acertos — Histórico Global</span><span class="screen-path">acertos_hist_rico_global</span></a><a class="screen-card" data-search="acertos acertos_james_v2.0.0 acertos" href="./acertos_james_v2.0.0/code.html"><span class="screen-title">Acertos</span><span class="screen-path">acertos_james_v2.0.0</span></a><a class="screen-card" data-search="acertos — novo acerto acertos_novo_acerto acertos" href="./acertos_novo_acerto/code.html"><span class="screen-title">Acertos — Novo Acerto</span><span class="screen-path">acertos_novo_acerto</span></a></div></section><section class="group" data-group="Agenda, prazos e procedimentos"><div class="group-head"><h2>Agenda, prazos e procedimentos</h2><span class="badge">5</span></div><div class="grid"><a class="screen-card" data-search="agenda e tarefas agenda_e_tarefas_james_v2.0.0 agenda, prazos e procedimentos" href="./agenda_e_tarefas_james_v2.0.0/code.html"><span class="screen-title">Agenda e Tarefas</span><span class="screen-path">agenda_e_tarefas_james_v2.0.0</span></a><a class="screen-card" data-search="agenda — nova tarefa agenda_nova_tarefa agenda, prazos e procedimentos" href="./agenda_nova_tarefa/code.html"><span class="screen-title">Agenda — Nova Tarefa</span><span class="screen-path">agenda_nova_tarefa</span></a><a class="screen-card" data-search="agenda — novo compromisso agenda_novo_compromisso agenda, prazos e procedimentos" href="./agenda_novo_compromisso/code.html"><span class="screen-title">Agenda — Novo Compromisso</span><span class="screen-path">agenda_novo_compromisso</span></a><a class="screen-card" data-search="janela de aviso — prazos e ações janela_de_aviso_prazos_e_a_es agenda, prazos e procedimentos" href="./janela_de_aviso_prazos_e_a_es/code.html"><span class="screen-title">Janela de Aviso — Prazos e Ações</span><span class="screen-path">janela_de_aviso_prazos_e_a_es</span></a><a class="screen-card" data-search="procedimento burocrático procedimento_burocr_tico_etapas_e_documentos agenda, prazos e procedimentos" href="./procedimento_burocr_tico_etapas_e_documentos/code.html"><span class="screen-title">Procedimento Burocrático</span><span class="screen-path">procedimento_burocr_tico_etapas_e_documentos</span></a></div></section><section class="group" data-group="Chat e IA"><div class="group-head"><h2>Chat e IA</h2><span class="badge">2</span></div><div class="grid"><a class="screen-card" data-search="chat central chat_central_james_v2.0.0 chat e ia" href="./chat_central_james_v2.0.0/code.html"><span class="screen-title">Chat Central</span><span class="screen-path">chat_central_james_v2.0.0</span></a><a class="screen-card" data-search="chat — modo código chat_modo_c_digo chat e ia" href="./chat_modo_c_digo/code.html"><span class="screen-title">Chat — Modo código</span><span class="screen-path">chat_modo_c_digo</span></a></div></section><section class="group" data-group="Bens, Casa, Veículos e Saúde"><div class="group-head"><h2>Bens, Casa, Veículos e Saúde</h2><span class="badge">10</span></div><div class="grid"><a class="screen-card" data-search="casa casa_im_veis_e_c_modos bens, casa, veículos e saúde" href="./casa_im_veis_e_c_modos/code.html"><span class="screen-title">Casa</span><span class="screen-path">casa_im_veis_e_c_modos</span></a><a class="screen-card" data-search="casa — novo item casa_novo_item bens, casa, veículos e saúde" href="./casa_novo_item/code.html"><span class="screen-title">Casa — Novo Item</span><span class="screen-path">casa_novo_item</span></a><a class="screen-card" data-search="patrimônio — cadastrar bem patrim_nio_cadastrar_bem bens, casa, veículos e saúde" href="./patrim_nio_cadastrar_bem/code.html"><span class="screen-title">Patrimônio — Cadastrar Bem</span><span class="screen-path">patrim_nio_cadastrar_bem</span></a><a class="screen-card" data-search="patrimônio e bens patrim_nio_e_bens_james_v2.0.0 bens, casa, veículos e saúde" href="./patrim_nio_e_bens_james_v2.0.0/code.html"><span class="screen-title">Patrimônio e Bens</span><span class="screen-path">patrim_nio_e_bens_james_v2.0.0</span></a><a class="screen-card" data-search="saúde e treinos sa_de_e_treinos_james_v2.0.0 bens, casa, veículos e saúde" href="./sa_de_e_treinos_james_v2.0.0/code.html"><span class="screen-title">Saúde e Treinos</span><span class="screen-path">sa_de_e_treinos_james_v2.0.0</span></a><a class="screen-card" data-search="saúde — novo registro sa_de_novo_registro bens, casa, veículos e saúde" href="./sa_de_novo_registro/code.html"><span class="screen-title">Saúde — Novo Registro</span><span class="screen-path">sa_de_novo_registro</span></a><a class="screen-card" data-search="veículos — veículo compacto 1.6 ve_culos_detalhe_do_ve_culo bens, casa, veículos e saúde" href="./ve_culos_detalhe_do_ve_culo/code.html"><span class="screen-title">Veículos — Veículo Compacto 1.6</span><span class="screen-path">ve_culos_detalhe_do_ve_culo</span></a><a class="screen-card" data-search="veículos ve_culos_james_v2.0.0 bens, casa, veículos e saúde" href="./ve_culos_james_v2.0.0/code.html"><span class="screen-title">Veículos</span><span class="screen-path">ve_culos_james_v2.0.0</span></a><a class="screen-card" data-search="veículos — nova despesa ve_culos_nova_despesa bens, casa, veículos e saúde" href="./ve_culos_nova_despesa/code.html"><span class="screen-title">Veículos — Nova Despesa</span><span class="screen-path">ve_culos_nova_despesa</span></a><a class="screen-card" data-search="veículos — novo veículo ve_culos_novo_ve_culo bens, casa, veículos e saúde" href="./ve_culos_novo_ve_culo/code.html"><span class="screen-title">Veículos — Novo Veículo</span><span class="screen-path">ve_culos_novo_ve_culo</span></a></div></section><section class="group" data-group="Cozinha, Viagens, Mídia e Links"><div class="group-head"><h2>Cozinha, Viagens, Mídia e Links</h2><span class="badge">8</span></div><div class="grid"><a class="screen-card" data-search="cozinha — nova receita cozinha_nova_receita cozinha, viagens, mídia e links" href="./cozinha_nova_receita/code.html"><span class="screen-title">Cozinha — Nova Receita</span><span class="screen-path">cozinha_nova_receita</span></a><a class="screen-card" data-search="cozinha cozinha_receita_viva_e_despensa cozinha, viagens, mídia e links" href="./cozinha_receita_viva_e_despensa/code.html"><span class="screen-title">Cozinha</span><span class="screen-path">cozinha_receita_viva_e_despensa</span></a><a class="screen-card" data-search="links — ler depois links_ler_depois cozinha, viagens, mídia e links" href="./links_ler_depois/code.html"><span class="screen-title">Links — Ler Depois</span><span class="screen-path">links_ler_depois</span></a><a class="screen-card" data-search="mídia — adicionar título m_dia_adicionar_t_tulo cozinha, viagens, mídia e links" href="./m_dia_adicionar_t_tulo/code.html"><span class="screen-title">Mídia — Adicionar Título</span><span class="screen-path">m_dia_adicionar_t_tulo</span></a><a class="screen-card" data-search="mídia m_dia_biblioteca cozinha, viagens, mídia e links" href="./m_dia_biblioteca/code.html"><span class="screen-title">Mídia</span><span class="screen-path">m_dia_biblioteca</span></a><a class="screen-card" data-search="viagens — nova parada ou reserva viagens_nova_parada_ou_reserva cozinha, viagens, mídia e links" href="./viagens_nova_parada_ou_reserva/code.html"><span class="screen-title">Viagens — Nova Parada ou Reserva</span><span class="screen-path">viagens_nova_parada_ou_reserva</span></a><a class="screen-card" data-search="viagens — reservas viagens_reservas cozinha, viagens, mídia e links" href="./viagens_reservas/code.html"><span class="screen-title">Viagens — Reservas</span><span class="screen-path">viagens_reservas</span></a><a class="screen-card" data-search="viagens — roteiro e carona viagens_roteiro_e_carona cozinha, viagens, mídia e links" href="./viagens_roteiro_e_carona/code.html"><span class="screen-title">Viagens — Roteiro e Carona</span><span class="screen-path">viagens_roteiro_e_carona</span></a></div></section><section class="group" data-group="Contatos, Diário, Documentos e Lugares"><div class="group-head"><h2>Contatos, Diário, Documentos e Lugares</h2><span class="badge">12</span></div><div class="grid"><a class="screen-card" data-search="contatos — ficha do contato contatos_ficha_do_contato contatos, diário, documentos e lugares" href="./contatos_ficha_do_contato/code.html"><span class="screen-title">Contatos — Ficha do Contato</span><span class="screen-path">contatos_ficha_do_contato</span></a><a class="screen-card" data-search="contatos contatos_james_v2.0.0 contatos, diário, documentos e lugares" href="./contatos_james_v2.0.0/code.html"><span class="screen-title">Contatos</span><span class="screen-path">contatos_james_v2.0.0</span></a><a class="screen-card" data-search="contatos — novo contato contatos_novo_contato contatos, diário, documentos e lugares" href="./contatos_novo_contato/code.html"><span class="screen-title">Contatos — Novo Contato</span><span class="screen-path">contatos_novo_contato</span></a><a class="screen-card" data-search="alinhamento dos 47.990 km do veículo — diário di_rio_detalhe_da_entrada contatos, diário, documentos e lugares" href="./di_rio_detalhe_da_entrada/code.html"><span class="screen-title">Alinhamento dos 47.990 km do Veículo — Diário</span><span class="screen-path">di_rio_detalhe_da_entrada</span></a><a class="screen-card" data-search="diário di_rio_james_v2.0.0 contatos, diário, documentos e lugares" href="./di_rio_james_v2.0.0/code.html"><span class="screen-title">Diário</span><span class="screen-path">di_rio_james_v2.0.0</span></a><a class="screen-card" data-search="nova entrada — diário di_rio_nova_entrada contatos, diário, documentos e lugares" href="./di_rio_nova_entrada/code.html"><span class="screen-title">Nova Entrada — Diário</span><span class="screen-path">di_rio_nova_entrada</span></a><a class="screen-card" data-search="documentos e comprovantes documentos_e_comprovantes_james_v2.0.0 contatos, diário, documentos e lugares" href="./documentos_e_comprovantes_james_v2.0.0/code.html"><span class="screen-title">Documentos e Comprovantes</span><span class="screen-path">documentos_e_comprovantes_james_v2.0.0</span></a><a class="screen-card" data-search="documentos — enviar documento documentos_enviar_documento contatos, diário, documentos e lugares" href="./documentos_enviar_documento/code.html"><span class="screen-title">Documentos — Enviar Documento</span><span class="screen-path">documentos_enviar_documento</span></a><a class="screen-card" data-search="lugares e visitas lugares_e_visitas_james_v2.0.0 contatos, diário, documentos e lugares" href="./lugares_e_visitas_james_v2.0.0/code.html"><span class="screen-title">Lugares e Visitas</span><span class="screen-path">lugares_e_visitas_james_v2.0.0</span></a><a class="screen-card" data-search="lugares — novo lugar lugares_novo_lugar contatos, diário, documentos e lugares" href="./lugares_novo_lugar/code.html"><span class="screen-title">Lugares — Novo Lugar</span><span class="screen-path">lugares_novo_lugar</span></a><a class="screen-card" data-search="produtos e preços produtos_e_pre_os_james_v2.0.0 contatos, diário, documentos e lugares" href="./produtos_e_pre_os_james_v2.0.0/code.html"><span class="screen-title">Produtos e Preços</span><span class="screen-path">produtos_e_pre_os_james_v2.0.0</span></a><a class="screen-card" data-search="produtos — novo produto produtos_novo_produto contatos, diário, documentos e lugares" href="./produtos_novo_produto/code.html"><span class="screen-title">Produtos — Novo Produto</span><span class="screen-path">produtos_novo_produto</span></a></div></section><section class="group" data-group="Mobile"><div class="group-head"><h2>Mobile</h2><span class="badge">4</span></div><div class="grid"><a class="screen-card" data-search="mobile — bottom nav e menu criar (+) mobile_bottom_nav_e_menu_criar mobile" href="./mobile_bottom_nav_e_menu_criar/code.html"><span class="screen-title">Mobile — Bottom Nav e Menu Criar (+)</span><span class="screen-path">mobile_bottom_nav_e_menu_criar</span></a><a class="screen-card" data-search="mobile — bottom nav e menu mais mobile_bottom_nav_e_menu_mais mobile" href="./mobile_bottom_nav_e_menu_mais/code.html"><span class="screen-title">Mobile — Bottom Nav e Menu Mais</span><span class="screen-path">mobile_bottom_nav_e_menu_mais</span></a><a class="screen-card" data-search="mobile — finanças (módulo profundo) mobile_finan_as_m_dulo_profundo mobile" href="./mobile_finan_as_m_dulo_profundo/code.html"><span class="screen-title">Mobile — Finanças (módulo profundo)</span><span class="screen-path">mobile_finan_as_m_dulo_profundo</span></a><a class="screen-card" data-search="mobile — início mobile_in_cio mobile" href="./mobile_in_cio/code.html"><span class="screen-title">Mobile — Início</span><span class="screen-path">mobile_in_cio</span></a></div></section><section class="group" data-group="Onboarding e acesso"><div class="group-head"><h2>Onboarding e acesso</h2><span class="badge">11</span></div><div class="grid"><a class="screen-card" data-search="acesso acesso_james_v2.0.0 onboarding e acesso" href="./acesso_james_v2.0.0/code.html"><span class="screen-title">Acesso</span><span class="screen-path">acesso_james_v2.0.0</span></a><a class="screen-card" data-search="onboarding 00 — token do terminal · james onboarding_00_token_do_terminal onboarding e acesso" href="./onboarding_00_token_do_terminal/code.html"><span class="screen-title">Onboarding 00 — Token do terminal · James</span><span class="screen-path">onboarding_00_token_do_terminal</span></a><a class="screen-card" data-search="onboarding 01 — boas-vindas · james onboarding_01_boas_vindas onboarding e acesso" href="./onboarding_01_boas_vindas/code.html"><span class="screen-title">Onboarding 01 — Boas-vindas · James</span><span class="screen-path">onboarding_01_boas_vindas</span></a><a class="screen-card" data-search="onboarding 02 — nome do dono · james onboarding_02_nome_do_dono onboarding e acesso" href="./onboarding_02_nome_do_dono/code.html"><span class="screen-title">Onboarding 02 — Nome do dono · James</span><span class="screen-path">onboarding_02_nome_do_dono</span></a><a class="screen-card" data-search="onboarding 03 — email · james onboarding_03_email onboarding e acesso" href="./onboarding_03_email/code.html"><span class="screen-title">Onboarding 03 — Email · James</span><span class="screen-path">onboarding_03_email</span></a><a class="screen-card" data-search="onboarding 04 — senha · james onboarding_04_senha onboarding e acesso" href="./onboarding_04_senha/code.html"><span class="screen-title">Onboarding 04 — Senha · James</span><span class="screen-path">onboarding_04_senha</span></a><a class="screen-card" data-search="onboarding 04b — dados pessoais · james onboarding_04b_dados_pessoais onboarding e acesso" href="./onboarding_04b_dados_pessoais/code.html"><span class="screen-title">Onboarding 04B — Dados pessoais · James</span><span class="screen-path">onboarding_04b_dados_pessoais</span></a><a class="screen-card" data-search="onboarding 05 — tema · james onboarding_05_tema onboarding e acesso" href="./onboarding_05_tema/code.html"><span class="screen-title">Onboarding 05 — Tema · James</span><span class="screen-path">onboarding_05_tema</span></a><a class="screen-card" data-search="onboarding 06 — moeda · james onboarding_06_moeda onboarding e acesso" href="./onboarding_06_moeda/code.html"><span class="screen-title">Onboarding 06 — Moeda · James</span><span class="screen-path">onboarding_06_moeda</span></a><a class="screen-card" data-search="onboarding 07 — fuso horário · james onboarding_07_fuso_hor_rio onboarding e acesso" href="./onboarding_07_fuso_hor_rio/code.html"><span class="screen-title">Onboarding 07 — Fuso horário · James</span><span class="screen-path">onboarding_07_fuso_hor_rio</span></a><a class="screen-card" data-search="onboarding 08 — pronto · james onboarding_08_pronto onboarding e acesso" href="./onboarding_08_pronto/code.html"><span class="screen-title">Onboarding 08 — Pronto · James</span><span class="screen-path">onboarding_08_pronto</span></a></div></section><section class="group" data-group="Telas de erro"><div class="group-head"><h2>Telas de erro</h2><span class="badge">9</span></div><div class="grid"><a class="screen-card" data-search="erro 403 — acesso negado · james erro_403_acesso_negado telas de erro" href="./erro_403_acesso_negado/code.html"><span class="screen-title">Erro 403 — Acesso negado · James</span><span class="screen-path">erro_403_acesso_negado</span></a><a class="screen-card" data-search="erro 404 — página não encontrada · james erro_404_p_gina_n_o_encontrada telas de erro" href="./erro_404_p_gina_n_o_encontrada/code.html"><span class="screen-title">Erro 404 — Página não encontrada · James</span><span class="screen-path">erro_404_p_gina_n_o_encontrada</span></a><a class="screen-card" data-search="erro 500 — falha interna · james erro_500_falha_interna telas de erro" href="./erro_500_falha_interna/code.html"><span class="screen-title">Erro 500 — Falha interna · James</span><span class="screen-path">erro_500_falha_interna</span></a><a class="screen-card" data-search="erro — falha de sincronização · james erro_falha_de_sincroniza_o telas de erro" href="./erro_falha_de_sincroniza_o/code.html"><span class="screen-title">Erro — Falha de sincronização · James</span><span class="screen-path">erro_falha_de_sincroniza_o</span></a><a class="screen-card" data-search="erro — falha na importação · james erro_falha_na_importa_o telas de erro" href="./erro_falha_na_importa_o/code.html"><span class="screen-title">Erro — Falha na importação · James</span><span class="screen-path">erro_falha_na_importa_o</span></a><a class="screen-card" data-search="erro — integração fora do ar · james erro_integra_o_fora_do_ar telas de erro" href="./erro_integra_o_fora_do_ar/code.html"><span class="screen-title">Erro — Integração fora do ar · James</span><span class="screen-path">erro_integra_o_fora_do_ar</span></a><a class="screen-card" data-search="erro — manutenção · james erro_manuten_o telas de erro" href="./erro_manuten_o/code.html"><span class="screen-title">Erro — Manutenção · James</span><span class="screen-path">erro_manuten_o</span></a><a class="screen-card" data-search="erro offline — sem conexão · james erro_offline_sem_conex_o telas de erro" href="./erro_offline_sem_conex_o/code.html"><span class="screen-title">Erro Offline — Sem conexão · James</span><span class="screen-path">erro_offline_sem_conex_o</span></a><a class="screen-card" data-search="erro — sessão expirada · james erro_sess_o_expirada telas de erro" href="./erro_sess_o_expirada/code.html"><span class="screen-title">Erro — Sessão expirada · James</span><span class="screen-path">erro_sess_o_expirada</span></a></div></section><section class="group" data-group="Sistema e referência"><div class="group-head"><h2>Sistema e referência</h2><span class="badge">5</span></div><div class="grid"><a class="screen-card" data-search="configurações e perfil configura_es_e_perfil sistema e referência" href="./configura_es_e_perfil/code.html"><span class="screen-title">Configurações e Perfil</span><span class="screen-path">configura_es_e_perfil</span></a><a class="screen-card" data-search="james 2.0 — amostra de ícones james_v2.0.0_amostra_de_cones sistema e referência" href="./james_v2.0.0_amostra_de_cones/code.html"><span class="screen-title">James 2.0 — Amostra de Ícones</span><span class="screen-path">james_v2.0.0_amostra_de_cones</span></a><a class="screen-card" data-search="logs e auditoria logs_e_auditoria_james_v2.0.0 sistema e referência" href="./logs_e_auditoria_james_v2.0.0/code.html"><span class="screen-title">Logs e Auditoria</span><span class="screen-path">logs_e_auditoria_james_v2.0.0</span></a><a class="screen-card" data-search="migração e portabilidade migra_o_e_portabilidade_james_v2.0.0 sistema e referência" href="./migra_o_e_portabilidade_james_v2.0.0/code.html"><span class="screen-title">Migração e Portabilidade</span><span class="screen-path">migra_o_e_portabilidade_james_v2.0.0</span></a><a class="screen-card" data-search="notificações notifica_es_james_v2.0.0 sistema e referência" href="./notifica_es_james_v2.0.0/code.html"><span class="screen-title">Notificações</span><span class="screen-path">notifica_es_james_v2.0.0</span></a></div></section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var KEY = 'james-proto-theme';
+      var saved = localStorage.getItem(KEY);
+      if (saved === 'dark') document.documentElement.classList.add('dark');
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(KEY, isDark ? 'dark' : 'light');
+      });
+      var input = document.getElementById('searchInput');
+      var count = document.getElementById('countLabel');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.screen-card'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var match = !q || card.dataset.search.indexOf(q) !== -1;
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        groups.forEach(function (g) {
+          var any = g.querySelector('.screen-card:not(.hidden)');
+          g.classList.toggle('hidden', !any);
+        });
+        count.textContent = visible + ' tela' + (visible === 1 ? '' : 's');
+      });
+    })();
+  </script>
+</body>
+</html>
