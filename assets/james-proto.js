@@ -256,7 +256,48 @@
     }
   }
 
-  // 4. Prefetch instantâneo em hover/focus/touch para navegação quase imediata (HTTP/HTTPS)
+  // 4. Input de moeda estilo James 1 (centavos deslizantes, sem precisar digitar vírgula)
+  var MONEY_IDS = [
+    'ac-valor', 'cas-custo', 'vd-valor', 'pat-aquisicao', 'pat-atual',
+    'vc-valor-pago', 'ass-valor', 'inv-preco', 'rec-val', 'tx-valor',
+    'crt-limite', 'prd-preco', 'vig-valor'
+  ];
+
+  function formatBRLFromCents(cents) {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    }).format((cents || 0) / 100);
+  }
+
+  function initMoneyInputs() {
+    MONEY_IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.dataset.jamesMoneyInit === '1') return;
+      el.dataset.jamesMoneyInit = '1';
+      el.setAttribute('inputmode', 'numeric');
+
+      // Converte valor inicial existente (ex: "14.500,00" ou "180,00") para BRL formatado
+      var initialRaw = String(el.value || '').trim();
+      if (initialRaw) {
+        var digits = initialRaw.replace(/\D/g, '');
+        if (digits) {
+          el.value = formatBRLFromCents(parseInt(digits, 10));
+        }
+      }
+
+      el.addEventListener('input', function () {
+        var digits = String(el.value || '').replace(/\D/g, '');
+        if (!digits) {
+          el.value = '';
+          return;
+        }
+        el.value = formatBRLFromCents(parseInt(digits, 10));
+      });
+    });
+  }
+
+  // 5. Prefetch instantâneo em hover/focus/touch para navegação quase imediata (HTTP/HTTPS)
   function initPrefetch() {
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
     var prefetched = new Set();
@@ -302,6 +343,7 @@
       observeThemeChanges();
       runShellTransition();
       initAllRadioGroups();
+      initMoneyInputs();
       initPrefetch();
       bindShortcuts();
     });
@@ -309,6 +351,7 @@
     observeThemeChanges();
     runShellTransition();
     initAllRadioGroups();
+    initMoneyInputs();
     initPrefetch();
     bindShortcuts();
   }

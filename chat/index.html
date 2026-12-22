@@ -750,10 +750,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-sm" class="text-label-sm px-2.5 py-0.5 rounded-xs bg-light-rebaixo dark:bg-dark-rebaixo text-light-tinta-2 dark:text-dark-tinta-2 whitespace-nowrap">Hoje, 10 de dezembro</span>
           </div>
 
+          <!-- Origens de mensagem (todas as fontes previstas no Chat Central 2.0) -->
+          <div class="flex flex-col gap-1.5 p-2.5 rounded-md bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3 uppercase tracking-wider font-semibold">Origem da mensagem</span>
+              <span id="msgOriginNote" class="text-label-sm text-light-tinta-2 dark:text-dark-tinta-2">Resposta gerada por IA com propostas revisáveis.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Origens de mensagem">
+              <button type="button" data-origin="ia" onclick="setMsgOrigin('ia')" class="msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-acao-suave dark:bg-dark-acao-suave border-light-acao/40 dark:border-dark-acao/40 text-light-acao-tinta dark:text-dark-acao-tinta">IA</button>
+              <button type="button" data-origin="codigo" onclick="setMsgOrigin('codigo')" class="msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">Código determinístico</button>
+              <button type="button" data-origin="web" onclick="setMsgOrigin('web')" class="msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">Web (chat)</button>
+              <button type="button" data-origin="voz" onclick="setMsgOrigin('voz')" class="msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">Voz local</button>
+              <button type="button" data-origin="mcp" onclick="setMsgOrigin('mcp')" class="msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">MCP (/mcp)</button>
+              <button type="button" data-origin="whatsapp" onclick="setMsgOrigin('whatsapp')" class="msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">WhatsApp</button>
+              <button type="button" data-origin="rotina" onclick="setMsgOrigin('rotina')" class="msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2">Rotina agendada</button>
+            </div>
+          </div>
+
           <!-- User message -->
           <div class="self-end max-w-lg rounded-md px-3.5 py-2.5 bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span id="msgOriginBadge" class="inline-flex items-center h-5 px-2 rounded-xs bg-light-superficie/80 text-light-tinta font-mono text-[11px] font-medium">Origem: IA · Assistente</span>
+            </div>
             <p data-design-text-token="body-md" class="text-body-md font-medium">Lança R$ 170,00 do mercado que dividi com o Contato Alpha no Banco Beta e sugere as tags.</p>
           </div>
+
+          <script>
+            (function () {
+              var ORIGINS = {
+                ia: { badge: 'Origem: IA · Assistente', note: 'Resposta gerada por IA com propostas revisáveis.' },
+                codigo: { badge: 'Origem: Código determinístico · 0 tokens', note: 'Calculado por regras/SQL no servidor, sem chamar LLM.' },
+                web: { badge: 'Origem: Web (chat no navegador)', note: 'Mensagem enviada diretamente pelo navegador.' },
+                voz: { badge: 'Origem: Ditado por voz local', note: 'Transcrito localmente no composer; nunca envia sozinho.' },
+                mcp: { badge: 'Origem: Cliente MCP (/mcp)', note: 'Registrado via token escopado em /mcp com proveniência marcada.' },
+                whatsapp: { badge: 'Origem: WhatsApp (fila própria)', note: 'Recebido pela integração própria com fila e rate-limit.' },
+                rotina: { badge: 'Origem: Rotina agendada', note: 'Disparado pelo agendador durável (determinístico ou híbrido).' }
+              };
+              window.setMsgOrigin = function (key) {
+                var info = ORIGINS[key] || ORIGINS.ia;
+                var badge = document.getElementById('msgOriginBadge');
+                var note = document.getElementById('msgOriginNote');
+                if (badge) badge.textContent = info.badge;
+                if (note) note.textContent = info.note;
+                document.querySelectorAll('.msg-origin-chip').forEach(function (btn) {
+                  var active = btn.getAttribute('data-origin') === key;
+                  btn.className = active
+                    ? 'msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-acao-suave dark:bg-dark-acao-suave border-light-acao/40 dark:border-dark-acao/40 text-light-acao-tinta dark:text-dark-acao-tinta'
+                    : 'msg-origin-chip h-7 px-2.5 rounded-sm border text-label-sm font-semibold cursor-pointer bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2';
+                });
+              };
+            })();
+          </script>
 
           <!-- Assistant message with tool call inset & approval card -->
           <div class="bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha rounded-md p-3.5 flex flex-col gap-gutter-sm">
