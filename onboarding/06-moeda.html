@@ -303,10 +303,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('stepForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        saveAndGo('../onboarding_07_fuso_hor_rio/code.html', false);
+        saveAndGo('./07-fuso.html', false);
       });
       document.getElementById('skipStepBtn').addEventListener('click', function () {
-        saveAndGo('../onboarding_07_fuso_hor_rio/code.html', true);
+        saveAndGo('./07-fuso.html', true);
       });
       document.getElementById('skipAllBtn').addEventListener('click', function () {
         try {
@@ -318,7 +318,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
-          saveAndGo('../onboarding_07_fuso_hor_rio/code.html', false);
+          saveAndGo('./07-fuso.html', false);
         }
       });
 

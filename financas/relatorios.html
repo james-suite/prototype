@@ -1396,7 +1396,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function openTagTransactions(slug) {
         saveState();
-        window.location.href = '../finan_as_transa_es/code.html?tag=' + encodeURIComponent(slug) + '&periodo=' + encodeURIComponent(state.period);
+        window.location.href = './transacoes.html?tag=' + encodeURIComponent(slug) + '&periodo=' + encodeURIComponent(state.period);
       }
       window.openTagTransactions = openTagTransactions;
 

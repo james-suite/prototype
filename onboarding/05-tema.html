@@ -330,10 +330,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('stepForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        saveAndGo('../onboarding_06_moeda/code.html', false);
+        saveAndGo('./06-moeda.html', false);
       });
       document.getElementById('skipStepBtn').addEventListener('click', function () {
-        saveAndGo('../onboarding_06_moeda/code.html', true);
+        saveAndGo('./06-moeda.html', true);
       });
       document.getElementById('skipAllBtn').addEventListener('click', function () {
         try {
@@ -345,7 +345,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
-          saveAndGo('../onboarding_06_moeda/code.html', false);
+          saveAndGo('./06-moeda.html', false);
         }
       });
 

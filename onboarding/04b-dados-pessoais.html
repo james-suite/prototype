@@ -358,10 +358,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('stepForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        saveAndGo('../onboarding_05_tema/code.html', false);
+        saveAndGo('./05-tema.html', false);
       });
       document.getElementById('skipStepBtn').addEventListener('click', function () {
-        saveAndGo('../onboarding_05_tema/code.html', true);
+        saveAndGo('./05-tema.html', true);
       });
       document.getElementById('skipAllBtn').addEventListener('click', function () {
         try {

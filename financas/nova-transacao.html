@@ -1281,7 +1281,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       onde: 'conta',
       efetivada: true,
       dirty: false,
-      pendingHref: '../finan_as_transa_es/code.html',
+      pendingHref: './transacoes.html',
       tagsTarget: 'tx',
       tagsTargetItemIdx: -1,
       selectedTags: [],
@@ -1311,13 +1311,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function guardUnsavedLink(e, href) {
       if (!txState.dirty) return true;
       e.preventDefault();
-      txState.pendingHref = href || '../finan_as_transa_es/code.html';
+      txState.pendingHref = href || './transacoes.html';
       openModal('modalUnsaved');
       return false;
     }
 
     function tentarCancelarTx() {
-      var back = '../finan_as_transa_es/code.html';
+      var back = './transacoes.html';
       if (txState.dirty) {
         txState.pendingHref = back;
         openModal('modalUnsaved');
@@ -1329,7 +1329,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function confirmarDescartarTx() {
       txState.dirty = false;
       closeModal('modalUnsaved');
-      window.location.href = txState.pendingHref || '../finan_as_transa_es/code.html';
+      window.location.href = txState.pendingHref || './transacoes.html';
     }
 
     function parseBRL(str) {
@@ -1676,7 +1676,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (toast) toast.classList.remove('hidden');
         document.getElementById('tx-desc').focus();
       } else {
-        window.location.href = '../finan_as_transa_es/code.html';
+        window.location.href = './transacoes.html';
       }
     }
 
