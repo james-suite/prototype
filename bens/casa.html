@@ -736,6 +736,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </header>
 
+      <!-- Notas datadas da casa (primitiva polimórfica) -->
+      <section aria-label="Notas datadas do imóvel" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3 uppercase tracking-wider font-semibold">Notas datadas recentes</h2>
+          <span class="text-mono-sm font-mono text-light-tinta-3 dark:text-dark-tinta-3">Imóvel &amp; cômodos</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+          <div class="p-2.5 rounded-md bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+            <p class="text-mono-sm font-mono text-light-tinta-3 dark:text-dark-tinta-3">18/12/2026 · Escritório</p>
+            <p class="text-body-md text-light-tinta dark:text-dark-tinta">Trocada a tomada dupla perto da mesa; sem infiltração na parede.</p>
+          </div>
+          <div class="p-2.5 rounded-md bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha">
+            <p class="text-mono-sm font-mono text-light-tinta-3 dark:text-dark-tinta-3">03/12/2026 · Apartamento</p>
+            <p class="text-body-md text-light-tinta dark:text-dark-tinta">Limpeza do filtro do ar-condicionado concluída.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- KPIs -->
       <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
         <article class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-1">

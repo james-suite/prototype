@@ -673,6 +673,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </header>
 
+      <!-- Despensa frouxa e plano de refeições -->
+      <section aria-label="Despensa frouxa e plano de refeições" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+        <article class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3 uppercase tracking-wider font-semibold">Despensa frouxa (sem gramas)</h2>
+            <span class="text-mono-sm font-mono text-light-tinta-3 dark:text-dark-tinta-3">3 estados</span>
+          </div>
+          <ul class="flex flex-col gap-1.5 text-body-md">
+            <li class="flex items-center justify-between py-1 border-b border-light-linha dark:border-dark-linha">
+              <span class="text-light-tinta dark:text-dark-tinta">Azeite extra virgem</span>
+              <span class="px-2 py-0.5 rounded-xs bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok text-label-sm font-semibold">Tenho</span>
+            </li>
+            <li class="flex items-center justify-between py-1 border-b border-light-linha dark:border-dark-linha">
+              <span class="text-light-tinta dark:text-dark-tinta">Café em grãos</span>
+              <span class="px-2 py-0.5 rounded-xs bg-light-alerta-suave dark:bg-dark-alerta-suave text-light-alerta dark:text-dark-alerta text-label-sm font-semibold">Acabando</span>
+            </li>
+            <li class="flex items-center justify-between py-1">
+              <span class="text-light-tinta dark:text-dark-tinta">Tomate pelado</span>
+              <span class="px-2 py-0.5 rounded-xs bg-light-erro-suave dark:bg-dark-erro-suave text-light-erro dark:text-dark-erro text-label-sm font-semibold">Acabou</span>
+            </li>
+          </ul>
+        </article>
+        <article class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3 uppercase tracking-wider font-semibold">Plano de refeições (semana)</h2>
+            <span class="text-mono-sm font-mono text-light-tinta-3 dark:text-dark-tinta-3">Opcional</span>
+          </div>
+          <ul class="flex flex-col gap-1.5 text-body-md">
+            <li class="flex items-center justify-between py-1 border-b border-light-linha dark:border-dark-linha">
+              <span class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Seg · Jantar</span>
+              <span class="text-light-tinta dark:text-dark-tinta">Massa ao molho de tomate (v4)</span>
+            </li>
+            <li class="flex items-center justify-between py-1 border-b border-light-linha dark:border-dark-linha">
+              <span class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Ter · Almoço</span>
+              <span class="text-light-tinta dark:text-dark-tinta">Frango grelhado e salada</span>
+            </li>
+            <li class="flex items-center justify-between py-1">
+              <span class="font-mono text-mono-sm text-light-tinta-3 dark:text-dark-tinta-3">Qua · Jantar</span>
+              <span class="text-light-tinta dark:text-dark-tinta">Sopa de legumes</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-start">
         <!-- Left 7 cols: Receita Viva -->
         <section aria-label="Receita viva" class="xl:col-span-7 bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-gutter-md">
