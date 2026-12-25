@@ -714,13 +714,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         (function initHojeInteractive() {
           function run() {
             var badge = document.getElementById('hojeVencBadge');
-            if (window.JamesStore) {
+            if (window.JamesStore && window.JamesCalc && window.JamesDB) {
+              var dbNow = window.JamesDB.get();
               var dateNodes = document.querySelectorAll('main p, main span');
               dateNodes.forEach(function (el) {
                 if (el.textContent && el.textContent.indexOf('Quinta-feira, 10 de dezembro') !== -1) {
                   el.textContent = 'Briefing Matinal · ' + window.JamesStore.fullDateBR();
                 }
               });
+              var venc = window.JamesCalc.classificarVencimentos(dbNow);
+              if (badge) {
+                if (venc.atrasados.length > 0 && venc.hoje.length === 0) {
+                  badge.textContent = venc.atrasados.length + (venc.atrasados.length === 1 ? ' atrasado · 0 hoje' : ' atrasados · 0 hoje');
+                  badge.className = 'inline-flex items-center h-5 px-2 rounded-xs bg-light-erro-suave dark:bg-dark-erro-suave text-light-erro dark:text-dark-erro text-label-sm font-semibold';
+                } else {
+                  badge.textContent = venc.hoje.length + ' hoje';
+                }
+              }
             }
             if (badge) {
               var now = new Date();
