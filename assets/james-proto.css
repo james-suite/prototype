@@ -484,6 +484,68 @@ main {
   }
 }
 
+/* =========================================================================
+   5. Regras de medida e shell sem scrollbar vertical (Prompt 01)
+   ========================================================================= */
+#appSidebar,
+#appSidebarFull,
+#appSidebarRail,
+#moduleSubSidebar,
+[data-rail-wrap] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#appSidebar::-webkit-scrollbar,
+#appSidebarFull::-webkit-scrollbar,
+#appSidebarRail::-webkit-scrollbar,
+#moduleSubSidebar::-webkit-scrollbar,
+[data-rail-wrap]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Loading sem resize: label e spinner ocupam a mesma célula de grid */
+.james-btn-loading {
+  display: inline-grid;
+  place-items: center;
+}
+
+.james-btn-loading > .james-btn-label,
+.james-btn-loading > .james-btn-spinner {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity 150ms ease-out;
+}
+
+.james-btn-loading > .james-btn-spinner {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.james-btn-loading[data-loading="true"] > .james-btn-label {
+  opacity: 0;
+}
+
+.james-btn-loading[data-loading="true"] > .james-btn-spinner {
+  opacity: 1;
+}
+
+@keyframes james-spin {
+  to { transform: rotate(360deg); }
+}
+
+.james-spinner-ring {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  animation: james-spin 650ms linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .james-radio-group > .james-radio-indicator,
   .james-shell-morphing [data-rail-wrap],
@@ -494,6 +556,9 @@ main {
   [data-nav-group] .nav-group-chevron,
   [data-nav-group] .nav-group-header svg:last-child {
     transition-duration: 0ms !important;
+  }
+  .james-spinner-ring {
+    animation-duration: 0ms !important;
   }
   .james-main-enter,
   ::view-transition-group(*),
