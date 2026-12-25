@@ -690,6 +690,10 @@
       if (node.nodeValue && node.nodeValue.indexOf('Usuário Local') !== -1) {
         node.nodeValue = node.nodeValue.replace(/Usuário Local/g, 'Arthur');
       }
+      if (node.nodeValue && node.nodeValue.trim() === '148' && window.JamesStore) {
+        var len = window.JamesStore.get().transactions.length;
+        node.nodeValue = node.nodeValue.replace('148', String(len));
+      }
     }
     var groups = document.querySelectorAll('[data-nav-group]');
     function syncGroupFocus(g) {

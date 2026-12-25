@@ -1488,14 +1488,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function adicionarItemTx() {
       markTxDirty();
-      txState.itens.push({ desc: '', qtd: 1, unit: 0, tags: [], splitMode: 'arthur', person: 'Contato Beta', pctArthur: 100 });
-      renderItensTx();
+      var doAdd = function () {
+        txState.itens.push({ desc: '', qtd: 1, unit: 0, tags: [], splitMode: 'arthur', person: 'Contato Beta', pctArthur: 100 });
+        renderItensTx();
+      };
+      if (window.JamesMorph) window.JamesMorph.flipItems('#txItensLista > div', doAdd);
+      else doAdd();
     }
 
     function removerItemTx(idx) {
       markTxDirty();
-      txState.itens.splice(idx, 1);
-      renderItensTx();
+      var doRem = function () {
+        txState.itens.splice(idx, 1);
+        renderItensTx();
+      };
+      if (window.JamesMorph) window.JamesMorph.flipItems('#txItensLista > div', doRem);
+      else doRem();
     }
 
     function atualizarItemTx(idx, field, val) {
@@ -1651,17 +1659,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               ? 'bg-light-acao-suave dark:bg-dark-acao-suave border-light-acao/40 text-light-acao-tinta dark:text-dark-acao-tinta font-semibold'
               : 'bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta') + '">' + label + '</button>';
         }
-        var ownerHtml = d.outro > 0 ? (
+        var ownerHtml = d.mode !== 'arthur' ? (
           '<div class="flex flex-wrap items-center gap-2 text-mono-xs pt-1.5">' +
             '<span class="text-light-tinta-2 dark:text-dark-tinta-2">Acerto com:</span>' +
-            '<select onchange="atualizarItemTx(' + idx + ', &#39;person&#39;, this.value)" class="h-7 px-2 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta dark:text-dark-tinta">' +
+            '<select onchange="atualizarItemTx(' + idx + ', &#39;person&#39;, this.value)" class="h-7 min-w-[148px] px-2 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta dark:text-dark-tinta">' +
               contacts.map(function (c) {
                 return '<option value="' + c.replace(/"/g, '&quot;') + '"' + (c === d.person ? ' selected' : '') + '>' + c + '</option>';
               }).join('') +
             '</select>' +
             '<button type="button" onclick="criarPessoaInline(' + idx + ')" class="text-light-acao-tinta dark:text-dark-acao-tinta hover:underline cursor-pointer">+ Nova pessoa</button>' +
             '<span class="text-light-tinta-3">Arthur %:</span>' +
-            '<input type="number" min="0" max="100" value="' + d.pctArthur + '" onchange="atualizarItemTx(' + idx + ', &#39;pctArthur&#39;, this.value); renderItensTx();" class="w-14 h-7 px-1.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte font-mono text-center">' +
+            '<input type="number" min="0" max="100" value="' + d.pctArthur + '" oninput="atualizarItemTx(' + idx + ', &#39;pctArthur&#39;, this.value); var out=this.nextElementSibling; if(out) { var r=calcularRateioItens().detalhes[' + idx + ']; out.textContent=\'a receber R$ \'+fmtBRL(r.outro/100)+\' de \'+r.person; }" class="w-16 h-7 px-1.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte font-mono text-center">' +
             '<span class="text-light-ok dark:text-dark-ok font-semibold">a receber R$ ' + fmtBRL(d.outro / 100) + ' de ' + d.person + '</span>' +
           '</div>'
         ) : '';
