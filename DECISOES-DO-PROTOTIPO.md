@@ -28,3 +28,9 @@ Registro das escolhas feitas ao executar o pacote `james2-prototipo-2026-12-24`.
 
 ## 04 — Docs (segurança, backup, WhatsApp, Push iOS, Calendário, WASM)
 - Defaults publicados em `docs/docs/versions/2.0/content/` sempre marcados como **proposta aguardando validação do Arthur**, com justificativa curta e alternativa descartada nomeada.
+
+## 05 — Morph máximo (reference/morph.md)
+- **Motor compartilhado `window.JamesMorph`:** FLIP (`flipItems`), contador animado (`animateNumber`), curva `cubic-bezier(0.16, 1, 0.3, 1)` sem bounce, duração `300–420ms`, stagger `24ms` com teto `160ms`.
+- **Medidas aplicadas:** raio externo `12px` / interno `8px` / padding `4px`; padding horizontal de botão `2×` o vertical; gaps `8px` (label→campo) vs `24–32px` (entre grupos).
+- **Seed v2 (`james_proto_store_v2`):** todos os 4 contatos de Acertos (`Alpha 85,00 + Beta 80,00 + Gama 9,83 = 174,83` a receber; `Delta 25,00` a pagar; líquido `+149,83`) fecham no centavo entre Dashboard, Hoje e Acertos.
+- **Reduced motion:** animações espaciais colapsam para troca instantânea ou opacidade, mantendo feedback legível.
