@@ -704,13 +704,11 @@
         var l = el.getBoundingClientRect();
         var dx = f.left - l.left;
         var dy = f.top - l.top;
-        var sx = f.width > 0 && l.width > 0 ? (f.width / l.width) : 1;
-        var sy = f.height > 0 && l.height > 0 ? (f.height / l.height) : 1;
-        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(1 - sy) < 0.04) return;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
         i++;
         el.animate([
-          { transformOrigin: 'top left', transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sx.toFixed(3) + ', ' + sy.toFixed(3) + ')' },
-          { transformOrigin: 'top left', transform: 'translate(0, 0) scale(1, 1)' }
+          { transform: 'translate(' + dx + 'px, ' + dy + 'px)' },
+          { transform: 'translate(0, 0)' }
         ], { duration: dur, delay: delay, easing: window.JamesMorph.EASE, fill: 'backwards' });
       });
     },
