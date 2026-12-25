@@ -685,30 +685,87 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
 
         <section class="xl:col-span-6 bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-3">
-          <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Vencimentos &amp; Faturas</h2><span class="inline-flex items-center h-5 px-2 rounded-xs bg-light-alerta-suave dark:bg-dark-alerta-suave text-light-alerta dark:text-dark-alerta text-label-sm">2 hoje</span></div>
+          <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Vencimentos &amp; Faturas</h2><span id="hojeVencBadge" class="inline-flex items-center h-5 px-2 rounded-xs bg-light-alerta-suave dark:bg-dark-alerta-suave text-light-alerta dark:text-dark-alerta text-label-sm">0 hoje</span></div>
           <ul class="divide-y divide-light-linha dark:divide-dark-linha text-body-md">
-            <li class="py-2.5 flex justify-between"><div><p class="font-medium">Fechamento Cartão Conta Alpha</p><p class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">Vence 17/12</p></div><span class="font-mono tabular-nums text-light-erro dark:text-dark-erro">R$ 412,50</span></li>
-            <li class="py-2.5 flex justify-between"><div><p class="font-medium">Internet Fibra Casa</p><p class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">Débito automático</p></div><span class="font-mono tabular-nums">R$ 129,90</span></li>
+            <li class="py-2.5 flex justify-between" data-due="17/12"><div><p class="font-medium">Fechamento Cartão Conta Alpha</p><p class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">Próximos dias · 17/12</p></div><span class="font-mono tabular-nums text-light-erro dark:text-dark-erro">R$ 412,50</span></li>
+            <li class="py-2.5 flex justify-between" data-due="auto"><div><p class="font-medium">Internet Fibra Casa</p><p class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">Débito automático · dia 28</p></div><span class="font-mono tabular-nums">R$ 129,90</span></li>
           </ul>
         </section>
 
         <section class="xl:col-span-6 bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-3">
-          <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Pendências &amp; Tarefas</h2><span class="inline-flex items-center h-5 px-2 rounded-xs bg-light-rebaixo dark:bg-dark-rebaixo text-label-sm">3 abertas</span></div>
-          <ul class="flex flex-col gap-2 text-body-md">
-            <li class="flex items-center gap-2"><span class="j-checkbox-wrap"><input type="checkbox" class="j-checkbox-input"><span aria-hidden="true" class="j-checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span><span>Agendar revisão de 50.000 km do Veículo</span></li>
-            <li class="flex items-center gap-2"><span class="j-checkbox-wrap"><input type="checkbox" class="j-checkbox-input"><span aria-hidden="true" class="j-checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span><span>Anexar certidão atualizada no Procedimento Cartório</span></li>
-            <li class="flex items-center gap-2"><span class="j-checkbox-wrap"><input type="checkbox" class="j-checkbox-input"><span aria-hidden="true" class="j-checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span><span>Exportar backup semanal criptografado</span></li>
+          <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Pendências &amp; Tarefas</h2><span id="hojeTasksCount" class="inline-flex items-center h-5 px-2 rounded-xs bg-light-rebaixo dark:bg-dark-rebaixo text-label-sm">3 abertas</span></div>
+          <ul id="hojeTasksList" class="flex flex-col gap-2 text-body-md">
+            <li class="flex items-center gap-2" data-task-key="rev-50k"><span class="j-checkbox-wrap"><input type="checkbox" class="j-checkbox-input"><span aria-hidden="true" class="j-checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span><span>Agendar revisão de 50.000 km do Veículo</span></li>
+            <li class="flex items-center gap-2" data-task-key="cert-cart"><span class="j-checkbox-wrap"><input type="checkbox" class="j-checkbox-input"><span aria-hidden="true" class="j-checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span><span>Anexar certidão atualizada no Procedimento Cartório</span></li>
+            <li class="flex items-center gap-2" data-task-key="backup-sem"><span class="j-checkbox-wrap"><input type="checkbox" class="j-checkbox-input"><span aria-hidden="true" class="j-checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span><span>Exportar backup semanal criptografado</span></li>
           </ul>
         </section>
 
         <section class="xl:col-span-6 bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-3">
           <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Acertos em Aberto</h2><a href="../acertos/index.html" class="text-label-sm text-light-acao-tinta dark:text-dark-acao-tinta hover:underline">Ver todos →</a></div>
-          <ul class="divide-y divide-light-linha dark:divide-dark-linha text-body-md">
+          <ul id="hojeAcertosList" class="divide-y divide-light-linha dark:divide-dark-linha text-body-md">
             <li class="py-2.5 flex justify-between"><span>Contato Alpha (Mercado + Carona)</span><span class="font-mono tabular-nums text-light-ok dark:text-dark-ok">+ R$ 85,00</span></li>
-            <li class="py-2.5 flex justify-between"><span>Contato Delta (Você deve)</span><span class="font-mono tabular-nums text-light-erro dark:text-dark-erro">- R$ 25,00</span></li>
+            <li class="py-2.5 flex justify-between"><span>Contato Beta (Assinatura anual)</span><span class="font-mono tabular-nums text-light-ok dark:text-dark-ok">+ R$ 80,00</span></li>
+            <li class="py-2.5 flex justify-between"><span>Clara (Você deve)</span><span class="font-mono tabular-nums text-light-erro dark:text-dark-erro">- R$ 25,00</span></li>
           </ul>
         </section>
       </div>
+      <script>
+        (function initHojeInteractive() {
+          function run() {
+            var badge = document.getElementById('hojeVencBadge');
+            if (badge) {
+              var now = new Date();
+              var ddmm = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0');
+              var todayCount = document.querySelectorAll('[data-due="' + ddmm + '"]').length;
+              badge.textContent = todayCount > 0 ? (todayCount + ' hoje') : '0 hoje · próximos dias';
+            }
+
+            var list = document.getElementById('hojeTasksList');
+            var count = document.getElementById('hojeTasksCount');
+            if (list && count) {
+              var doneMap = (window.JamesStore && window.JamesStore.get().tasksDone) || {};
+              var rows = list.querySelectorAll('li[data-task-key]');
+              function updateCounter() {
+                var open = 0;
+                rows.forEach(function (li) {
+                  var cb = li.querySelector('input[type="checkbox"]');
+                  var label = li.querySelector('span:last-child');
+                  var isDone = !!(cb && cb.checked);
+                  if (!isDone) open++;
+                  if (label) {
+                    label.classList.toggle('line-through', isDone);
+                    label.classList.toggle('opacity-60', isDone);
+                  }
+                });
+                count.textContent = open + (open === 1 ? ' aberta' : ' abertas');
+              }
+              rows.forEach(function (li) {
+                var key = li.getAttribute('data-task-key');
+                var cb = li.querySelector('input[type="checkbox"]');
+                if (!cb) return;
+                cb.checked = !!doneMap[key];
+                cb.addEventListener('change', function () {
+                  if (window.JamesStore) window.JamesStore.toggleTask(key, cb.checked);
+                  updateCounter();
+                });
+              });
+              updateCounter();
+            }
+
+            var acertosEl = document.getElementById('hojeAcertosList');
+            if (acertosEl && window.JamesStore) {
+              var st = window.JamesStore.get();
+              acertosEl.innerHTML = st.settlements.slice(0, 4).map(function (s) {
+                var isPagar = s.direction === 'pagar';
+                return '<li class="py-2.5 flex justify-between"><span>' + s.contact + ' (' + s.desc + ')</span><span class="font-mono tabular-nums ' + (isPagar ? 'text-light-erro dark:text-dark-erro' : 'text-light-ok dark:text-dark-ok') + '">' + (isPagar ? '- ' : '+ ') + 'R$ ' + window.JamesStore.formatBRL(s.amountCents) + '</span></li>';
+              }).join('');
+            }
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+          else run();
+        })();
+      </script>
 
     </main>
     </div>

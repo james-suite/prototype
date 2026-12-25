@@ -504,6 +504,21 @@ main {
   display: none;
 }
 
+/* Densidade compacta na sidebar para manter grupo SISTEMA visível sem cortar */
+@media (min-width: 1024px) {
+  #appSidebar nav a,
+  #appSidebarFull nav a,
+  #appSidebar nav button,
+  #appSidebarFull nav button {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  #appSidebar [data-nav-group],
+  #appSidebarFull [data-nav-group] {
+    margin-top: 0.35rem;
+  }
+}
+
 /* Loading sem resize: label e spinner ocupam a mesma célula de grid */
 .james-btn-loading {
   display: inline-grid;
