@@ -1489,10 +1489,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function adicionarItemTx() {
       markTxDirty();
       var doAdd = function () {
-        txState.itens.push({ desc: '', qtd: 1, unit: 0, tags: [], splitMode: 'arthur', person: 'Contato Beta', pctArthur: 100 });
+        txState.itens.push({ id: 'it-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), desc: '', qtd: 1, unit: 0, tags: [], splitMode: 'arthur', person: 'Contato Beta', pctArthur: 100 });
         renderItensTx();
       };
-      if (window.JamesMorph) window.JamesMorph.flipItems('#txItensLista > div', doAdd);
+      var listEl = document.getElementById('txItensLista');
+      if (window.JamesMorph) window.JamesMorph.flipItems('#txItensLista > div', doAdd, { container: listEl });
       else doAdd();
     }
 
@@ -1502,7 +1503,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         txState.itens.splice(idx, 1);
         renderItensTx();
       };
-      if (window.JamesMorph) window.JamesMorph.flipItems('#txItensLista > div', doRem);
+      var listEl = document.getElementById('txItensLista');
+      if (window.JamesMorph) window.JamesMorph.flipItems('#txItensLista > div', doRem, { container: listEl });
       else doRem();
     }
 
@@ -1676,7 +1678,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var metaPart = d.desconto > 0
           ? 'Líquido R$ ' + fmtBRL(d.liquido / 100) + ' (desc. -R$ ' + fmtBRL(d.desconto / 100) + ')'
           : 'Líquido R$ ' + fmtBRL(d.liquido / 100);
-        return '<div class="p-3 rounded-md bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha flex flex-col gap-2">' +
+        var flipKey = it.id || ('it-idx-' + idx);
+        return '<div data-flip-key="' + flipKey + '" class="p-3 rounded-md bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha flex flex-col gap-2">' +
           '<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">' +
             '<input type="text" value="' + (it.desc || '').replace(/"/g, '&quot;') + '" placeholder="Descrição do item..." oninput="atualizarItemTx(' + idx + ', &#39;desc&#39;, this.value)" class="sm:col-span-5 h-9 px-2.5 rounded bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta" />' +
             '<input type="number" min="1" value="' + it.qtd + '" aria-label="Quantidade" oninput="atualizarItemTx(' + idx + ', &#39;qtd&#39;, this.value)" class="sm:col-span-2 h-9 px-2 rounded bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte font-mono text-body-md tabular-nums text-center text-light-tinta dark:text-dark-tinta" />' +
@@ -1920,10 +1923,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     (function initTodayAndEditMode() {
-      var dataEl = document.getElementById('tx-data');
-      if (dataEl && window.JamesStore && new URLSearchParams(location.search).get('modo') !== 'editar') {
-        dataEl.value = window.JamesStore.todayBR();
+      function applyToday() {
+        var dataEl = document.getElementById('tx-data');
+        if (dataEl && window.JamesStore && new URLSearchParams(location.search).get('modo') !== 'editar') {
+          dataEl.value = window.JamesStore.todayBR();
+        }
       }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyToday);
+      else applyToday();
     })();
 
     (function initEditMode() {

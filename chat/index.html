@@ -1291,7 +1291,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return 'Anotado: "' + text + '". No protótipo eu respondo com roteiro local e mantenho a conversa salva no seu navegador.';
     }
 
-    function appendChatBubble(role, text) {
+    function appendChatBubble(role, text, skipAnim) {
       var list = document.getElementById('chatThread');
       if (!list) {
         var input = document.getElementById('chatInput');
@@ -1313,7 +1313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       bubble.textContent = text;
       row.appendChild(bubble);
       list.appendChild(row);
-      if (isUser) {
+      if (isUser && !skipAnim) {
         var composer = document.getElementById('chatComposerForm');
         if (composer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && row.animate) {
           var cr = composer.getBoundingClientRect();
@@ -1329,12 +1329,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     var protoChatHistory = [];
     (function loadChatHistory() {
-      if (!window.JamesStore) return;
-      var saved = window.JamesStore.get().chatMessages || [];
-      if (saved.length) {
-        protoChatHistory = saved;
-        saved.forEach(function (m) { appendChatBubble(m.role, m.text); });
+      function restore() {
+        if (!window.JamesStore) return;
+        var saved = window.JamesStore.get().chatMessages || [];
+        if (saved.length) {
+          protoChatHistory = saved;
+          saved.forEach(function (m) { appendChatBubble(m.role, m.text, true); });
+        }
       }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore);
+      else restore();
     })();
 
     function handleChatSubmit(e) {

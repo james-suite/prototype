@@ -714,6 +714,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         (function initHojeInteractive() {
           function run() {
             var badge = document.getElementById('hojeVencBadge');
+            if (window.JamesStore) {
+              var dateNodes = document.querySelectorAll('main p, main span');
+              dateNodes.forEach(function (el) {
+                if (el.textContent && el.textContent.indexOf('Quinta-feira, 10 de dezembro') !== -1) {
+                  el.textContent = 'Briefing Matinal · ' + window.JamesStore.fullDateBR();
+                }
+              });
+            }
             if (badge) {
               var now = new Date();
               var ddmm = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0');

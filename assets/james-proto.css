@@ -506,16 +506,27 @@ main {
 
 /* Densidade compacta na sidebar para manter grupo SISTEMA visível sem cortar */
 @media (min-width: 1024px) {
+  #appSidebar,
+  #appSidebarFull {
+    gap: 0.25rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
   #appSidebar nav a,
-  #appSidebarFull nav a,
-  #appSidebar nav button,
-  #appSidebarFull nav button {
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
+  #appSidebarFull nav a {
+    height: 1.75rem !important;
+    padding-top: 0.125rem !important;
+    padding-bottom: 0.125rem !important;
   }
   #appSidebar [data-nav-group],
   #appSidebarFull [data-nav-group] {
-    margin-top: 0.35rem;
+    margin-top: 0.2rem !important;
+  }
+  #appSidebar [data-nav-group] > button,
+  #appSidebarFull [data-nav-group] > button {
+    height: 1.5rem !important;
+    padding-top: 0.1rem !important;
+    padding-bottom: 0.1rem !important;
   }
 }
 

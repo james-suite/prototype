@@ -992,6 +992,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <script>
           (function renderStoreTransactions() {
             var activeQuery = '';
+            var activeTipo = 'Todos os tipos';
             function renderRows(withMorph) {
               if (!window.JamesStore) return;
               var st = window.JamesStore.get();
@@ -1000,10 +1001,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               if (!tbody) return;
               var q = activeQuery.trim().toLowerCase();
               var filtered = st.transactions.filter(function (tx) {
+                if (activeTipo === 'Despesas' && tx.amountCents >= 0) return false;
+                if (activeTipo === 'Receitas' && tx.amountCents < 0) return false;
+                if (activeTipo === 'Transferências' && tx.tipo !== 'transferencia') return false;
                 if (!q) return true;
                 return (tx.desc + ' ' + (tx.note || '') + ' ' + tx.account + ' ' + tx.tag).toLowerCase().indexOf(q) !== -1;
               });
-              var expanded = q.length > 0 && filtered.length > 0 && filtered.length <= 2;
+              var expanded = (q.length > 0 || activeTipo !== 'Todos os tipos') && filtered.length > 0 && filtered.length <= 2;
 
               function mutate() {
                 if (filtered.length === 0) {
@@ -1034,7 +1038,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
 
               if (withMorph && window.JamesMorph) {
-                window.JamesMorph.flipItems('tr.tx-morph-row', mutate, { duration: 420, stagger: 24 });
+                window.JamesMorph.flipItems('tr.tx-morph-row', mutate, { duration: 420, stagger: 24, container: tbody.closest('section') });
               } else {
                 mutate();
               }
@@ -1054,6 +1058,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               var inp = document.querySelector('section[aria-label="Filtros de transações"] input[type="text"]');
               if (inp) inp.value = '';
               activeQuery = '';
+              activeTipo = 'Todos os tipos';
+              var tipoSel = document.querySelector('section[aria-label="Filtros de transações"] [data-j-select]');
+              if (tipoSel) {
+                tipoSel.dataset.value = 'Todos os tipos';
+                var lbl = tipoSel.querySelector('.j-select-label');
+                if (lbl) lbl.textContent = 'Todos os tipos';
+              }
               renderRows(true);
             };
 
@@ -1065,6 +1076,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 inp.addEventListener('input', function () {
                   activeQuery = inp.value || '';
                   renderRows(true);
+                });
+              }
+              var filterSec = document.querySelector('section[aria-label="Filtros de transações"]');
+              if (filterSec && filterSec.dataset.tipoBound !== '1') {
+                filterSec.dataset.tipoBound = '1';
+                filterSec.addEventListener('click', function (ev) {
+                  var opt = ev.target && ev.target.closest ? ev.target.closest('.j-select-opt') : null;
+                  if (!opt) return;
+                  var val = opt.getAttribute('data-value') || '';
+                  if (['Todos os tipos', 'Despesas', 'Receitas', 'Transferências'].indexOf(val) !== -1) {
+                    activeTipo = val;
+                    setTimeout(function () { renderRows(true); }, 10);
+                  }
                 });
               }
 
