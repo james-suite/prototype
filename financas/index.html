@@ -1062,6 +1062,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </article>
       </section>
+
+      <!-- Orçamentos por categoria + Skeleton loading -->
+      <section aria-label="Orçamentos por categoria" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-4">
+        <header class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-tinta dark:text-dark-tinta">Orçamentos por categoria</h2>
+            <p class="text-body-md text-light-tinta-3 dark:text-dark-tinta-3">Acompanhamento mensal de metas com base nos lançamentos de dezembro.</p>
+          </div>
+          <button type="button" onclick="toggleOrcSkeleton()" class="h-8 px-3 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte text-label-sm font-semibold text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta transition-colors cursor-pointer">
+            Testar skeleton
+          </button>
+        </header>
+        <div id="orcamentosLista" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-label-sm"><span class="font-semibold text-light-tinta dark:text-dark-tinta">Mercado</span><span class="font-mono tabular-nums text-light-tinta-2 dark:text-dark-tinta-2">R$ 920 / R$ 1.200</span></div>
+            <div class="h-2 w-full rounded-full bg-light-rebaixo dark:bg-dark-rebaixo overflow-hidden"><div class="h-full rounded-full bg-light-ok dark:bg-dark-ok" style="width:77%"></div></div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-label-sm"><span class="font-semibold text-light-tinta dark:text-dark-tinta">Moradia</span><span class="font-mono tabular-nums text-light-tinta-2 dark:text-dark-tinta-2">R$ 2.150 / R$ 2.200</span></div>
+            <div class="h-2 w-full rounded-full bg-light-rebaixo dark:bg-dark-rebaixo overflow-hidden"><div class="h-full rounded-full bg-light-alerta dark:bg-dark-alerta" style="width:98%"></div></div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-label-sm"><span class="font-semibold text-light-tinta dark:text-dark-tinta">Transporte</span><span class="font-mono tabular-nums text-light-tinta-2 dark:text-dark-tinta-2">R$ 640 / R$ 600</span></div>
+            <div class="h-2 w-full rounded-full bg-light-rebaixo dark:bg-dark-rebaixo overflow-hidden"><div class="h-full rounded-full bg-light-erro dark:bg-dark-erro" style="width:100%"></div></div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-label-sm"><span class="font-semibold text-light-tinta dark:text-dark-tinta">Lazer</span><span class="font-mono tabular-nums text-light-tinta-2 dark:text-dark-tinta-2">R$ 280 / R$ 500</span></div>
+            <div class="h-2 w-full rounded-full bg-light-rebaixo dark:bg-dark-rebaixo overflow-hidden"><div class="h-full rounded-full bg-light-acao dark:bg-dark-acao" style="width:56%"></div></div>
+          </div>
+        </div>
+        <div id="orcamentosSkeleton" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md" aria-hidden="true">
+          <div class="flex flex-col gap-2 animate-pulse"><div class="h-4 w-2/3 rounded bg-light-rebaixo dark:bg-dark-rebaixo"></div><div class="h-2 w-full rounded-full bg-light-rebaixo dark:bg-dark-rebaixo"></div></div>
+          <div class="flex flex-col gap-2 animate-pulse"><div class="h-4 w-1/2 rounded bg-light-rebaixo dark:bg-dark-rebaixo"></div><div class="h-2 w-full rounded-full bg-light-rebaixo dark:bg-dark-rebaixo"></div></div>
+          <div class="flex flex-col gap-2 animate-pulse"><div class="h-4 w-3/4 rounded bg-light-rebaixo dark:bg-dark-rebaixo"></div><div class="h-2 w-full rounded-full bg-light-rebaixo dark:bg-dark-rebaixo"></div></div>
+          <div class="flex flex-col gap-2 animate-pulse"><div class="h-4 w-2/5 rounded bg-light-rebaixo dark:bg-dark-rebaixo"></div><div class="h-2 w-full rounded-full bg-light-rebaixo dark:bg-dark-rebaixo"></div></div>
+        </div>
+        <script>
+          function toggleOrcSkeleton() {
+            var list = document.getElementById('orcamentosLista');
+            var skel = document.getElementById('orcamentosSkeleton');
+            if (!list || !skel) return;
+            list.classList.add('hidden');
+            skel.classList.remove('hidden');
+            setTimeout(function () {
+              skel.classList.add('hidden');
+              list.classList.remove('hidden');
+            }, 900);
+          }
+        </script>
+      </section>
     </main>
     </div>
   </div>

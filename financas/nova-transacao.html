@@ -852,9 +852,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" onclick="salvarTransacao(true)" class="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded bg-light-acao-suave dark:bg-dark-acao-suave border border-light-acao/30 dark:border-dark-acao/30 text-light-acao-tinta dark:text-dark-acao-tinta hover:bg-light-acao/15 transition-colors whitespace-nowrap cursor-pointer">
             <span data-design-text-token="label-lg" class="text-label-lg">Salvar e criar outra</span>
           </button>
-          <button type="button" onclick="salvarTransacao(false)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg hover:bg-light-acao-hover dark:hover:bg-dark-acao-hover transition-colors whitespace-nowrap cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
-            <span id="txSaveBtnLabel" data-design-text-token="label-lg" class="text-label-lg">Salvar Transação</span>
+          <button id="txSaveBtn" type="button" onclick="salvarTransacao(false)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="james-btn-loading h-10 px-5 rounded bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg hover:bg-light-acao-hover dark:hover:bg-dark-acao-hover transition-colors whitespace-nowrap cursor-pointer">
+            <span class="james-btn-label">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+              <span id="txSaveBtnLabel" data-design-text-token="label-lg" class="text-label-lg">Salvar Transação</span>
+            </span>
+            <span class="james-btn-spinner" aria-hidden="true">
+              <span class="james-spinner-ring"></span>
+              <span class="text-label-lg">Salvando...</span>
+            </span>
           </button>
         </div>
       </header>
@@ -940,6 +946,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </button>
             </div>
             <div id="txItensLista" class="hidden flex flex-col gap-2.5"></div>
+            <div id="txRateioResumo" class="hidden pt-3 mt-1 border-t border-light-linha dark:border-dark-linha flex flex-col gap-3">
+              <div class="flex flex-wrap items-end justify-between gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="tx-desconto" class="text-label-sm font-semibold text-light-tinta dark:text-dark-tinta">Desconto global (rateado nos itens)</label>
+                  <div class="relative flex items-center w-44">
+                    <span class="absolute left-3 font-mono text-xs text-light-tinta-3 dark:text-dark-tinta-3 pointer-events-none">R$</span>
+                    <input id="tx-desconto" type="text" inputmode="decimal" placeholder="0,00" oninput="markTxDirty(); renderItensTx();" class="w-full h-9 pl-9 pr-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte font-mono text-body-md tabular-nums text-light-tinta dark:text-dark-tinta focus:outline-none focus:ring-2 focus:ring-light-foco/40">
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-right">
+                  <div>
+                    <div class="text-mono-xs text-light-tinta-3 dark:text-dark-tinta-3">Subtotal</div>
+                    <div id="txResumoSubtotal" class="font-mono text-label-md font-semibold tabular-nums text-light-tinta dark:text-dark-tinta">R$ 0,00</div>
+                  </div>
+                  <div>
+                    <div class="text-mono-xs text-light-tinta-3 dark:text-dark-tinta-3">Desconto</div>
+                    <div id="txResumoDesconto" class="font-mono text-label-md font-semibold tabular-nums text-light-alerta dark:text-dark-alerta">- R$ 0,00</div>
+                  </div>
+                  <div>
+                    <div class="text-mono-xs text-light-tinta-3 dark:text-dark-tinta-3">Gasto do Arthur</div>
+                    <div id="txResumoArthur" class="font-mono text-label-md font-semibold tabular-nums text-light-tinta dark:text-dark-tinta">R$ 0,00</div>
+                  </div>
+                  <div>
+                    <div class="text-mono-xs text-light-tinta-3 dark:text-dark-tinta-3">Acerto a receber</div>
+                    <div id="txResumoAcerto" class="font-mono text-label-md font-semibold tabular-nums text-light-ok dark:text-dark-ok">R$ 0,00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
 
           <!-- 5. Anexos por último (arrastar/soltar) -->
@@ -1425,8 +1460,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var wrap = document.getElementById('txParcelasPrevia');
       if (!wrap) return;
       var qtd = Math.max(2, Math.min(48, parseInt(document.getElementById('tx-parcelas-qtd').value, 10) || 2));
-      var total = parseBRL(document.getElementById('tx-valor').value);
-      var per = total > 0 ? total / qtd : 0;
+      var totalCents = Math.round(parseBRL(document.getElementById('tx-valor').value) * 100);
+      var baseCents = Math.floor(totalCents / qtd);
+      var remCents = totalCents - (baseCents * qtd);
       var rawDate = (document.getElementById('tx-data').value || '22/12/2026').split('/');
       var d = parseInt(rawDate[0], 10) || 22;
       var m = (parseInt(rawDate[1], 10) || 12) - 1;
@@ -1438,10 +1474,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var dt = new Date(y, m + i, d);
         var dd = String(dt.getDate()).padStart(2, '0') + '/' + String(dt.getMonth() + 1).padStart(2, '0') + '/' + dt.getFullYear();
         var fatura = isCartao ? (' · Fatura ' + months[dt.getMonth()] + '/' + String(dt.getFullYear()).slice(-2)) : '';
+        var cents = baseCents + (i === 0 ? remCents : 0);
         html.push(
           '<div class="flex items-center justify-between text-mono-xs px-2 py-1 rounded bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha">' +
             '<span class="text-light-tinta-2 dark:text-dark-tinta-2">' + (i + 1) + '/' + qtd + ' · ' + dd + fatura + '</span>' +
-            '<span class="font-semibold tabular-nums text-light-tinta dark:text-dark-tinta">R$ ' + fmtBRL(per) + '</span>' +
+            '<span class="font-semibold tabular-nums text-light-tinta dark:text-dark-tinta">R$ ' + fmtBRL(cents / 100) + '</span>' +
           '</div>'
         );
       }
@@ -1450,7 +1487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function adicionarItemTx() {
       markTxDirty();
-      txState.itens.push({ desc: '', qtd: 1, unit: 0, tags: [], split: false });
+      txState.itens.push({ desc: '', qtd: 1, unit: 0, tags: [], splitMode: 'arthur' });
       renderItensTx();
     }
 
@@ -1466,56 +1503,118 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (field === 'qtd') txState.itens[idx].qtd = Math.max(1, parseFloat(val) || 1);
       else if (field === 'unit') txState.itens[idx].unit = parseBRL(val);
       else txState.itens[idx][field] = val;
-      syncValorFromItens();
+      atualizarTotaisERateio();
       var totEl = document.getElementById('txItemTot-' + idx);
       if (totEl) totEl.textContent = 'R$ ' + fmtBRL(txState.itens[idx].qtd * txState.itens[idx].unit);
     }
 
-    function toggleItemSplit(idx) {
+    function setItemSplitMode(idx, mode) {
       markTxDirty();
       if (!txState.itens[idx]) return;
-      txState.itens[idx].split = !txState.itens[idx].split;
+      txState.itens[idx].splitMode = mode;
       renderItensTx();
     }
 
-    function syncValorFromItens() {
+    function calcularRateioItens() {
+      var brutoCents = txState.itens.map(function (it) {
+        return Math.max(0, Math.round((it.qtd || 0) * (it.unit || 0) * 100));
+      });
+      var subtotalCents = brutoCents.reduce(function (a, b) { return a + b; }, 0);
+      var descInput = document.getElementById('tx-desconto');
+      var descCents = descInput ? Math.min(subtotalCents, Math.max(0, Math.round(parseBRL(descInput.value) * 100))) : 0;
+
+      var descAlocado = brutoCents.map(function () { return 0; });
+      if (subtotalCents > 0 && descCents > 0) {
+        var somaAloc = 0;
+        var maxIdx = 0;
+        for (var i = 0; i < brutoCents.length; i++) {
+          if (brutoCents[i] > brutoCents[maxIdx]) maxIdx = i;
+          descAlocado[i] = Math.round((brutoCents[i] * descCents) / subtotalCents);
+          somaAloc += descAlocado[i];
+        }
+        // Ajusta centavo de arredondamento no item de maior valor para fechar exatamente.
+        descAlocado[maxIdx] += (descCents - somaAloc);
+      }
+
+      var arthurCents = 0;
+      var acertoCents = 0;
+      var detalhes = brutoCents.map(function (b, i) {
+        var liq = Math.max(0, b - descAlocado[i]);
+        var mode = txState.itens[i].splitMode || (txState.itens[i].split ? 'dividir' : 'arthur');
+        var partArthur = mode === 'outro' ? 0 : (mode === 'dividir' ? Math.floor(liq / 2) : liq);
+        var partOutro = liq - partArthur;
+        arthurCents += partArthur;
+        acertoCents += partOutro;
+        return { bruto: b, desconto: descAlocado[i], liquido: liq, arthur: partArthur, outro: partOutro, mode: mode };
+      });
+
+      return {
+        subtotalCents: subtotalCents,
+        descCents: descCents,
+        totalLiquidoCents: Math.max(0, subtotalCents - descCents),
+        arthurCents: arthurCents,
+        acertoCents: acertoCents,
+        detalhes: detalhes
+      };
+    }
+
+    function atualizarTotaisERateio() {
       var valInput = document.getElementById('tx-valor');
       var badge = document.getElementById('txValorCalcBadge');
+      var resumo = document.getElementById('txRateioResumo');
       if (!valInput) return;
       if (txState.itens.length > 0) {
-        var sum = txState.itens.reduce(function (acc, it) { return acc + (it.qtd * it.unit); }, 0);
-        valInput.value = fmtBRL(sum);
+        var r = calcularRateioItens();
+        valInput.value = fmtBRL(r.totalLiquidoCents / 100);
         valInput.readOnly = true;
         valInput.classList.add('opacity-80', 'cursor-not-allowed');
         if (badge) badge.classList.remove('hidden');
+        if (resumo) {
+          resumo.classList.remove('hidden');
+          document.getElementById('txResumoSubtotal').textContent = 'R$ ' + fmtBRL(r.subtotalCents / 100);
+          document.getElementById('txResumoDesconto').textContent = '- R$ ' + fmtBRL(r.descCents / 100);
+          document.getElementById('txResumoArthur').textContent = 'R$ ' + fmtBRL(r.arthurCents / 100);
+          document.getElementById('txResumoAcerto').textContent = 'R$ ' + fmtBRL(r.acertoCents / 100);
+        }
       } else {
         valInput.readOnly = false;
         valInput.classList.remove('opacity-80', 'cursor-not-allowed');
         if (badge) badge.classList.add('hidden');
+        if (resumo) resumo.classList.add('hidden');
       }
       if (txState.tipo === 'parcelada') renderParcelasPrevia();
+    }
+
+    function syncValorFromItens() {
+      atualizarTotaisERateio();
     }
 
     function renderItensTx() {
       var list = document.getElementById('txItensLista');
       if (!list) return;
       list.classList.toggle('hidden', txState.itens.length === 0);
+      var rateio = calcularRateioItens();
       list.innerHTML = txState.itens.map(function (it, idx) {
-        var tot = it.qtd * it.unit;
+        var d = rateio.detalhes[idx];
         var itemTags = (it.tags || []).map(function (t) {
           return '<span class="px-1.5 py-0.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha text-mono-xs">' + t + '</span>';
         }).join('');
-        var splitHtml = it.split ? (
-          '<div class="pt-2 mt-2 border-t border-light-linha dark:border-dark-linha flex flex-wrap items-center justify-between gap-2 text-mono-xs text-light-tinta-2 dark:text-dark-tinta-2">' +
-            '<span>Divisão por pessoa: Eu (50% · R$ ' + fmtBRL(tot / 2) + ') + Contato Alpha (50% · R$ ' + fmtBRL(tot / 2) + ')</span>' +
-          '</div>'
-        ) : '';
+        function btnPart(mode, label) {
+          var active = d.mode === mode;
+          return '<button type="button" onclick="setItemSplitMode(' + idx + ', &#39;' + mode + '&#39;)" class="h-7 px-2.5 rounded-xs text-mono-xs border transition-colors cursor-pointer ' +
+            (active
+              ? 'bg-light-acao-suave dark:bg-dark-acao-suave border-light-acao/40 text-light-acao-tinta dark:text-dark-acao-tinta font-semibold'
+              : 'bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta') + '">' + label + '</button>';
+        }
+        var metaPart = d.desconto > 0
+          ? 'Líquido R$ ' + fmtBRL(d.liquido / 100) + ' (desc. -R$ ' + fmtBRL(d.desconto / 100) + ')'
+          : 'Líquido R$ ' + fmtBRL(d.liquido / 100);
         return '<div class="p-3 rounded-md bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha flex flex-col gap-2">' +
           '<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">' +
             '<input type="text" value="' + (it.desc || '').replace(/"/g, '&quot;') + '" placeholder="Descrição do item..." oninput="atualizarItemTx(' + idx + ', &#39;desc&#39;, this.value)" class="sm:col-span-5 h-9 px-2.5 rounded bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte text-body-md text-light-tinta dark:text-dark-tinta" />' +
             '<input type="number" min="1" value="' + it.qtd + '" aria-label="Quantidade" oninput="atualizarItemTx(' + idx + ', &#39;qtd&#39;, this.value)" class="sm:col-span-2 h-9 px-2 rounded bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte font-mono text-body-md tabular-nums text-center text-light-tinta dark:text-dark-tinta" />' +
             '<input type="text" value="' + (it.unit ? fmtBRL(it.unit) : '') + '" placeholder="Unit. R$" oninput="atualizarItemTx(' + idx + ', &#39;unit&#39;, this.value)" class="sm:col-span-2 h-9 px-2.5 rounded bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte font-mono text-body-md tabular-nums text-light-tinta dark:text-dark-tinta" />' +
-            '<span id="txItemTot-' + idx + '" class="sm:col-span-2 font-mono text-label-md font-semibold tabular-nums text-right text-light-tinta dark:text-dark-tinta">R$ ' + fmtBRL(tot) + '</span>' +
+            '<span id="txItemTot-' + idx + '" class="sm:col-span-2 font-mono text-label-md font-semibold tabular-nums text-right text-light-tinta dark:text-dark-tinta">R$ ' + fmtBRL(d.bruto / 100) + '</span>' +
             '<button type="button" onclick="removerItemTx(' + idx + ')" aria-label="Excluir item" class="sm:col-span-1 h-9 rounded text-light-tinta-3 hover:text-light-erro flex items-center justify-center cursor-pointer">✕</button>' +
           '</div>' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
@@ -1523,12 +1622,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               itemTags +
               '<button type="button" onclick="openTagsModal(&#39;item&#39;, ' + idx + ')" class="text-mono-xs text-light-acao-tinta dark:text-dark-acao-tinta hover:underline cursor-pointer">+ Tag no item</button>' +
             '</div>' +
-            '<button type="button" onclick="toggleItemSplit(' + idx + ')" class="text-mono-xs text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta cursor-pointer">' + (it.split ? 'Ocultar divisão' : 'Dividir por pessoa') + '</button>' +
+            '<div class="flex flex-wrap items-center gap-1">' +
+              btnPart('arthur', 'Arthur 100%') +
+              btnPart('dividir', '50/50') +
+              btnPart('outro', 'Outra pessoa 100%') +
+            '</div>' +
           '</div>' +
-          splitHtml +
+          '<div class="text-mono-xs text-light-tinta-3 dark:text-dark-tinta-3 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-light-linha/70 dark:border-dark-linha/70">' +
+            '<span>' + metaPart + '</span>' +
+            '<span>Arthur: R$ ' + fmtBRL(d.arthur / 100) + ' · Acerto a receber: R$ ' + fmtBRL(d.outro / 100) + '</span>' +
+          '</div>' +
         '</div>';
       }).join('');
-      syncValorFromItens();
+      atualizarTotaisERateio();
     }
 
     function openTagsModal(target, itemIdx) {
@@ -1669,31 +1775,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function salvarTransacao(criarOutra) {
+      var btn = document.getElementById('txSaveBtn');
+      if (btn) btn.setAttribute('data-loading', 'true');
       txState.dirty = false;
-      if (criarOutra) {
-        document.getElementById('tx-desc').value = '';
-        document.getElementById('tx-valor').value = '';
-        document.getElementById('tx-data').value = '22/12/2026';
-        txState.itens = [];
-        txState.anexos = [];
-        txState.selectedTags = [];
-        txState.primaryTag = null;
-        renderItensTx();
-        renderAnexosTx();
-        renderSelectedTags();
-        setTxTipo('unica');
-        setTxClassificacao('despesa');
-        setTxOnde('conta');
-        if (!txState.efetivada) toggleTxEfetivada();
-        txState.dirty = false;
-        var toast = document.getElementById('txToast');
-        var msg = document.getElementById('txToastMsg');
-        if (msg) msg.textContent = 'Transação salva! Pronta para criar outra.';
-        if (toast) toast.classList.remove('hidden');
-        document.getElementById('tx-desc').focus();
-      } else {
-        window.location.href = './transacoes.html';
-      }
+      setTimeout(function () {
+        if (btn) btn.removeAttribute('data-loading');
+        if (criarOutra) {
+          document.getElementById('tx-desc').value = '';
+          document.getElementById('tx-valor').value = '';
+          var descInp = document.getElementById('tx-desconto');
+          if (descInp) descInp.value = '';
+          document.getElementById('tx-data').value = '22/12/2026';
+          txState.itens = [];
+          txState.anexos = [];
+          txState.selectedTags = [];
+          txState.primaryTag = null;
+          renderItensTx();
+          renderAnexosTx();
+          renderSelectedTags();
+          setTxTipo('unica');
+          setTxClassificacao('despesa');
+          setTxOnde('conta');
+          if (!txState.efetivada) toggleTxEfetivada();
+          txState.dirty = false;
+          var toast = document.getElementById('txToast');
+          var msg = document.getElementById('txToastMsg');
+          if (msg) msg.textContent = 'Transação salva! Pronta para criar outra.';
+          if (toast) toast.classList.remove('hidden');
+          document.getElementById('tx-desc').focus();
+        } else {
+          window.location.href = './transacoes.html';
+        }
+      }, 450);
     }
 
     (function initEditMode() {
