@@ -1,0 +1,109 @@
+{
+  "usuario": {
+    "id": "u-arthur",
+    "nome": "Arthur",
+    "email": "arthur@james.local",
+    "iniciais": "AR"
+  },
+  "pessoas": [
+    { "id": "p-alpha", "nome": "Contato Alpha" },
+    { "id": "p-beta", "nome": "Contato Beta" },
+    { "id": "p-gama", "nome": "Contato Gama" },
+    { "id": "p-delta", "nome": "Contato Delta" }
+  ],
+  "contas": [
+    { "id": "c-beta", "nome": "Banco Beta Principal", "saldoInicialCents": 0 },
+    { "id": "c-alpha", "nome": "Conta Alpha", "saldoInicialCents": 0 }
+  ],
+  "cartoes": [
+    { "id": "card-alpha", "nome": "Conta Alpha · Cartão", "fechamentoDia": 10, "vencimentoDia": 17, "limiteCents": 200000 },
+    { "id": "card-beta", "nome": "Cartão Beta Gold", "fechamentoDia": 20, "vencimentoDia": 27, "limiteCents": 400000 }
+  ],
+  "tags": [
+    { "id": "t-mercado", "nome": "Mercado", "tom": "neutral" },
+    { "id": "t-acertos", "nome": "Acertos", "tom": "ok" },
+    { "id": "t-renda", "nome": "Renda fixa", "tom": "ok" },
+    { "id": "t-saude", "nome": "Saúde", "tom": "neutral" },
+    { "id": "t-geral", "nome": "Geral", "tom": "neutral" }
+  ],
+  "transacoes": [
+    {
+      "id": "seed-1",
+      "offsetDias": 0,
+      "desc": "Supermercado Central",
+      "nota": "2 itens · compra mensal",
+      "contaId": "c-alpha",
+      "cartaoId": "card-alpha",
+      "tagId": "t-mercado",
+      "tipo": "despesa",
+      "descontoCents": 0,
+      "itens": [
+        { "id": "i-1", "desc": "Compras do mês", "qtd": 1, "unitCents": 24580, "participacoes": [{ "pessoaId": "u-arthur", "pct": 100 }] }
+      ]
+    },
+    {
+      "id": "seed-2",
+      "offsetDias": -7,
+      "desc": "Reembolso almoço",
+      "nota": "Acerto recebido de Contato Beta",
+      "contaId": "c-beta",
+      "cartaoId": null,
+      "tagId": "t-acertos",
+      "tipo": "receita",
+      "descontoCents": 0,
+      "itens": [
+        { "id": "i-2", "desc": "Reembolso", "qtd": 1, "unitCents": 12000, "participacoes": [{ "pessoaId": "u-arthur", "pct": 100 }] }
+      ]
+    },
+    {
+      "id": "seed-3",
+      "offsetDias": -24,
+      "desc": "Salário Mensal",
+      "nota": "Recorrência mensal confirmada",
+      "contaId": "c-beta",
+      "cartaoId": null,
+      "tagId": "t-renda",
+      "tipo": "receita",
+      "descontoCents": 0,
+      "itens": [
+        { "id": "i-3", "desc": "Salário", "qtd": 1, "unitCents": 485000, "participacoes": [{ "pessoaId": "u-arthur", "pct": 100 }] }
+      ]
+    },
+    {
+      "id": "seed-4",
+      "offsetDias": -24,
+      "desc": "Farmácia Exemplo",
+      "nota": "Parcela 1/2 · Fatura atual",
+      "contaId": "c-alpha",
+      "cartaoId": "card-alpha",
+      "tagId": "t-saude",
+      "tipo": "despesa",
+      "descontoCents": 0,
+      "itens": [
+        { "id": "i-4", "desc": "Medicamentos", "qtd": 1, "unitCents": 9450, "participacoes": [{ "pessoaId": "u-arthur", "pct": 100 }] }
+      ]
+    }
+  ],
+  "acertos_manuais": [
+    { "id": "am-1", "pessoaId": "p-alpha", "desc": "Jantar compartilhado + mercado", "offsetDias": -10, "valorCents": 8500, "direcao": "receber" },
+    { "id": "am-2", "pessoaId": "p-beta", "desc": "Assinatura anual dividida", "offsetDias": -13, "valorCents": 8000, "direcao": "receber" },
+    { "id": "am-3", "pessoaId": "p-gama", "desc": "Rateio frete farmácia", "offsetDias": -14, "valorCents": 983, "direcao": "receber" },
+    { "id": "am-4", "pessoaId": "p-delta", "desc": "Estacionamento centro", "offsetDias": -15, "valorCents": 2500, "direcao": "pagar" }
+  ],
+  "tarefas": [
+    { "id": "rev-50k", "titulo": "Agendar revisão de 50.000 km do Veículo", "concluida": false },
+    { "id": "cert-cart", "titulo": "Anexar certidão atualizada no Procedimento Cartório", "concluida": false },
+    { "id": "backup-sem", "titulo": "Exportar backup semanal criptografado", "concluida": false }
+  ],
+  "compromissos": [
+    { "id": "ev-1", "titulo": "Alinhamento Sprint James", "hora": "14:30", "local": "Sala local · 45 min", "offsetDias": 0 },
+    { "id": "ev-2", "titulo": "Treino Força (Superiores)", "hora": "18:30", "local": "Academia Bairro", "offsetDias": 0 }
+  ],
+  "assinaturas": [
+    { "id": "ass-1", "nome": "Internet Fibra Casa", "valorCents": 12990, "diaCobranca": 28 }
+  ],
+  "vencimentos": [
+    { "id": "v-1", "titulo": "Fechamento Cartão Conta Alpha", "valorCents": 41250, "offsetDias": -8, "origem": "Cartão" },
+    { "id": "v-2", "titulo": "Internet Fibra Casa", "valorCents": 12990, "offsetDias": 3, "origem": "Débito automático" }
+  ]
+}
