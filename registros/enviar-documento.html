@@ -695,6 +695,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="flex flex-col gap-1.5">
     <label for="doc-validade" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Vencimento (opcional)</label>
     <input id="doc-validade" type="text" value="01/12/2027" placeholder="dd/mm/aaaa" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte font-mono tabular-nums text-body-md text-light-tinta dark:text-dark-tinta">
+  </div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+  <div class="flex flex-col gap-1.5">
+    <label for="doc-asn" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">ASN · Arquivo Físico (opcional)</label>
+    <input id="doc-asn" type="text" value="" placeholder="Ex: ASN-0042 (etiqueta da pasta física)" class="h-10 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte font-mono tabular-nums text-body-md text-light-tinta dark:text-dark-tinta">
+  </div>
+  <div class="flex flex-col gap-1.5 justify-end">
+    <p class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3 pb-2">Numeração opcional para localizar o documento em papel depois.</p>
   </div></div>
   <div class="flex flex-col gap-1.5">
     <label for="doc-obs" class="text-label-sm text-light-tinta dark:text-dark-tinta font-semibold">Observações</label>
