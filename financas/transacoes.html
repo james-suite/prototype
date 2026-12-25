@@ -1038,7 +1038,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
 
               if (withMorph && window.JamesMorph) {
-                window.JamesMorph.flipItems('tr.tx-morph-row', mutate, { duration: 420, stagger: 24, container: tbody.closest('section') });
+                window.JamesMorph.flipItems('tr.tx-morph-row', mutate, { duration: 660, stagger: 48, container: tbody.closest('section') });
               } else {
                 mutate();
               }
@@ -1047,7 +1047,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 if (window.JamesMorph) {
                   window.JamesMorph.animateNumber(count, filtered.length, function (n) {
                     return 'Mostrando ' + n + ' de ' + st.transactions.length + ' transações' + (expanded ? ' · modo detalhe' : '');
-                  }, 360);
+                  }, 560);
                 } else {
                   count.textContent = 'Mostrando ' + filtered.length + ' de ' + st.transactions.length + ' transações';
                 }

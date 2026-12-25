@@ -714,10 +714,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
         </article>
       </section>
+      <div class="flex flex-wrap items-center gap-2 bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-2.5">
+        <input id="acertosFilterInput" type="text" placeholder="Filtrar contato ou lançamento..." class="flex-1 min-w-[200px] h-9 px-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-body-md text-light-tinta dark:text-dark-tinta focus:outline-none focus:ring-2 focus:ring-light-foco/40">
+        <span id="acertosFilterCount" class="font-mono text-mono-xs text-light-tinta-3 dark:text-dark-tinta-3 px-2">4 contatos</span>
+        <button id="acertosFilterClear" type="button" class="hidden h-8 px-3 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte text-label-sm text-light-acao-tinta dark:text-dark-acao-tinta cursor-pointer">Limpar</button>
+      </div>
       <div id="acertosDerivedList" class="hidden bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-2"></div>
       <script>
         (function syncAcertosStore() {
-          function run() {
+          var qAcertos = '';
+          function renderAcertos(withMorph) {
             if (!window.JamesStore) return;
             var totals = window.JamesStore.settlementTotals();
             var r = document.getElementById('acertosTotalReceber');
@@ -726,36 +732,78 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (r) r.textContent = 'R$ ' + window.JamesStore.formatBRL(totals.receberCents);
             if (p) p.textContent = 'R$ ' + window.JamesStore.formatBRL(totals.pagarCents);
             if (l) l.textContent = (totals.liquidoCents >= 0 ? '+ ' : '- ') + 'R$ ' + window.JamesStore.formatBRL(Math.abs(totals.liquidoCents));
-            var list = document.getElementById('acertosDerivedList');
-            var extras = window.JamesStore.get().settlements.filter(function (s) { return !!s.txId; });
-            if (list && extras.length) {
-              list.classList.remove('hidden');
-              list.innerHTML = '<h3 class="text-label-sm font-semibold text-light-tinta-2 dark:text-dark-tinta-2">Acertos derivados de transações</h3>' +
-                extras.map(function (s) {
-                  return '<div class="flex items-center justify-between gap-2 py-1.5 border-t border-light-linha dark:border-dark-linha text-body-md">' +
-                    '<span class="text-light-tinta dark:text-dark-tinta"><strong>' + s.contact + '</strong> · ' + s.desc + ' (' + s.date + ')</span>' +
-                    '<span class="font-mono font-semibold text-light-ok dark:text-dark-ok">a receber R$ ' + window.JamesStore.formatBRL(s.amountCents) + ' de ' + s.contact + '</span>' +
-                  '</div>';
-                }).join('');
-            }
+
             var grid = document.querySelector('section[aria-label="Saldos por contato"]');
-            if (grid && window.JamesStore.settlementByContact) {
-              var contacts = window.JamesStore.settlementByContact();
-              grid.innerHTML = contacts.map(function (c) {
+            if (!grid || !window.JamesStore.settlementByContact) return;
+            var all = window.JamesStore.settlementByContact();
+            var q = qAcertos.trim().toLowerCase();
+            var filtered = all.filter(function (c) {
+              if (!q) return true;
+              var hay = c.contact + ' ' + (c.items || []).map(function (it) { return it.desc; }).join(' ');
+              return hay.toLowerCase().indexOf(q) !== -1;
+            });
+            var expanded = q.length > 0 && filtered.length > 0 && filtered.length <= 2;
+
+            function mutate() {
+              if (!filtered.length) {
+                grid.innerHTML = '<div class="md:col-span-2 xl:col-span-3 p-8 text-center rounded-lg bg-light-superficie dark:bg-dark-superficie border border-light-linha text-body-md text-light-tinta-3">Nenhum contato encontrado para <strong>"' + qAcertos.replace(/</g, '&lt;') + '"</strong>.</div>';
+                return;
+              }
+              grid.innerHTML = filtered.map(function (c) {
                 var pos = c.netCents >= 0;
                 var initials = c.contact.split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase();
-                return '<article class="acerto-card bg-light-superficie dark:bg-dark-superficie border ' + (pos ? 'border-light-acao-tinta dark:border-dark-acao-tinta' : 'border-light-linha dark:border-dark-linha') + ' rounded-lg p-card-padding flex flex-col gap-gutter-sm">' +
+                var detailHtml = expanded ? (
+                  '<div class="james-morph-detail pt-2 border-t border-light-linha/70 dark:border-dark-linha/70 flex flex-col gap-1 text-mono-xs text-light-tinta-2 dark:text-dark-tinta-2">' +
+                    (c.items || []).map(function (it) {
+                      return '<div class="flex justify-between gap-2"><span>' + it.desc + ' (' + it.dataBR + ')</span><span class="font-mono font-semibold">' + (it.signedCents >= 0 ? '+ ' : '- ') + 'R$ ' + window.JamesStore.formatBRL(Math.abs(it.signedCents)) + '</span></div>';
+                    }).join('') +
+                  '</div>'
+                ) : '';
+                return '<article data-flip-key="' + (c.pessoaId || c.contact) + '" class="acerto-card ' + (expanded ? 'md:col-span-2 xl:col-span-3 ' : '') + 'bg-light-superficie dark:bg-dark-superficie border ' + (pos ? 'border-light-acao-tinta dark:border-dark-acao-tinta' : 'border-light-linha dark:border-dark-linha') + ' rounded-lg p-card-padding flex flex-col gap-gutter-sm">' +
                   '<div class="flex items-center gap-2.5 min-w-0">' +
                     '<span class="w-9 h-9 rounded-sm bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta flex items-center justify-center shrink-0"><span class="text-label-sm">' + initials + '</span></span>' +
                     '<div class="min-w-0"><h2 class="font-title text-title-lg text-light-tinta dark:text-dark-tinta truncate">' + c.contact + '</h2>' +
                     '<p class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">' + c.count + (c.count === 1 ? ' lançamento em aberto' : ' lançamentos em aberto') + '</p></div>' +
                   '</div>' +
+                  detailHtml +
                   '<div class="flex items-baseline justify-between pt-2 border-t border-light-linha dark:border-dark-linha mt-auto">' +
                     '<span class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">' + (pos ? 'Você tem a receber' : 'Você deve') + '</span>' +
                     '<span class="font-mono text-mono-md font-semibold tabular-nums ' + (pos ? 'text-light-ok dark:text-dark-ok' : 'text-light-erro dark:text-dark-erro') + ' whitespace-nowrap">' + (pos ? '' : '- ') + 'R$ ' + window.JamesStore.formatBRL(Math.abs(c.netCents)) + '</span>' +
                   '</div>' +
                 '</article>';
               }).join('');
+            }
+
+            if (withMorph && window.JamesMorph) {
+              window.JamesMorph.flipItems('article.acerto-card', mutate, { duration: 640, stagger: 45, container: grid });
+            } else {
+              mutate();
+            }
+
+            var cnt = document.getElementById('acertosFilterCount');
+            var clr = document.getElementById('acertosFilterClear');
+            if (clr) clr.classList.toggle('hidden', !q);
+            if (cnt) {
+              if (window.JamesMorph) {
+                window.JamesMorph.animateNumber(cnt, filtered.length, function (n) { return n + (n === 1 ? ' contato' : ' contatos'); }, 520);
+              } else {
+                cnt.textContent = filtered.length + (filtered.length === 1 ? ' contato' : ' contatos');
+              }
+            }
+          }
+          function run() {
+            renderAcertos(false);
+            var inp = document.getElementById('acertosFilterInput');
+            var clr = document.getElementById('acertosFilterClear');
+            if (inp) {
+              inp.addEventListener('input', function () { qAcertos = inp.value || ''; renderAcertos(true); });
+            }
+            if (clr) {
+              clr.addEventListener('click', function () {
+                if (inp) inp.value = '';
+                qAcertos = '';
+                renderAcertos(true);
+              });
             }
           }
           if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
