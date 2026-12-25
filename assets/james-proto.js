@@ -476,7 +476,7 @@
   }
 
   // 8. Fonte única de dados fake + persistência localStorage (window.JamesStore)
-  var STORE_KEY = 'james_proto_store_v1';
+  var STORE_KEY = 'james_proto_store_v2';
   function getTodayBR() {
     var d = new Date();
     return String(d.getDate()).padStart(2, '0') + '/' +
@@ -488,11 +488,16 @@
     var saud = h < 12 ? 'Bom dia' : (h < 18 ? 'Boa tarde' : 'Boa noite');
     return saud + ', Arthur';
   }
+  function getFullDateBR() {
+    var now = new Date();
+    var str = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
   function defaultSeed() {
     var today = getTodayBR();
     return {
       user: { name: 'Arthur', email: 'arthur@james.local' },
-      contacts: ['Contato Alpha', 'Contato Beta', 'Clara', 'Diego'],
+      contacts: ['Contato Alpha', 'Contato Beta', 'Contato Gama', 'Contato Delta'],
       transactions: [
         { id: 'seed-1', date: today, desc: 'Supermercado Central', note: '2 itens · compra mensal', account: 'Conta Alpha · Cartão', tag: 'Mercado', tagType: 'neutral', amountCents: -24580, tipo: 'despesa' },
         { id: 'seed-2', date: '18/12/2026', desc: 'Reembolso almoço', note: 'Acerto recebido de Contato Beta', account: 'Banco Beta Principal', tag: 'Acertos', tagType: 'ok', amountCents: 12000, tipo: 'receita' },
@@ -502,7 +507,13 @@
       settlements: [
         { id: 'set-1', contact: 'Contato Alpha', desc: 'Jantar compartilhado + mercado', date: '15/12/2026', amountCents: 8500, direction: 'receber' },
         { id: 'set-2', contact: 'Contato Beta', desc: 'Assinatura anual dividida', date: '12/12/2026', amountCents: 8000, direction: 'receber' },
-        { id: 'set-3', contact: 'Clara', desc: 'Estacionamento centro', date: '10/12/2026', amountCents: 2500, direction: 'pagar' }
+        { id: 'set-3', contact: 'Contato Gama', desc: 'Rateio frete farmácia', date: '11/12/2026', amountCents: 983, direction: 'receber' },
+        { id: 'set-4', contact: 'Contato Delta', desc: 'Estacionamento centro', date: '10/12/2026', amountCents: 2500, direction: 'pagar' }
+      ],
+      tasks: [
+        { key: 'rev-50k', label: 'Agendar revisão de 50.000 km do Veículo' },
+        { key: 'cert-cart', label: 'Anexar certidão atualizada no Procedimento Cartório' },
+        { key: 'backup-sem', label: 'Exportar backup semanal criptografado' }
       ],
       tasksDone: {},
       chatMessages: []
@@ -527,6 +538,7 @@
   window.JamesStore = {
     todayBR: getTodayBR,
     greetingBR: getGreetingBR,
+    fullDateBR: getFullDateBR,
     get: loadStore,
     save: saveStore,
     addContact: function (name) {
@@ -563,6 +575,21 @@
       st.tasksDone[key] = !!done;
       saveStore(st);
     },
+    openTasksCount: function () {
+      var st = loadStore();
+      var tasks = st.tasks || [];
+      var done = st.tasksDone || {};
+      return tasks.filter(function (t) { return !done[t.key]; }).length;
+    },
+    financeTotals: function () {
+      var st = loadStore();
+      var rec = 0, desp = 0;
+      st.transactions.forEach(function (t) {
+        if (t.amountCents >= 0) rec += t.amountCents;
+        else desp += Math.abs(t.amountCents);
+      });
+      return { receitasCents: rec, despesasCents: desp, saldoCents: rec - desp };
+    },
     saveChatMessages: function (msgs) {
       var st = loadStore();
       st.chatMessages = msgs || [];
@@ -577,14 +604,81 @@
     formatBRL: function (cents) {
       return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((cents || 0) / 100);
     },
-    settlementTotals: function () {
+    settlementByContact: function () {
       var st = loadStore();
-      var receber = 0, pagar = 0;
+      var map = {};
       st.settlements.forEach(function (s) {
-        if (s.direction === 'pagar') pagar += s.amountCents || 0;
-        else receber += s.amountCents || 0;
+        var name = s.contact || 'Outro';
+        if (!map[name]) map[name] = { contact: name, netCents: 0, count: 0, items: [] };
+        map[name].netCents += (s.direction === 'pagar' ? -(s.amountCents || 0) : (s.amountCents || 0));
+        map[name].count += 1;
+        map[name].items.push(s);
+      });
+      return Object.keys(map).map(function (k) { return map[k]; });
+    },
+    settlementTotals: function () {
+      var byContact = this.settlementByContact();
+      var receber = 0, pagar = 0;
+      byContact.forEach(function (c) {
+        if (c.netCents >= 0) receber += c.netCents;
+        else pagar += Math.abs(c.netCents);
       });
       return { receberCents: receber, pagarCents: pagar, liquidoCents: receber - pagar };
+    }
+  };
+
+  // 8b. Motor compartilhado de Morph (FLIP + números animados + reduced-motion)
+  window.JamesMorph = {
+    EASE: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    prefersReduced: function () {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    },
+    animateNumber: function (el, targetVal, renderFn, duration) {
+      if (!el) return;
+      var fromVal = parseFloat(el.dataset.morphNum);
+      el.dataset.morphNum = String(targetVal);
+      if (isNaN(fromVal) || fromVal === targetVal || this.prefersReduced()) {
+        el.textContent = renderFn(targetVal);
+        return;
+      }
+      var start = performance.now();
+      var dur = duration || 420;
+      function step(now) {
+        var t = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = renderFn(Math.round(fromVal + (targetVal - fromVal) * eased));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    },
+    flipItems: function (selector, mutateFn, opts) {
+      opts = opts || {};
+      var els = Array.prototype.slice.call(document.querySelectorAll(selector));
+      var first = new Map();
+      if (!this.prefersReduced()) {
+        els.forEach(function (el) { first.set(el, el.getBoundingClientRect()); });
+      }
+      mutateFn();
+      if (this.prefersReduced()) return;
+      var delayStep = opts.stagger || 22;
+      var maxDelay = opts.maxDelay || 160;
+      var i = 0;
+      Array.prototype.slice.call(document.querySelectorAll(selector)).forEach(function (el) {
+        var f = first.get(el);
+        if (!f || el.offsetParent === null) return;
+        var l = el.getBoundingClientRect();
+        var dx = f.left - l.left;
+        var dy = f.top - l.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        if (el.animate) {
+          var delay = Math.min(maxDelay, i * delayStep);
+          i++;
+          el.animate([
+            { transform: 'translate(' + dx + 'px, ' + dy + 'px)' },
+            { transform: 'translate(0, 0)' }
+          ], { duration: opts.duration || 380, delay: delay, easing: window.JamesMorph.EASE, fill: 'backwards' });
+        }
+      });
     }
   };
 

@@ -738,6 +738,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   '</div>';
                 }).join('');
             }
+            var grid = document.querySelector('section[aria-label="Saldos por contato"]');
+            if (grid && window.JamesStore.settlementByContact) {
+              var contacts = window.JamesStore.settlementByContact();
+              grid.innerHTML = contacts.map(function (c) {
+                var pos = c.netCents >= 0;
+                var initials = c.contact.split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase();
+                return '<article class="acerto-card bg-light-superficie dark:bg-dark-superficie border ' + (pos ? 'border-light-acao-tinta dark:border-dark-acao-tinta' : 'border-light-linha dark:border-dark-linha') + ' rounded-lg p-card-padding flex flex-col gap-gutter-sm">' +
+                  '<div class="flex items-center gap-2.5 min-w-0">' +
+                    '<span class="w-9 h-9 rounded-sm bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta flex items-center justify-center shrink-0"><span class="text-label-sm">' + initials + '</span></span>' +
+                    '<div class="min-w-0"><h2 class="font-title text-title-lg text-light-tinta dark:text-dark-tinta truncate">' + c.contact + '</h2>' +
+                    '<p class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">' + c.count + (c.count === 1 ? ' lançamento em aberto' : ' lançamentos em aberto') + '</p></div>' +
+                  '</div>' +
+                  '<div class="flex items-baseline justify-between pt-2 border-t border-light-linha dark:border-dark-linha mt-auto">' +
+                    '<span class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">' + (pos ? 'Você tem a receber' : 'Você deve') + '</span>' +
+                    '<span class="font-mono text-mono-md font-semibold tabular-nums ' + (pos ? 'text-light-ok dark:text-dark-ok' : 'text-light-erro dark:text-dark-erro') + ' whitespace-nowrap">' + (pos ? '' : '- ') + 'R$ ' + window.JamesStore.formatBRL(Math.abs(c.netCents)) + '</span>' +
+                  '</div>' +
+                '</article>';
+              }).join('');
+            }
           }
           if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
           else run();
