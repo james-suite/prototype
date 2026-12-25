@@ -696,9 +696,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <dt data-design-text-token="label-sm" class="text-label-sm text-light-tinta-2 dark:text-dark-tinta-2 uppercase">Telefone / WhatsApp</dt>
               <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-tinta dark:text-dark-tinta tabular-nums">+55 (49) 99912-4081</dd>
             </div>
-            <div class="p-2.5 rounded bg-light-rebaixo dark:bg-dark-rebaixo flex flex-col gap-0.5">
-              <dt data-design-text-token="label-sm" class="text-label-sm text-light-tinta-2 dark:text-dark-tinta-2 uppercase">Chave Pix</dt>
-              <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-tinta dark:text-dark-tinta truncate">alpha@exemplo.com</dd>
+            <div class="p-2.5 rounded bg-light-rebaixo dark:bg-dark-rebaixo flex flex-col gap-1.5">
+              <dt data-design-text-token="label-sm" class="text-label-sm text-light-tinta-2 dark:text-dark-tinta-2 uppercase">Chaves Pix (2)</dt>
+              <dd class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="font-mono text-mono-md text-light-tinta dark:text-dark-tinta truncate block">alpha@exemplo.com</span>
+                    <span class="text-label-sm text-light-tinta-2 dark:text-dark-tinta-2">E-mail · Principal</span>
+                  </div>
+                  <button type="button" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText('alpha@exemplo.com'); this.textContent='Copiada'; setTimeout(() =&gt; this.textContent='Copiar', 1500);" class="h-7 px-2.5 rounded-xs border border-light-linha-forte dark:border-dark-linha-forte text-label-sm text-light-tinta dark:text-dark-tinta hover:bg-light-superficie dark:hover:bg-dark-superficie cursor-pointer shrink-0">Copiar</button>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-light-linha dark:border-dark-linha">
+                  <div class="min-w-0">
+                    <span class="font-mono text-mono-sm text-light-tinta-2 dark:text-dark-tinta-2 truncate block">+55 (49) 99912-4081</span>
+                    <span class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">Telefone · Celular</span>
+                  </div>
+                  <button type="button" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText('+5549999124081'); this.textContent='Copiada'; setTimeout(() =&gt; this.textContent='Copiar', 1500);" class="h-7 px-2.5 rounded-xs border border-light-linha-forte dark:border-dark-linha-forte text-label-sm text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-superficie dark:hover:bg-dark-superficie cursor-pointer shrink-0">Copiar</button>
+                </div>
+              </dd>
             </div>
             <div class="p-2.5 rounded bg-light-rebaixo dark:bg-dark-rebaixo flex flex-col gap-0.5">
               <dt data-design-text-token="label-sm" class="text-label-sm text-light-tinta-2 dark:text-dark-tinta-2 uppercase">Cidade</dt>

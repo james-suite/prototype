@@ -6,10 +6,33 @@
     "iniciais": "AR"
   },
   "pessoas": [
-    { "id": "p-alpha", "nome": "Contato Alpha" },
-    { "id": "p-beta", "nome": "Contato Beta" },
-    { "id": "p-gama", "nome": "Contato Gama" },
-    { "id": "p-delta", "nome": "Contato Delta" }
+    {
+      "id": "p-alpha",
+      "nome": "Contato Alpha",
+      "pixChaves": [
+        { "tipo": "email", "chave": "alpha@exemplo.com", "principal": true, "rotulo": "Conta principal" },
+        { "tipo": "telefone", "chave": "+5549999124081", "principal": false, "rotulo": "Celular" }
+      ]
+    },
+    {
+      "id": "p-beta",
+      "nome": "Contato Beta",
+      "pixChaves": [
+        { "tipo": "cpf", "chave": "123.456.789-01", "principal": true, "rotulo": "Banco Beta" }
+      ]
+    },
+    {
+      "id": "p-gama",
+      "nome": "Contato Gama",
+      "pixChaves": [
+        { "tipo": "evp", "chave": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d", "principal": true, "rotulo": "Chave aleatória" }
+      ]
+    },
+    {
+      "id": "p-delta",
+      "nome": "Contato Delta",
+      "pixChaves": []
+    }
   ],
   "contas": [
     { "id": "c-beta", "nome": "Banco Beta Principal", "saldoInicialCents": 0 },
