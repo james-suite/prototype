@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Página não encontrada · James</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="stylesheet" href="./assets/james-proto.css">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f8f6;
+      --surface: #ffffff;
+      --ink: #1f1d1a;
+      --ink-2: #524c44;
+      --line: #e5e5e2;
+      --accent: #f58216;
+      --accent-ink: #1f1d1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1f1f1e;
+        --surface: #262624;
+        --ink: #ecece8;
+        --ink-2: #b4b4ae;
+        --line: #31312f;
+        --accent-ink: #171716;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: min(100%, 560px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+    .mascot {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
+      border-radius: 12px;
+      background: #171716;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .mascot img { width: 80px; height: 80px; image-rendering: pixelated; object-fit: contain; }
+    .code {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    h1 { margin: 0 0 8px; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 28px; }
+    p { margin: 0 0 24px; color: var(--ink-2); line-height: 1.5; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .states {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .states a { color: var(--ink-2); text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }
+    .states a:hover { border-color: var(--accent); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mascot">
+      <img src="./assets/mascot/mascote-crop.png" alt="Mascote James">
+    </div>
+    <span class="code">ERRO 404</span>
+    <h1>Página não encontrada</h1>
+    <p>Esse endereço não existe no protótipo do James. Você pode voltar para o início ou abrir outra tela de estado abaixo.</p>
+    <a class="btn" href="./index.html">Voltar ao Início</a>
+    <nav class="states" aria-label="Outras telas de erro">
+      <a href="./erros/403.html">403</a>
+      <a href="./erros/500.html">500</a>
+      <a href="./erros/offline.html">Offline</a>
+      <a href="./erros/manutencao.html">Manutenção</a>
+      <a href="./erros/falha-sincronizacao.html">Sync falhou</a>
+      <a href="./erros/integracao-fora.html">Integração fora</a>
+      <a href="./erros/falha-importacao.html">Importação falhou</a>
+      <a href="./erros/sessao-expirada.html">Sessão expirada</a>
+    </nav>
+  </main>
+</body>
+</html>

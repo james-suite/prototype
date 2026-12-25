@@ -20,8 +20,10 @@ Registro das escolhas feitas ao executar o pacote `james2-prototipo-2026-12-24`.
 - **Orçamentos por categoria e skeleton loading em Finanças:** incluídos na visão de Finanças (`financas/index.html`) com barras de progresso e botão de simulação de skeleton para testar o estado de carregamento.
 
 ## 03 — Chat, Hoje, erros e onboarding
-- **Mascote vivo sem painel manual:** no Chat, o estado visual (pronto, pensando, ouvindo, falando) reage ao ciclo de envio/resposta sem botões manuais de estado.
-- **Estado vazio com mascote dormindo:** mantido em `offline.html`, `hoje/` e `janela-de-aviso.html` quando não há pendências.
+- **Mascote vivo sem painel manual:** no Chat, o estado visual (repouso, ouvindo, pensando, falando) reage ao ciclo de envio/resposta sem botões manuais de estado.
+- **Mascote oficial estável:** removido o gerador SVG inline do chat que quebrava o personagem em blocos nos estados `Pensando`/`Falando`; agora o chat usa diretamente os sprites oficiais em `assets/mascot/` (`mascote-crop.png` em repouso e os GIFs oficiais nos estados ativos). O estado *Ouvindo* segue aguardando aprovação visual final do Arthur.
+- **Persistência única (`window.JamesStore`):** transações, acertos com nome de pessoa, contatos, tarefas de Hoje e histórico do chat persistem em `localStorage`. Botão **Restaurar dados de demonstração** fica em `sistema/configuracoes.html`.
+- **404 na raiz:** criado `prototype/404.html` para GitHub Pages, com mascote oficial, código `404`, volta ao início e links para os outros 8 estados em `erros/`.
 - **Onboarding:** reutilizado o fluxo existente em `onboarding/` (conta única, sem login/cadastro/convite; pular em tema, moeda e fuso).
 
 ## 04 — Docs (segurança, backup, WhatsApp, Push iOS, Calendário, WASM)
