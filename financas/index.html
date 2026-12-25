@@ -355,6 +355,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <link rel="stylesheet" href="../assets/james-proto.css" data-james-proto="1">
+  <script src="../assets/calc.js" defer></script>
+  <script src="../assets/db.js" defer></script>
   <script src="../assets/james-proto.js" defer data-james-proto="1"></script>
 </head>
 <body class="bg-light-sidebar-bg dark:bg-dark-sidebar-bg text-light-tinta dark:text-dark-tinta font-body antialiased">
@@ -856,7 +858,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 data-design-text-token="label-lg" class="text-label-lg text-light-tinta-2 dark:text-dark-tinta-2 mb-1">Total de Receitas</h2>
-            <p data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">R$ 15.898,42</p>
+            <p id="finKpiReceitas" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">R$ 4.970,00</p>
           </div>
           <span class="w-9 h-9 rounded bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"></path></svg>
@@ -866,7 +868,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 data-design-text-token="label-lg" class="text-label-lg text-light-tinta-2 dark:text-dark-tinta-2 mb-1">Total de Despesas</h2>
-            <p data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-erro dark:text-dark-erro">R$ 14.241,44</p>
+            <p id="finKpiDespesas" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-erro dark:text-dark-erro">R$ 340,30</p>
           </div>
           <span class="w-9 h-9 rounded bg-light-erro-suave dark:bg-dark-erro-suave text-light-erro dark:text-dark-erro flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"></path></svg>
@@ -876,7 +878,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 data-design-text-token="label-lg" class="text-label-lg text-light-tinta-2 dark:text-dark-tinta-2 mb-1">Saldo Líquido</h2>
-            <p data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">+ R$ 1.656,98</p>
+            <p id="finKpiLiquido" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">+ R$ 4.629,70</p>
           </div>
           <span class="w-9 h-9 rounded bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
@@ -886,7 +888,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 data-design-text-token="label-lg" class="text-label-lg text-light-tinta-2 dark:text-dark-tinta-2 mb-1">Saldo Atual</h2>
-            <p data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">R$ 1.656,98</p>
+            <p id="finKpiSaldo" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">R$ 4.629,70</p>
           </div>
           <span class="w-9 h-9 rounded bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19"></path></svg>
@@ -900,7 +902,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div>
             <div data-design-text-token="label-lg" class="text-label-lg text-light-tinta-2 dark:text-dark-tinta-2">Evolução do saldo · últimos 6 meses</div>
             <div class="flex flex-wrap items-baseline gap-2.5 mt-0.5">
-              <strong data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-tinta dark:text-dark-tinta">R$ 1.656,98</strong>
+              <strong id="finChartSaldo" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-tinta dark:text-dark-tinta">R$ 4.629,70</strong>
               <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center h-6 px-2.5 rounded-sm bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok whitespace-nowrap shrink-0">
                 <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">↑ R$ 811,20 no período</span>
               </span>
@@ -928,7 +930,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between gap-2">
             <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-tinta dark:text-dark-tinta">Projeção de Caixa</h2>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-xs bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta">Base 10/12</span>
+            <span id="finProjBase" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-xs bg-light-acao-suave dark:bg-dark-acao-suave text-light-acao-tinta dark:text-dark-acao-tinta">Base hoje</span>
           </div>
           <div class="divide-y divide-light-linha dark:divide-dark-linha flex-1 flex flex-col justify-between">
             <div class="py-2.5 first:pt-0 flex items-center justify-between">
@@ -959,31 +961,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between gap-2">
             <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-tinta dark:text-dark-tinta min-w-0 truncate">Saldos por Conta</h2>
-            <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold tabular-nums text-light-tinta dark:text-dark-tinta whitespace-nowrap shrink-0">R$ 1.656,98</span>
+            <span id="finContasTotal" data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold tabular-nums text-light-tinta dark:text-dark-tinta whitespace-nowrap shrink-0">R$ 4.629,70</span>
           </div>
           <div class="flex items-center gap-gutter-md flex-1">
             <svg class="w-32 h-32 shrink-0" viewBox="0 0 140 140" role="img" aria-label="Distribuição por conta">
               <circle cx="70" cy="70" r="54" fill="none" class="stroke-light-ok dark:stroke-dark-ok" stroke-width="12" stroke-dasharray="232 340" transform="rotate(-90 70 70)"></circle>
-              <circle cx="70" cy="70" r="54" fill="none" class="stroke-light-info dark:stroke-dark-info" stroke-width="12" stroke-dasharray="70 340" stroke-dashoffset="-232" transform="rotate(-90 70 70)"></circle>
-              <circle cx="70" cy="70" r="54" fill="none" class="stroke-light-acao-tinta dark:stroke-dark-acao-tinta" stroke-width="12" stroke-dasharray="38 340" stroke-dashoffset="-302" transform="rotate(-90 70 70)"></circle>
-              <text x="70" y="66" text-anchor="middle" class="fill-light-tinta dark:fill-dark-tinta font-mono text-title-lg" font-weight="700">3</text>
+              <circle cx="70" cy="70" r="54" fill="none" class="stroke-light-info dark:stroke-dark-info" stroke-width="12" stroke-dasharray="108 340" stroke-dashoffset="-232" transform="rotate(-90 70 70)"></circle>
+              <text id="finContasCount" x="70" y="66" text-anchor="middle" class="fill-light-tinta dark:fill-dark-tinta font-mono text-title-lg" font-weight="700">2</text>
               <text x="70" y="83" text-anchor="middle" class="fill-light-tinta-3 dark:fill-dark-tinta-3 text-label-sm">contas</text>
             </svg>
-            <div class="flex-1 min-w-0 flex flex-col gap-2">
+            <div id="finContasLista" class="flex-1 min-w-0 flex flex-col gap-2">
               <div class="flex items-center justify-between gap-2 min-w-0">
                 <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2 min-w-0 truncate">Banco Beta Principal</span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-tinta dark:text-dark-tinta whitespace-nowrap shrink-0">R$ 1.132,40</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-tinta dark:text-dark-tinta whitespace-nowrap shrink-0">R$ 4.970,00</span>
               </div>
               <div class="flex items-center justify-between gap-2 min-w-0">
-                <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2 min-w-0 truncate">Banco Alpha</span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-tinta dark:text-dark-tinta whitespace-nowrap shrink-0">R$ 342,08</span>
-              </div>
-              <div class="flex items-center justify-between gap-2 min-w-0">
-                <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2 min-w-0 truncate">Carteira</span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-tinta dark:text-dark-tinta whitespace-nowrap shrink-0">R$ 182,50</span>
+                <span data-design-text-token="body-md" class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2 min-w-0 truncate">Conta Alpha</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-tinta dark:text-dark-tinta whitespace-nowrap shrink-0">- R$ 340,30</span>
               </div>
             </div>
           </div>
+          <script>
+            (function bindFinancasDashboard() {
+              function sync() {
+                if (!window.JamesDB || !window.JamesCalc) return;
+                var db = window.JamesDB.get();
+                var res = window.JamesCalc.resumoFinanceiro(db);
+                var fmt = window.JamesCalc.formatBRL;
+                var elRec = document.getElementById('finKpiReceitas');
+                var elDes = document.getElementById('finKpiDespesas');
+                var elLiq = document.getElementById('finKpiLiquido');
+                var elSal = document.getElementById('finKpiSaldo');
+                var elCh = document.getElementById('finChartSaldo');
+                var elTot = document.getElementById('finContasTotal');
+                var elCnt = document.getElementById('finContasCount');
+                var elLst = document.getElementById('finContasLista');
+                var elBase = document.getElementById('finProjBase');
+                var liqPrefix = res.saldoTotalCents >= 0 ? '+ R$ ' : '- R$ ';
+                if (elRec) elRec.textContent = 'R$ ' + fmt(res.receitasCents);
+                if (elDes) elDes.textContent = 'R$ ' + fmt(res.despesasCents);
+                if (elLiq) elLiq.textContent = liqPrefix + fmt(Math.abs(res.saldoTotalCents));
+                if (elSal) elSal.textContent = 'R$ ' + fmt(res.saldoTotalCents);
+                if (elCh) elCh.textContent = 'R$ ' + fmt(res.saldoTotalCents);
+                if (elTot) elTot.textContent = 'R$ ' + fmt(res.saldoTotalCents);
+                if (elCnt) elCnt.textContent = String(res.contas.length);
+                if (elBase) elBase.textContent = 'Base ' + window.JamesCalc.formatarDiaMesBR(new Date());
+                if (elLst) {
+                  elLst.innerHTML = res.contas.map(function (c) {
+                    var val = (c.saldoCents < 0 ? '- ' : '') + 'R$ ' + fmt(Math.abs(c.saldoCents));
+                    return '<div class="flex items-center justify-between gap-2 min-w-0">' +
+                      '<span class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2 min-w-0 truncate">' + c.nome + '</span>' +
+                      '<span class="font-mono text-mono-sm tabular-nums text-light-tinta dark:text-dark-tinta whitespace-nowrap shrink-0">' + val + '</span>' +
+                    '</div>';
+                  }).join('');
+                }
+              }
+              document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                if (window.JamesDB && window.JamesDB.subscribe) window.JamesDB.subscribe(sync);
+              });
+            })();
+          </script>
         </article>
 
         <!-- Top Despesas (30 Dias) -->
@@ -1127,7 +1165,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="cmdList" class="p-2 flex flex-col gap-0.5 max-h-80 overflow-y-auto">
         <a href="../chat/index.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Chat Central · James IA</span><span class="font-mono text-mono-sm text-light-tinta-3">IA</span></a>
         <a href="../index.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Dashboard</span><span class="font-mono text-mono-sm text-light-tinta-3">Visão Geral</span></a>
-        <a href="index.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Dashboard</span><span class="font-mono text-mono-sm text-light-tinta-3">R$ 1.656,98</span></a>
+        <a href="index.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Dashboard</span><span class="font-mono text-mono-sm text-light-tinta-3">Visão geral</span></a>
         <a href="transacoes.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Transações</span><span class="font-mono text-mono-sm text-light-tinta-3">Extrato</span></a>
         <a href="cartoes.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Cartões</span><span class="font-mono text-mono-sm text-light-tinta-3">Faturas</span></a>
         <a href="relatorios.html" class="cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta"><span>Finanças · Relatórios</span><span class="font-mono text-mono-sm text-light-tinta-3">Sankey</span></a>

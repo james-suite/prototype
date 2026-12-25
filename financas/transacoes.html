@@ -993,6 +993,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           (function renderStoreTransactions() {
             var activeQuery = '';
             var activeTipo = 'Todos os tipos';
+            var activeInstrumento = 'Todos os instrumentos';
+            var activePeriodo = 'Todos os períodos';
+            function parseDateBR(str) {
+              if (!str) return null;
+              var p = String(str).split('/');
+              if (p.length !== 3) return null;
+              return new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
+            }
             function renderRows(withMorph) {
               if (!window.JamesStore) return;
               var st = window.JamesStore.get();
@@ -1000,14 +1008,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               var count = document.getElementById('txListCount');
               if (!tbody) return;
               var q = activeQuery.trim().toLowerCase();
+              var now = new Date();
               var filtered = st.transactions.filter(function (tx) {
                 if (activeTipo === 'Despesas' && tx.amountCents >= 0) return false;
                 if (activeTipo === 'Receitas' && tx.amountCents < 0) return false;
                 if (activeTipo === 'Transferências' && tx.tipo !== 'transferencia') return false;
+                if (activeInstrumento !== 'Todos os instrumentos' && activeInstrumento !== 'Instrumento') {
+                  var accNorm = (tx.account || '').toLowerCase();
+                  var instNorm = activeInstrumento.toLowerCase().replace('banco alpha', 'conta alpha');
+                  if (accNorm.indexOf(instNorm) === -1 && instNorm.indexOf(accNorm) === -1) return false;
+                }
+                if (activePeriodo !== 'Todos os períodos' && activePeriodo !== 'Período') {
+                  var dt = parseDateBR(tx.date);
+                  if (dt) {
+                    if (activePeriodo === 'Últimos 30 dias' && ((now - dt) / 86400000) > 30) return false;
+                    if (activePeriodo === 'Dezembro 2026' && !(dt.getFullYear() === 2026 && dt.getMonth() === 11)) return false;
+                    if (activePeriodo === 'Novembro 2026' && !(dt.getFullYear() === 2026 && dt.getMonth() === 10)) return false;
+                  }
+                }
                 if (!q) return true;
                 return (tx.desc + ' ' + (tx.note || '') + ' ' + tx.account + ' ' + tx.tag).toLowerCase().indexOf(q) !== -1;
               });
-              var expanded = (q.length > 0 || activeTipo !== 'Todos os tipos') && filtered.length > 0 && filtered.length <= 2;
+              var expanded = (q.length > 0 || activeTipo !== 'Todos os tipos' || activeInstrumento !== 'Todos os instrumentos') && filtered.length > 0 && filtered.length <= 2;
 
               function mutate() {
                 if (filtered.length === 0) {
@@ -1059,12 +1081,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               if (inp) inp.value = '';
               activeQuery = '';
               activeTipo = 'Todos os tipos';
-              var tipoSel = document.querySelector('section[aria-label="Filtros de transações"] [data-j-select]');
-              if (tipoSel) {
-                tipoSel.dataset.value = 'Todos os tipos';
-                var lbl = tipoSel.querySelector('.j-select-label');
-                if (lbl) lbl.textContent = 'Todos os tipos';
-              }
+              activeInstrumento = 'Todos os instrumentos';
+              activePeriodo = 'Todos os períodos';
+              var sels = document.querySelectorAll('section[aria-label="Filtros de transações"] [data-j-select]');
+              var defaults = ['Todos os tipos', 'Todos os instrumentos', 'Todos os períodos'];
+              sels.forEach(function (sel, i) {
+                var def = defaults[i] || '';
+                sel.dataset.value = def;
+                var lbl = sel.querySelector('.j-select-label');
+                if (lbl && def) lbl.textContent = def;
+              });
               renderRows(true);
             };
 
@@ -1085,8 +1111,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   var opt = ev.target && ev.target.closest ? ev.target.closest('.j-select-opt') : null;
                   if (!opt) return;
                   var val = opt.getAttribute('data-value') || '';
+                  var selectRoot = opt.closest('[data-j-select]');
+                  var combo = selectRoot ? selectRoot.querySelector('[role="combobox"]') : null;
+                  var aria = combo ? (combo.getAttribute('aria-label') || '') : '';
                   if (['Todos os tipos', 'Despesas', 'Receitas', 'Transferências'].indexOf(val) !== -1) {
                     activeTipo = val;
+                    setTimeout(function () { renderRows(true); }, 10);
+                  } else if (aria === 'Instrumento') {
+                    activeInstrumento = val || 'Todos os instrumentos';
+                    setTimeout(function () { renderRows(true); }, 10);
+                  } else if (aria === 'Período') {
+                    activePeriodo = val || 'Todos os períodos';
                     setTimeout(function () { renderRows(true); }, 10);
                   }
                 });

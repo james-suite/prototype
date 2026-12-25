@@ -506,8 +506,13 @@ main {
 
 /* Densidade compacta na sidebar para manter grupo SISTEMA visível sem cortar */
 @media (min-width: 1024px) {
+  [data-stitch-vh] {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
   #appSidebar,
-  #appSidebarFull {
+  #appSidebarFull,
+  #appSidebarRail {
     gap: 0.25rem !important;
     padding-top: 0.5rem !important;
     padding-bottom: 0.5rem !important;

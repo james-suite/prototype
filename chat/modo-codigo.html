@@ -1035,29 +1035,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function renderCodeMascot() {
       var hero = document.getElementById('jamesHeroMascot');
-      var heroHost = document.getElementById('jamesHeroMascotSvg');
-      if (hero && !heroHost && hero.parentElement) {
-        heroHost = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        heroHost.setAttribute('id', 'jamesHeroMascotSvg');
-        heroHost.setAttribute('viewBox', '0 0 48 48');
-        heroHost.setAttribute('shape-rendering', 'crispEdges');
-        heroHost.setAttribute('aria-hidden', 'true');
-        heroHost.setAttribute('class', 'w-full h-full');
-        heroHost.style.imageRendering = 'pixelated';
-        hero.style.display = 'none';
-        hero.parentElement.appendChild(heroHost);
+      if (!hero) return;
+      var st = (autoJamesState === 'idle') ? 'idle' : autoJamesState;
+      var targetSrc = prefersReduced
+        ? '../assets/mascot/mascote-crop.png'
+        : (JAMES_CODE_GIFS[st] || '../assets/mascot/working.gif');
+      if (hero.getAttribute('src') !== targetSrc) {
+        hero.setAttribute('src', targetSrc);
       }
-      if (heroHost) {
-        var st = (autoJamesState === 'idle') ? 'working' : autoJamesState;
-        heroHost.innerHTML = buildMascotMarkup(st || 'working', autoTick, true);
-      }
-    }
-
-    if (!prefersReduced) {
-      setInterval(function () {
-        autoTick = (autoTick + 1) % 240;
-        renderCodeMascot();
-      }, 160);
+      hero.style.display = '';
     }
 
     function setAutoJamesState(state, statusLabel) {
