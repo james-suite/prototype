@@ -853,7 +853,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Approval Card (Confirm / Edit / Discard) -->
-            <div class="bg-light-superficie dark:bg-dark-superficie border border-light-acao-tinta dark:border-dark-acao-tinta rounded-sm p-3 flex flex-col gap-gutter-sm">
+            <div id="chatProposalCard" class="bg-light-superficie dark:bg-dark-superficie border border-light-acao-tinta dark:border-dark-acao-tinta rounded-sm p-3 flex flex-col gap-gutter-sm transition-all duration-300">
               <div class="flex items-center justify-between gap-2">
                 <span data-design-text-token="label-lg" class="text-label-lg text-light-tinta dark:text-dark-tinta">Proposta de lançamento · Despesa + Acerto</span>
                 <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold tabular-nums text-light-erro dark:text-dark-erro whitespace-nowrap shrink-0">- R$ 170,00</span>
@@ -863,21 +863,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-sm" class="text-label-sm inline-flex items-center h-6 px-2.5 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo text-light-tinta-2 dark:text-dark-tinta-2 whitespace-nowrap">Rateio: Contato Alpha (R$ 85,00)</span>
               </div>
               <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-light-linha dark:border-dark-linha">
-                <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center h-8 px-3 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo whitespace-nowrap transition-colors duration-snappy ease-snappy cursor-pointer">
+                <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" onclick="discardProposalCard()" class="inline-flex items-center justify-center h-8 px-3 rounded text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo whitespace-nowrap transition-colors duration-snappy ease-snappy cursor-pointer">
                   <span data-design-text-token="label-lg" class="text-label-lg">Descartar</span>
                 </button>
-                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 px-3 rounded bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta dark:text-dark-tinta hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo whitespace-nowrap transition-colors duration-snappy ease-snappy cursor-pointer">
+                <a href="../financas/nova-transacao.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-8 px-3 rounded bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta dark:text-dark-tinta hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo whitespace-nowrap transition-colors duration-snappy ease-snappy cursor-pointer">
                   <span data-design-text-token="label-lg" class="text-label-lg">Editar</span>
-                </button>
-                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg hover:bg-light-acao-hover dark:hover:bg-dark-acao-hover whitespace-nowrap transition-colors duration-snappy ease-snappy cursor-pointer">
+                </a>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="approveProposalCard()" class="inline-flex items-center justify-center h-8 px-3.5 rounded bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg hover:bg-light-acao-hover dark:hover:bg-dark-acao-hover whitespace-nowrap transition-colors duration-snappy ease-snappy cursor-pointer">
                   <span data-design-text-token="label-lg" class="text-label-lg">Aprovar e lançar</span>
                 </button>
               </div>
             </div>
+            <div id="chatProposalFeedback" class="hidden px-3 py-2 rounded-sm bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha text-label-sm flex items-center justify-between gap-2">
+              <span id="chatProposalFeedbackText">Proposta descartada.</span>
+              <button type="button" onclick="restoreProposalCard()" class="text-light-acao-tinta dark:text-dark-acao-tinta hover:underline font-semibold cursor-pointer">Desfazer</button>
+            </div>
           </div>
+          <div id="chatThread" class="flex flex-col gap-2.5"></div>
 
           <!-- Composer Bar (Concentric radius: 10px bar, 6px inner button) -->
-          <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2 bg-light-superficie dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte rounded-md p-1.5 pl-3 focus-within:border-light-foco">
+          <form id="chatComposerForm" onsubmit="handleChatSubmit(event)" class="flex items-center gap-2 bg-light-superficie dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte rounded-md p-1.5 pl-3 focus-within:border-light-foco">
             <input id="chatInput" type="text" onfocus="onUserListening()" oninput="onUserListening()" onblur="onUserIdle()" placeholder="Peça ao James para lançar, resumir ou consultar seus módulos..." class="flex-1 min-w-0 border-none bg-transparent text-light-tinta dark:text-dark-tinta placeholder:text-light-tinta-3 dark:placeholder:text-dark-tinta-3 text-body-md focus:ring-0 focus:outline-none">
             <button type="button" id="micToggleBtn" onclick="toggleMicListening()" aria-label="Ditar por voz" aria-pressed="false" class="w-8 h-8 rounded-sm bg-light-rebaixo dark:bg-dark-superficie border border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta dark:hover:text-dark-tinta flex items-center justify-center shrink-0 transition-colors duration-snappy ease-snappy cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"></path></svg>
@@ -1207,8 +1212,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function onUserIdle() {
-      if (micActive) return;
+      if (micActive || autoTimer) return;
       setAutoJamesState('idle', 'Repouso · pronto pra ajudar');
+    }
+
+    function discardProposalCard() {
+      var card = document.getElementById('chatProposalCard');
+      var fb = document.getElementById('chatProposalFeedback');
+      var txt = document.getElementById('chatProposalFeedbackText');
+      if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.97) translateY(-6px)';
+        setTimeout(function () { card.classList.add('hidden'); }, 220);
+      }
+      if (txt) txt.textContent = 'Proposta descartada — nada foi lançado.';
+      if (fb) fb.classList.remove('hidden');
+    }
+
+    function restoreProposalCard() {
+      var card = document.getElementById('chatProposalCard');
+      var fb = document.getElementById('chatProposalFeedback');
+      if (fb) fb.classList.add('hidden');
+      if (card) {
+        card.classList.remove('hidden');
+        requestAnimationFrame(function () {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1) translateY(0)';
+        });
+      }
+    }
+
+    function approveProposalCard() {
+      if (window.JamesStore) {
+        var txId = 'chat-' + Date.now();
+        var today = window.JamesStore.todayBR();
+        window.JamesStore.addTransaction({
+          id: txId, date: today, desc: 'Mercado (via Chat)', note: 'Rateio Contato Alpha',
+          account: 'Conta Alpha · Cartão', tag: 'Mercado', tagType: 'neutral', amountCents: -17000, tipo: 'despesa'
+        });
+        window.JamesStore.addSettlement({
+          id: 'set-' + Date.now(), txId: txId, contact: 'Contato Alpha',
+          desc: 'Mercado (via Chat)', date: today, amountCents: 8500, direction: 'receber'
+        });
+      }
+      var card = document.getElementById('chatProposalCard');
+      var fb = document.getElementById('chatProposalFeedback');
+      var txt = document.getElementById('chatProposalFeedbackText');
+      if (card) card.classList.add('hidden');
+      if (txt) txt.textContent = 'Lançado! Despesa de R$ 170,00 e acerto de R$ 85,00 com Contato Alpha.';
+      if (fb) fb.classList.remove('hidden');
     }
 
     function toggleMicListening() {
@@ -1253,7 +1305,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       var row = document.createElement('div');
       var isUser = role === 'user';
-      row.className = 'flex ' + (isUser ? 'justify-end' : 'justify-start');
+      row.className = 'flex ' + (isUser ? 'justify-end' : 'justify-start') + ' james-bubble-morph';
       var bubble = document.createElement('div');
       bubble.className = isUser
         ? 'max-w-[82%] px-3.5 py-2.5 rounded-md bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg text-body-md font-medium'
@@ -1261,6 +1313,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       bubble.textContent = text;
       row.appendChild(bubble);
       list.appendChild(row);
+      if (isUser) {
+        var composer = document.getElementById('chatComposerForm');
+        if (composer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && row.animate) {
+          var cr = composer.getBoundingClientRect();
+          var rr = row.getBoundingClientRect();
+          row.animate([
+            { opacity: 0.4, transform: 'translateY(' + Math.max(12, Math.round(cr.top - rr.top)) + 'px) scale(0.94)' },
+            { opacity: 1, transform: 'translateY(0) scale(1)' }
+          ], { duration: 360, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+        }
+      }
       list.scrollIntoView({ block: 'end', behavior: 'smooth' });
     }
 
@@ -1330,12 +1393,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     renderChatMascots();
-    if (!prefersReduced) {
-      setInterval(function () {
-        autoTick += 1;
-        renderChatMascots();
-      }, 110);
-    }
   </script>
 <script>
   function toggleUserMenu(btn) {
