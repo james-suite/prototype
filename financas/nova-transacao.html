@@ -954,6 +954,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="absolute left-3 font-mono text-xs text-light-tinta-3 dark:text-dark-tinta-3 pointer-events-none">R$</span>
                     <input id="tx-desconto" type="text" inputmode="decimal" placeholder="0,00" oninput="markTxDirty(); renderItensTx();" class="w-full h-9 pl-9 pr-3 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha-forte dark:border-dark-linha-forte font-mono text-body-md tabular-nums text-light-tinta dark:text-dark-tinta focus:outline-none focus:ring-2 focus:ring-light-foco/40">
                   </div>
+                  <p id="txDescontoAviso" class="hidden text-mono-xs text-light-alerta dark:text-dark-alerta font-semibold"></p>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-right">
                   <div>
@@ -990,8 +991,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
         </div>
 
-        <!-- Coluna Direita (1/3): Card Configurações -->
-        <div class="flex flex-col gap-gutter-md">
+        <!-- Coluna Direita (1/3): Card Configurações (sticky) -->
+        <div class="flex flex-col gap-gutter-md lg:sticky lg:top-4">
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-4">
             <h2 data-design-text-token="label-sm" class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3 uppercase tracking-wider font-semibold">Configurações</h2>
 
@@ -1487,7 +1488,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function adicionarItemTx() {
       markTxDirty();
-      txState.itens.push({ desc: '', qtd: 1, unit: 0, tags: [], splitMode: 'arthur' });
+      txState.itens.push({ desc: '', qtd: 1, unit: 0, tags: [], splitMode: 'arthur', person: 'Contato Beta', pctArthur: 100 });
       renderItensTx();
     }
 
@@ -1502,7 +1503,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!txState.itens[idx]) return;
       if (field === 'qtd') txState.itens[idx].qtd = Math.max(1, parseFloat(val) || 1);
       else if (field === 'unit') txState.itens[idx].unit = parseBRL(val);
-      else txState.itens[idx][field] = val;
+      else if (field === 'pctArthur') {
+        var n = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+        txState.itens[idx].pctArthur = n;
+        txState.itens[idx].splitMode = n === 100 ? 'arthur' : (n === 0 ? 'outro' : (n === 50 ? 'dividir' : 'livre'));
+      } else if (field === 'person') {
+        txState.itens[idx].person = val;
+      } else {
+        txState.itens[idx][field] = val;
+      }
       atualizarTotaisERateio();
       var totEl = document.getElementById('txItemTot-' + idx);
       if (totEl) totEl.textContent = 'R$ ' + fmtBRL(txState.itens[idx].qtd * txState.itens[idx].unit);
@@ -1510,8 +1519,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function setItemSplitMode(idx, mode) {
       markTxDirty();
-      if (!txState.itens[idx]) return;
-      txState.itens[idx].splitMode = mode;
+      var it = txState.itens[idx];
+      if (!it) return;
+      it.splitMode = mode;
+      if (mode === 'arthur') it.pctArthur = 100;
+      else if (mode === 'dividir') it.pctArthur = 50;
+      else if (mode === 'outro') it.pctArthur = 0;
+      if (!it.person) it.person = 'Contato Beta';
+      renderItensTx();
+    }
+
+    function criarPessoaInline(idx) {
+      var nome = window.prompt('Nome da pessoa para o acerto:');
+      if (!nome || !nome.trim()) return;
+      var saved = window.JamesStore ? window.JamesStore.addContact(nome.trim()) : nome.trim();
+      txState.itens[idx].person = saved;
       renderItensTx();
     }
 
@@ -1521,7 +1543,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       var subtotalCents = brutoCents.reduce(function (a, b) { return a + b; }, 0);
       var descInput = document.getElementById('tx-desconto');
-      var descCents = descInput ? Math.min(subtotalCents, Math.max(0, Math.round(parseBRL(descInput.value) * 100))) : 0;
+      var descRawCents = descInput ? Math.max(0, Math.round(parseBRL(descInput.value) * 100)) : 0;
+      var descExcedeu = subtotalCents > 0 && descRawCents > subtotalCents;
+      var descCents = Math.min(subtotalCents, descRawCents);
+
+      var aviso = document.getElementById('txDescontoAviso');
+      if (aviso) {
+        if (descExcedeu) {
+          aviso.textContent = 'Desconto maior que o subtotal — aplicado limite efetivo de R$ ' + fmtBRL(descCents / 100) + '.';
+          aviso.classList.remove('hidden');
+        } else {
+          aviso.classList.add('hidden');
+        }
+      }
 
       var descAlocado = brutoCents.map(function () { return 0; });
       if (subtotalCents > 0 && descCents > 0) {
@@ -1532,20 +1566,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           descAlocado[i] = Math.round((brutoCents[i] * descCents) / subtotalCents);
           somaAloc += descAlocado[i];
         }
-        // Ajusta centavo de arredondamento no item de maior valor para fechar exatamente.
         descAlocado[maxIdx] += (descCents - somaAloc);
       }
 
       var arthurCents = 0;
       var acertoCents = 0;
+      var porPessoa = {};
       var detalhes = brutoCents.map(function (b, i) {
         var liq = Math.max(0, b - descAlocado[i]);
-        var mode = txState.itens[i].splitMode || (txState.itens[i].split ? 'dividir' : 'arthur');
-        var partArthur = mode === 'outro' ? 0 : (mode === 'dividir' ? Math.floor(liq / 2) : liq);
+        var it = txState.itens[i];
+        var mode = it.splitMode || (it.split ? 'dividir' : 'arthur');
+        var pctA = typeof it.pctArthur === 'number' ? it.pctArthur : (mode === 'outro' ? 0 : (mode === 'dividir' ? 50 : 100));
+        var partArthur = pctA === 100 ? liq : (pctA === 0 ? 0 : Math.floor((liq * pctA) / 100));
         var partOutro = liq - partArthur;
         arthurCents += partArthur;
         acertoCents += partOutro;
-        return { bruto: b, desconto: descAlocado[i], liquido: liq, arthur: partArthur, outro: partOutro, mode: mode };
+        var pessoa = it.person || 'Contato Beta';
+        if (partOutro > 0) {
+          porPessoa[pessoa] = (porPessoa[pessoa] || 0) + partOutro;
+        }
+        return { bruto: b, desconto: descAlocado[i], liquido: liq, arthur: partArthur, outro: partOutro, mode: mode, pctArthur: pctA, person: pessoa };
       });
 
       return {
@@ -1554,6 +1594,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         totalLiquidoCents: Math.max(0, subtotalCents - descCents),
         arthurCents: arthurCents,
         acertoCents: acertoCents,
+        porPessoa: porPessoa,
         detalhes: detalhes
       };
     }
@@ -1574,7 +1615,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           document.getElementById('txResumoSubtotal').textContent = 'R$ ' + fmtBRL(r.subtotalCents / 100);
           document.getElementById('txResumoDesconto').textContent = '- R$ ' + fmtBRL(r.descCents / 100);
           document.getElementById('txResumoArthur').textContent = 'R$ ' + fmtBRL(r.arthurCents / 100);
-          document.getElementById('txResumoAcerto').textContent = 'R$ ' + fmtBRL(r.acertoCents / 100);
+          var nomes = Object.keys(r.porPessoa);
+          document.getElementById('txResumoAcerto').textContent = nomes.length
+            ? ('R$ ' + fmtBRL(r.acertoCents / 100) + ' de ' + nomes.join(', '))
+            : ('R$ ' + fmtBRL(r.acertoCents / 100));
         }
       } else {
         valInput.readOnly = false;
@@ -1594,6 +1638,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!list) return;
       list.classList.toggle('hidden', txState.itens.length === 0);
       var rateio = calcularRateioItens();
+      var contacts = (window.JamesStore && window.JamesStore.get().contacts) || ['Contato Alpha', 'Contato Beta', 'Clara', 'Diego'];
       list.innerHTML = txState.itens.map(function (it, idx) {
         var d = rateio.detalhes[idx];
         var itemTags = (it.tags || []).map(function (t) {
@@ -1606,6 +1651,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               ? 'bg-light-acao-suave dark:bg-dark-acao-suave border-light-acao/40 text-light-acao-tinta dark:text-dark-acao-tinta font-semibold'
               : 'bg-light-superficie dark:bg-dark-superficie border-light-linha dark:border-dark-linha text-light-tinta-2 dark:text-dark-tinta-2 hover:text-light-tinta') + '">' + label + '</button>';
         }
+        var ownerHtml = d.outro > 0 ? (
+          '<div class="flex flex-wrap items-center gap-2 text-mono-xs pt-1.5">' +
+            '<span class="text-light-tinta-2 dark:text-dark-tinta-2">Acerto com:</span>' +
+            '<select onchange="atualizarItemTx(' + idx + ', &#39;person&#39;, this.value)" class="h-7 px-2 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta dark:text-dark-tinta">' +
+              contacts.map(function (c) {
+                return '<option value="' + c.replace(/"/g, '&quot;') + '"' + (c === d.person ? ' selected' : '') + '>' + c + '</option>';
+              }).join('') +
+            '</select>' +
+            '<button type="button" onclick="criarPessoaInline(' + idx + ')" class="text-light-acao-tinta dark:text-dark-acao-tinta hover:underline cursor-pointer">+ Nova pessoa</button>' +
+            '<span class="text-light-tinta-3">Arthur %:</span>' +
+            '<input type="number" min="0" max="100" value="' + d.pctArthur + '" onchange="atualizarItemTx(' + idx + ', &#39;pctArthur&#39;, this.value); renderItensTx();" class="w-14 h-7 px-1.5 rounded-xs bg-light-superficie dark:bg-dark-superficie border border-light-linha-forte font-mono text-center">' +
+            '<span class="text-light-ok dark:text-dark-ok font-semibold">a receber R$ ' + fmtBRL(d.outro / 100) + ' de ' + d.person + '</span>' +
+          '</div>'
+        ) : '';
         var metaPart = d.desconto > 0
           ? 'Líquido R$ ' + fmtBRL(d.liquido / 100) + ' (desc. -R$ ' + fmtBRL(d.desconto / 100) + ')'
           : 'Líquido R$ ' + fmtBRL(d.liquido / 100);
@@ -1628,6 +1687,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               btnPart('outro', 'Outra pessoa 100%') +
             '</div>' +
           '</div>' +
+          ownerHtml +
           '<div class="text-mono-xs text-light-tinta-3 dark:text-dark-tinta-3 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-light-linha/70 dark:border-dark-linha/70">' +
             '<span>' + metaPart + '</span>' +
             '<span>Arthur: R$ ' + fmtBRL(d.arthur / 100) + ' · Acerto a receber: R$ ' + fmtBRL(d.outro / 100) + '</span>' +
@@ -1778,6 +1838,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var btn = document.getElementById('txSaveBtn');
       if (btn) btn.setAttribute('data-loading', 'true');
       txState.dirty = false;
+
+      var desc = (document.getElementById('tx-desc').value || '').trim() || 'Transação sem descrição';
+      var data = (document.getElementById('tx-data').value || '').trim() || (window.JamesStore ? window.JamesStore.todayBR() : '24/12/2026');
+      var valorCents = Math.round(parseBRL(document.getElementById('tx-valor').value) * 100);
+      var sign = txState.classificacao === 'receita' ? 1 : -1;
+      var accountSel = document.getElementById('tx-onde-select');
+      var account = accountSel && accountSel.options[accountSel.selectedIndex] ? accountSel.options[accountSel.selectedIndex].text : 'Conta Alpha';
+      var tag = txState.primaryTag ? txState.primaryTag.replace(/^#/, '') : 'Geral';
+      var txId = 'tx-' + Date.now();
+      var note = txState.itens.length > 0 ? (txState.itens.length + ' itens') : (txState.tipo === 'parcelada' ? 'Parcelada' : 'Lançamento único');
+
+      if (window.JamesStore) {
+        var rateio = txState.itens.length > 0 ? calcularRateioItens() : null;
+        if (rateio && rateio.acertoCents > 0) {
+          var nomes = Object.keys(rateio.porPessoa);
+          note += ' · acerto ' + nomes.join(', ');
+          nomes.forEach(function (pessoa) {
+            window.JamesStore.addSettlement({
+              id: 'set-' + Date.now() + '-' + pessoa,
+              txId: txId,
+              contact: pessoa,
+              desc: desc,
+              date: data,
+              amountCents: rateio.porPessoa[pessoa],
+              direction: 'receber'
+            });
+          });
+        }
+        window.JamesStore.addTransaction({
+          id: txId,
+          date: data,
+          desc: desc,
+          note: note,
+          account: account,
+          tag: tag,
+          tagType: sign > 0 ? 'ok' : 'neutral',
+          amountCents: sign * Math.abs(valorCents),
+          tipo: txState.classificacao || 'despesa'
+        });
+        try { sessionStorage.setItem('james_last_saved_tx', JSON.stringify({ id: txId, desc: desc })); } catch (_) {}
+      }
+
       setTimeout(function () {
         if (btn) btn.removeAttribute('data-loading');
         if (criarOutra) {
@@ -1785,7 +1887,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           document.getElementById('tx-valor').value = '';
           var descInp = document.getElementById('tx-desconto');
           if (descInp) descInp.value = '';
-          document.getElementById('tx-data').value = '22/12/2026';
+          document.getElementById('tx-data').value = window.JamesStore ? window.JamesStore.todayBR() : data;
           txState.itens = [];
           txState.anexos = [];
           txState.selectedTags = [];
@@ -1800,14 +1902,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           txState.dirty = false;
           var toast = document.getElementById('txToast');
           var msg = document.getElementById('txToastMsg');
-          if (msg) msg.textContent = 'Transação salva! Pronta para criar outra.';
+          if (msg) msg.textContent = 'Transação "' + desc + '" salva! Pronta para criar outra.';
           if (toast) toast.classList.remove('hidden');
           document.getElementById('tx-desc').focus();
         } else {
           window.location.href = './transacoes.html';
         }
-      }, 450);
+      }, 320);
     }
+
+    (function initTodayAndEditMode() {
+      var dataEl = document.getElementById('tx-data');
+      if (dataEl && window.JamesStore && new URLSearchParams(location.search).get('modo') !== 'editar') {
+        dataEl.value = window.JamesStore.todayBR();
+      }
+    })();
 
     (function initEditMode() {
       if (new URLSearchParams(location.search).get('modo') === 'editar') {

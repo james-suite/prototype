@@ -1167,7 +1167,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     var JAMES_GIFS = {
-      idle: '../assets/mascot/listening.gif',
+      idle: '../assets/mascot/mascote-crop.png',
       listening: '../assets/mascot/listening.gif',
       thinking: '../assets/mascot/thinking.gif',
       working: '../assets/mascot/working.gif',
@@ -1180,31 +1180,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var hero = document.getElementById('jamesHeroMascot');
       var thread = document.getElementById('jamesThreadMascot');
       var heroHost = document.getElementById('jamesHeroMascotSvg');
-      if (hero && !heroHost && hero.parentElement) {
-        heroHost = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        heroHost.setAttribute('id', 'jamesHeroMascotSvg');
-        heroHost.setAttribute('viewBox', '0 0 48 48');
-        heroHost.setAttribute('shape-rendering', 'crispEdges');
-        heroHost.setAttribute('aria-hidden', 'true');
-        heroHost.setAttribute('class', 'w-full h-full');
-        heroHost.style.imageRendering = 'pixelated';
-        hero.style.display = 'none';
-        hero.parentElement.appendChild(heroHost);
-      }
-      if (heroHost) {
-        var st = (autoJamesState === 'celebrating' || autoJamesState === 'sleeping') ? 'idle' : autoJamesState;
-        heroHost.innerHTML = buildMascotMarkup(st || 'idle', autoTick, true);
+      if (heroHost) heroHost.style.display = 'none';
+      if (hero) {
+        var nextSrc = JAMES_GIFS[autoJamesState] || JAMES_GIFS.idle;
+        hero.style.display = 'block';
+        hero.style.imageRendering = 'pixelated';
+        if (hero.getAttribute('src') !== nextSrc) {
+          hero.setAttribute('src', nextSrc);
+        }
       }
       if (thread && thread.getAttribute('src') !== '../assets/mascot/mascote-crop.png') {
         thread.setAttribute('src', '../assets/mascot/mascote-crop.png');
       }
-    }
-
-    if (!prefersReduced) {
-      setInterval(function () {
-        autoTick = (autoTick + 1) % 240;
-        renderChatMascots();
-      }, 160);
     }
 
     function setAutoJamesState(state, statusLabel) {
@@ -1221,7 +1208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function onUserIdle() {
       if (micActive) return;
-      setAutoJamesState('idle', 'Repouso · respirando e olhando ao redor');
+      setAutoJamesState('idle', 'Repouso · pronto pra ajudar');
     }
 
     function toggleMicListening() {
@@ -1236,22 +1223,86 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (micActive) onUserListening(); else onUserIdle();
     }
 
+    function buildFakeReply(text) {
+      var t = (text || '').toLowerCase();
+      if (/^(oi|ol[aá]|bom dia|boa tarde|boa noite|e a[ií])/.test(t)) {
+        return 'Fala, Arthur! Tudo pronto por aqui. Quer revisar seus gastos de hoje, ver a agenda ou lançar uma transação?';
+      }
+      if (/gasto|despesa|transa[cç]|saldo|r\$|compra|acerto|fatura/.test(t)) {
+        var totals = window.JamesStore ? window.JamesStore.settlementTotals() : { receberCents: 16500, pagarCents: 2500 };
+        var fmt = window.JamesStore ? window.JamesStore.formatBRL : function (c) { return (c / 100).toFixed(2).replace('.', ','); };
+        return 'Pelos registros atuais: você tem R$ ' + fmt(totals.receberCents) + ' a receber e R$ ' + fmt(totals.pagarCents) + ' a pagar em acertos. Quer abrir Nova Transação ou Transações?';
+      }
+      if (/agenda|tarefa|hoje|vencimento|compromisso|lembrete/.test(t)) {
+        return 'Na sua agenda de hoje você tem a revisão do mês e vencimentos próximos. Posso abrir Hoje para marcar o que já foi feito.';
+      }
+      return 'Anotado: "' + text + '". No protótipo eu respondo com roteiro local e mantenho a conversa salva no seu navegador.';
+    }
+
+    function appendChatBubble(role, text) {
+      var list = document.getElementById('chatThread');
+      if (!list) {
+        var input = document.getElementById('chatInput');
+        var host = input && input.closest('main');
+        if (!host) return;
+        list = document.createElement('div');
+        list.id = 'chatThread';
+        list.className = 'flex flex-col gap-2.5 mt-4';
+        var form = input.closest('form');
+        host.insertBefore(list, form);
+      }
+      var row = document.createElement('div');
+      var isUser = role === 'user';
+      row.className = 'flex ' + (isUser ? 'justify-end' : 'justify-start');
+      var bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'max-w-[82%] px-3.5 py-2.5 rounded-md bg-light-acao dark:bg-dark-acao text-light-tinta dark:text-dark-sidebar-bg text-body-md font-medium'
+        : 'max-w-[82%] px-3.5 py-2.5 rounded-md bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha text-light-tinta dark:text-dark-tinta text-body-md';
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      list.appendChild(row);
+      list.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    }
+
+    var protoChatHistory = [];
+    (function loadChatHistory() {
+      if (!window.JamesStore) return;
+      var saved = window.JamesStore.get().chatMessages || [];
+      if (saved.length) {
+        protoChatHistory = saved;
+        saved.forEach(function (m) { appendChatBubble(m.role, m.text); });
+      }
+    })();
+
     function handleChatSubmit(e) {
       e.preventDefault();
+      var input = document.getElementById('chatInput');
+      var text = input ? input.value.trim() : '';
+      if (!text) return;
       micActive = false;
       var btn = document.getElementById('micToggleBtn');
       if (btn) btn.setAttribute('aria-pressed', 'false');
+
+      appendChatBubble('user', text);
+      protoChatHistory.push({ role: 'user', text: text });
+      if (window.JamesStore) window.JamesStore.saveChatMessages(protoChatHistory);
+      if (input) input.value = '';
+
       if (autoTimer) clearTimeout(autoTimer);
-      setAutoJamesState('thinking', 'Pensando…');
+      setAutoJamesState('listening', 'Ouvindo…');
       autoTimer = setTimeout(function () {
-        setAutoJamesState('working', 'Trabalhando nos módulos…');
+        setAutoJamesState('thinking', 'Pensando…');
         autoTimer = setTimeout(function () {
+          var reply = buildFakeReply(text);
           setAutoJamesState('speaking', 'Falando…');
+          appendChatBubble('assistant', reply);
+          protoChatHistory.push({ role: 'assistant', text: reply });
+          if (window.JamesStore) window.JamesStore.saveChatMessages(protoChatHistory);
           autoTimer = setTimeout(function () {
-            setAutoJamesState('idle', 'Repouso · respirando e olhando ao redor');
-          }, 2200);
-        }, 1400);
-      }, 1100);
+            setAutoJamesState('idle', 'Repouso · pronto pra ajudar');
+          }, 1600);
+        }, 650);
+      }, 280);
     }
 
     function toggleSideChats() {

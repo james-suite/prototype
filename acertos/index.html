@@ -681,12 +681,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </header>
 
-      <!-- 3 KPIs from James 1 (A Receber, A Pagar, Líquido) -->
+      <!-- 3 KPIs from James 1 (A Receber, A Pagar, Líquido) — derivados de JamesStore -->
       <section aria-label="Resumo de acertos" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 data-design-text-token="label-lg" class="text-label-lg text-light-tinta-2 dark:text-dark-tinta-2 mb-1">A Receber</h2>
-            <p data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">R$ 174,83</p>
+            <p id="acertosTotalReceber" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">R$ 165,00</p>
           </div>
           <span class="w-9 h-9 rounded bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"></path></svg>
@@ -696,7 +696,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 data-design-text-token="label-lg" class="text-label-lg text-light-tinta-2 dark:text-dark-tinta-2 mb-1">A Pagar</h2>
-            <p data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-erro dark:text-dark-erro">R$ 25,00</p>
+            <p id="acertosTotalPagar" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-erro dark:text-dark-erro">R$ 25,00</p>
           </div>
           <span class="w-9 h-9 rounded bg-light-erro-suave dark:bg-dark-erro-suave text-light-erro dark:text-dark-erro flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"></path></svg>
@@ -706,7 +706,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 data-design-text-token="label-lg" class="text-label-lg text-light-tinta-2 dark:text-dark-tinta-2 mb-1">Líquido</h2>
-            <p data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">+ R$ 149,83</p>
+            <p id="acertosTotalLiquido" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-ok dark:text-dark-ok">+ R$ 140,00</p>
             <p data-design-text-token="label-sm" class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">Você tem a receber no geral</p>
           </div>
           <span class="w-9 h-9 rounded bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok flex items-center justify-center shrink-0">
@@ -714,6 +714,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
         </article>
       </section>
+      <div id="acertosDerivedList" class="hidden bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-card-padding flex flex-col gap-2"></div>
+      <script>
+        (function syncAcertosStore() {
+          function run() {
+            if (!window.JamesStore) return;
+            var totals = window.JamesStore.settlementTotals();
+            var r = document.getElementById('acertosTotalReceber');
+            var p = document.getElementById('acertosTotalPagar');
+            var l = document.getElementById('acertosTotalLiquido');
+            if (r) r.textContent = 'R$ ' + window.JamesStore.formatBRL(totals.receberCents);
+            if (p) p.textContent = 'R$ ' + window.JamesStore.formatBRL(totals.pagarCents);
+            if (l) l.textContent = (totals.liquidoCents >= 0 ? '+ ' : '- ') + 'R$ ' + window.JamesStore.formatBRL(Math.abs(totals.liquidoCents));
+            var list = document.getElementById('acertosDerivedList');
+            var extras = window.JamesStore.get().settlements.filter(function (s) { return !!s.txId; });
+            if (list && extras.length) {
+              list.classList.remove('hidden');
+              list.innerHTML = '<h3 class="text-label-sm font-semibold text-light-tinta-2 dark:text-dark-tinta-2">Acertos derivados de transações</h3>' +
+                extras.map(function (s) {
+                  return '<div class="flex items-center justify-between gap-2 py-1.5 border-t border-light-linha dark:border-dark-linha text-body-md">' +
+                    '<span class="text-light-tinta dark:text-dark-tinta"><strong>' + s.contact + '</strong> · ' + s.desc + ' (' + s.date + ')</span>' +
+                    '<span class="font-mono font-semibold text-light-ok dark:text-dark-ok">a receber R$ ' + window.JamesStore.formatBRL(s.amountCents) + ' de ' + s.contact + '</span>' +
+                  '</div>';
+                }).join('');
+            }
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+          else run();
+        })();
+      </script>
 
       <!-- Selection & Pix Copy Bar (James 1 parity) -->
       <section aria-label="Resumo para cobrança" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">

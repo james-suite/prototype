@@ -475,19 +475,254 @@
     });
   }
 
+  // 8. Fonte única de dados fake + persistência localStorage (window.JamesStore)
+  var STORE_KEY = 'james_proto_store_v1';
+  function getTodayBR() {
+    var d = new Date();
+    return String(d.getDate()).padStart(2, '0') + '/' +
+      String(d.getMonth() + 1).padStart(2, '0') + '/' +
+      d.getFullYear();
+  }
+  function getGreetingBR() {
+    var h = new Date().getHours();
+    var saud = h < 12 ? 'Bom dia' : (h < 18 ? 'Boa tarde' : 'Boa noite');
+    return saud + ', Arthur';
+  }
+  function defaultSeed() {
+    var today = getTodayBR();
+    return {
+      user: { name: 'Arthur', email: 'arthur@james.local' },
+      contacts: ['Contato Alpha', 'Contato Beta', 'Clara', 'Diego'],
+      transactions: [
+        { id: 'seed-1', date: today, desc: 'Supermercado Central', note: '2 itens · compra mensal', account: 'Conta Alpha · Cartão', tag: 'Mercado', tagType: 'neutral', amountCents: -24580, tipo: 'despesa' },
+        { id: 'seed-2', date: '18/12/2026', desc: 'Reembolso almoço', note: 'Acerto recebido de Contato Beta', account: 'Banco Beta Principal', tag: 'Acertos', tagType: 'ok', amountCents: 12000, tipo: 'receita' },
+        { id: 'seed-3', date: '01/12/2026', desc: 'Salário Mensal', note: 'Recorrência mensal confirmada', account: 'Banco Beta Principal', tag: 'Renda fixa', tagType: 'ok', amountCents: 485000, tipo: 'receita' },
+        { id: 'seed-4', date: '01/12/2026', desc: 'Farmácia Exemplo', note: 'Parcela 1/2 · Fatura dez', account: 'Conta Alpha · Cartão', tag: 'Saúde', tagType: 'neutral', amountCents: -9450, tipo: 'despesa' }
+      ],
+      settlements: [
+        { id: 'set-1', contact: 'Contato Alpha', desc: 'Jantar compartilhado + mercado', date: '15/12/2026', amountCents: 8500, direction: 'receber' },
+        { id: 'set-2', contact: 'Contato Beta', desc: 'Assinatura anual dividida', date: '12/12/2026', amountCents: 8000, direction: 'receber' },
+        { id: 'set-3', contact: 'Clara', desc: 'Estacionamento centro', date: '10/12/2026', amountCents: 2500, direction: 'pagar' }
+      ],
+      tasksDone: {},
+      chatMessages: []
+    };
+  }
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.transactions)) return parsed;
+      }
+    } catch (_) {}
+    var seed = defaultSeed();
+    saveStore(seed);
+    return seed;
+  }
+  function saveStore(st) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (_) {}
+  }
+
+  window.JamesStore = {
+    todayBR: getTodayBR,
+    greetingBR: getGreetingBR,
+    get: loadStore,
+    save: saveStore,
+    addContact: function (name) {
+      var clean = String(name || '').trim();
+      if (!clean) return null;
+      var st = loadStore();
+      if (st.contacts.indexOf(clean) === -1) {
+        st.contacts.push(clean);
+        saveStore(st);
+      }
+      return clean;
+    },
+    addTransaction: function (tx) {
+      var st = loadStore();
+      st.transactions.unshift(tx);
+      saveStore(st);
+      return tx;
+    },
+    removeTransaction: function (id) {
+      var st = loadStore();
+      st.transactions = st.transactions.filter(function (t) { return t.id !== id; });
+      st.settlements = st.settlements.filter(function (s) { return s.txId !== id; });
+      saveStore(st);
+    },
+    addSettlement: function (s) {
+      var st = loadStore();
+      st.settlements.unshift(s);
+      saveStore(st);
+      return s;
+    },
+    toggleTask: function (key, done) {
+      var st = loadStore();
+      st.tasksDone = st.tasksDone || {};
+      st.tasksDone[key] = !!done;
+      saveStore(st);
+    },
+    saveChatMessages: function (msgs) {
+      var st = loadStore();
+      st.chatMessages = msgs || [];
+      saveStore(st);
+    },
+    resetDemo: function () {
+      try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+      var seed = defaultSeed();
+      saveStore(seed);
+      return seed;
+    },
+    formatBRL: function (cents) {
+      return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((cents || 0) / 100);
+    },
+    settlementTotals: function () {
+      var st = loadStore();
+      var receber = 0, pagar = 0;
+      st.settlements.forEach(function (s) {
+        if (s.direction === 'pagar') pagar += s.amountCents || 0;
+        else receber += s.amountCents || 0;
+      });
+      return { receberCents: receber, pagarCents: pagar, liquidoCents: receber - pagar };
+    }
+  };
+
+  // 9. Normaliza nome do usuário ("Usuário Local" -> "Arthur") e grupos colapsados fora do Tab
+  function applyGlobalIdentityAndA11y() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.indexOf('Usuário Local') !== -1) {
+        node.nodeValue = node.nodeValue.replace(/Usuário Local/g, 'Arthur');
+      }
+    }
+    var groups = document.querySelectorAll('[data-nav-group]');
+    function syncGroupFocus(g) {
+      var collapsed = g.getAttribute('data-collapsed') === 'true';
+      var itemsWrap = g.querySelector('.nav-group-items');
+      if (!itemsWrap) return;
+      if (collapsed) {
+        itemsWrap.setAttribute('inert', '');
+        itemsWrap.setAttribute('aria-hidden', 'true');
+      } else {
+        itemsWrap.removeAttribute('inert');
+        itemsWrap.removeAttribute('aria-hidden');
+      }
+    }
+    groups.forEach(function (g) {
+      syncGroupFocus(g);
+      new MutationObserver(function () { syncGroupFocus(g); }).observe(g, {
+        attributes: true,
+        attributeFilter: ['data-collapsed']
+      });
+    });
+  }
+
+  // 10. Busca global (Ctrl+K): navegação por teclado, Enter, Esc e empty state
+  function initCmdPaletteEnhancements() {
+    var palette = document.getElementById('cmdPalette');
+    var input = document.getElementById('cmdInput');
+    var list = document.getElementById('cmdList');
+    if (!palette || !input || !list || palette.dataset.jamesCmdInit === '1') return;
+    palette.dataset.jamesCmdInit = '1';
+
+    var script = document.querySelector('script[src*="james-proto.js"]');
+    var root = script ? script.getAttribute('src').replace(/assets\/james-proto\.js.*$/, '') : '';
+    var extras = [
+      { label: 'Nova Transação', hint: 'Ação rápida', href: root + 'financas/nova-transacao.html' },
+      { label: 'Hoje — Feed do Dia', hint: 'Ação rápida', href: root + 'hoje/index.html' },
+      { label: 'Revisão guiada', hint: 'Hoje', href: root + 'hoje/revisao-guiada.html' },
+      { label: 'Onboarding (Passo 1)', hint: 'Estados', href: root + 'onboarding/01-boas-vindas.html' },
+      { label: 'Erro 404 (Página não encontrada)', hint: 'Erros', href: root + 'erros/404.html' },
+      { label: 'Erro Offline', hint: 'Erros', href: root + 'erros/offline.html' },
+      { label: 'Todas as telas (Catálogo)', hint: 'Sistema', href: root + 'telas.html' }
+    ];
+    extras.forEach(function (ex) {
+      var exists = Array.prototype.some.call(list.querySelectorAll('a[href]'), function (a) {
+        return a.textContent.trim().toLowerCase() === ex.label.toLowerCase();
+      });
+      if (!exists) {
+        var a = document.createElement('a');
+        a.href = ex.href;
+        a.className = 'cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo text-body-md text-light-tinta dark:text-dark-tinta';
+        a.innerHTML = '<span>' + ex.label + '</span><span class="font-mono text-mono-xs text-light-tinta-3 dark:text-dark-tinta-3">' + ex.hint + '</span>';
+        list.appendChild(a);
+      }
+    });
+
+    var empty = document.createElement('div');
+    empty.id = 'cmdEmptyState';
+    empty.className = 'hidden px-3 py-5 text-center text-body-md text-light-tinta-3 dark:text-dark-tinta-3';
+    list.appendChild(empty);
+
+    var activeIdx = -1;
+    function visibleItems() {
+      return Array.prototype.filter.call(list.querySelectorAll('.cmd-item'), function (el) {
+        return !el.classList.contains('hidden') && el.style.display !== 'none';
+      });
+    }
+    function setActive(idx) {
+      var items = visibleItems();
+      items.forEach(function (el) {
+        el.classList.remove('bg-light-acao-suave', 'dark:bg-dark-acao-suave', 'ring-1', 'ring-light-acao/40');
+      });
+      if (!items.length) { activeIdx = -1; return; }
+      activeIdx = (idx + items.length) % items.length;
+      var cur = items[activeIdx];
+      cur.classList.add('bg-light-acao-suave', 'dark:bg-dark-acao-suave', 'ring-1', 'ring-light-acao/40');
+      cur.scrollIntoView({ block: 'nearest' });
+    }
+    function updateFilterState() {
+      var q = (input.value || '').trim().toLowerCase();
+      var items = Array.prototype.slice.call(list.querySelectorAll('.cmd-item'));
+      var shown = 0;
+      items.forEach(function (el) {
+        var match = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+        el.classList.toggle('hidden', !match);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (shown === 0) {
+        empty.innerHTML = 'Nada encontrado para <strong class="text-light-tinta dark:text-dark-tinta">"' +
+          q.replace(/</g, '&lt;') + '"</strong>.<div class="mt-2 text-mono-xs">Tente: Nova Transação, Hoje, Acertos, Erro 404</div>';
+        empty.classList.remove('hidden');
+        activeIdx = -1;
+      } else {
+        empty.classList.add('hidden');
+        setActive(0);
+      }
+    }
+
+    input.addEventListener('input', updateFilterState);
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        setActive(activeIdx + 1);
+      } else if (ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        setActive(activeIdx - 1);
+      } else if (ev.key === 'Enter') {
+        var items = visibleItems();
+        if (items.length && activeIdx >= 0 && items[activeIdx]) {
+          ev.preventDefault();
+          items[activeIdx].click();
+        }
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        palette.classList.add('hidden');
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+        setTimeout(updateFilterState, 20);
+      }
+    });
+  }
+
   applySavedTheme();
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      observeThemeChanges();
-      runShellTransition();
-      initAllRadioGroups();
-      initMoneyInputs();
-      initPrefetch();
-      initMobileBottomNav();
-      bindShortcuts();
-    });
-  } else {
+  function boot() {
     observeThemeChanges();
     runShellTransition();
     initAllRadioGroups();
@@ -495,6 +730,14 @@
     initPrefetch();
     initMobileBottomNav();
     bindShortcuts();
+    applyGlobalIdentityAndA11y();
+    initCmdPaletteEnhancements();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 
   window.addEventListener('load', function () {

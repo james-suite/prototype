@@ -850,7 +850,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <!-- Filter Bar (James 1 parity + 2.0 multi-payment filter) -->
-      <section aria-label="Filtros de transações" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-3 flex flex-wrap items-center gap-3">
+      <section aria-label="Filtros de transações" class="bg-light-superficie dark:bg-dark-superficie border border-light-linha dark:border-dark-linha rounded-lg p-3 flex flex-wrap lg:flex-nowrap items-center gap-3">
         <div class="flex-1 min-w-56 flex items-center gap-2 px-2.5 h-9 rounded bg-light-rebaixo dark:bg-dark-rebaixo border border-light-linha dark:border-dark-linha focus-within:border-light-foco">
           <svg class="w-4 h-4 text-light-tinta-3 dark:text-dark-tinta-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
           <input type="text" placeholder="Buscar descrição, estabelecimento ou tag..." class="flex-1 min-w-0 border-none bg-transparent text-body-md text-light-tinta dark:text-dark-tinta placeholder:text-light-tinta-3 dark:placeholder:text-dark-tinta-3 focus:ring-0 focus:outline-none">
@@ -979,12 +979,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </table>
         </div>
         <footer class="px-4 py-3 border-t border-light-linha dark:border-dark-linha flex flex-wrap items-center justify-between gap-2 text-light-tinta-3 dark:text-dark-tinta-3">
-          <span data-design-text-token="label-sm" class="text-label-sm">Mostrando 5 de 48 transações em dezembro</span>
+          <span id="txListCount" data-design-text-token="label-sm" class="text-label-sm">Mostrando transações de dezembro</span>
           <div class="flex items-center gap-1.5">
-            <button type="button" class="h-8 px-2.5 rounded border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta-2 dark:text-dark-tinta-2 hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo cursor-pointer"><span data-design-text-token="label-sm" class="text-label-sm">Anterior</span></button>
-            <button type="button" class="h-8 px-2.5 rounded border border-light-linha-forte dark:border-dark-linha-forte text-light-tinta dark:text-dark-tinta hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo cursor-pointer"><span data-design-text-token="label-sm" class="text-label-sm">Próxima</span></button>
+            <button type="button" disabled title="Você já está na primeira página" class="h-8 px-2.5 rounded border border-light-linha dark:border-dark-linha text-light-tinta-3 dark:text-dark-tinta-3 opacity-50 cursor-not-allowed"><span data-design-text-token="label-sm" class="text-label-sm">Anterior</span></button>
+            <button type="button" disabled title="Você já está na última página" class="h-8 px-2.5 rounded border border-light-linha dark:border-dark-linha text-light-tinta-3 dark:text-dark-tinta-3 opacity-50 cursor-not-allowed"><span data-design-text-token="label-sm" class="text-label-sm">Próxima</span></button>
           </div>
         </footer>
+        <div id="txSavedToast" class="hidden mx-4 mb-3 px-4 py-2.5 rounded-md bg-light-ok-suave dark:bg-dark-ok-suave border border-light-ok/30 text-light-ok dark:text-dark-ok text-label-md font-semibold flex items-center justify-between gap-3">
+          <span id="txSavedToastMsg">Transação salva!</span>
+          <button type="button" id="txUndoBtn" class="underline cursor-pointer">Desfazer</button>
+        </div>
+        <script>
+          (function renderStoreTransactions() {
+            function run() {
+              if (!window.JamesStore) return;
+              var st = window.JamesStore.get();
+              var tbody = document.querySelector('tbody');
+              var count = document.getElementById('txListCount');
+              if (!tbody) return;
+              tbody.innerHTML = st.transactions.map(function (tx) {
+                var pos = tx.amountCents >= 0;
+                var valStr = (pos ? '+ ' : '- ') + 'R$ ' + window.JamesStore.formatBRL(Math.abs(tx.amountCents));
+                var valCls = pos ? 'text-light-ok dark:text-dark-ok' : 'text-light-erro dark:text-dark-erro';
+                var tagCls = tx.tagType === 'ok'
+                  ? 'bg-light-ok-suave dark:bg-dark-ok-suave text-light-ok dark:text-dark-ok'
+                  : 'bg-light-rebaixo dark:bg-dark-rebaixo text-light-tinta-2 dark:text-dark-tinta-2';
+                return '<tr onclick="window.location.href=\'detalhe-transacao.html\'" class="hover:bg-light-rebaixo dark:hover:bg-dark-rebaixo transition-colors cursor-pointer">' +
+                  '<td class="py-3 px-4 whitespace-nowrap"><span class="font-mono text-mono-sm tabular-nums text-light-tinta-2 dark:text-dark-tinta-2">' + tx.date + '</span></td>' +
+                  '<td class="py-3 px-4"><div class="text-body-md font-semibold text-light-tinta dark:text-dark-tinta">' + tx.desc + '</div><div class="text-label-sm text-light-tinta-3 dark:text-dark-tinta-3">' + (tx.note || '') + '</div></td>' +
+                  '<td class="py-3 px-4 whitespace-nowrap"><span class="text-body-md text-light-tinta-2 dark:text-dark-tinta-2">' + tx.account + '</span></td>' +
+                  '<td class="py-3 px-4"><span class="text-label-sm inline-flex items-center h-6 px-2.5 rounded-sm ' + tagCls + ' whitespace-nowrap">' + tx.tag + '</span></td>' +
+                  '<td class="py-3 px-4 text-right whitespace-nowrap"><span class="font-mono text-mono-md font-semibold tabular-nums ' + valCls + '">' + valStr + '</span></td>' +
+                '</tr>';
+              }).join('');
+              if (count) count.textContent = 'Mostrando ' + st.transactions.length + ' de ' + st.transactions.length + ' transações';
+
+              try {
+                var raw = sessionStorage.getItem('james_last_saved_tx');
+                if (raw) {
+                  sessionStorage.removeItem('james_last_saved_tx');
+                  var last = JSON.parse(raw);
+                  var toast = document.getElementById('txSavedToast');
+                  var msg = document.getElementById('txSavedToastMsg');
+                  var undo = document.getElementById('txUndoBtn');
+                  if (toast && msg && undo) {
+                    msg.textContent = 'Transação "' + last.desc + '" salva no topo da lista.';
+                    toast.classList.remove('hidden');
+                    undo.onclick = function () {
+                      window.JamesStore.removeTransaction(last.id);
+                      toast.classList.add('hidden');
+                      run();
+                    };
+                  }
+                }
+              } catch (_) {}
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+            else run();
+          })();
+        </script>
       </section>
     </main>
     </div>
