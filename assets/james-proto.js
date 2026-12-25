@@ -475,159 +475,167 @@
     });
   }
 
-  // 8. Fonte única de dados fake + persistência localStorage (window.JamesStore)
-  var STORE_KEY = 'james_proto_store_v2';
-  function getTodayBR() {
-    var d = new Date();
-    return String(d.getDate()).padStart(2, '0') + '/' +
-      String(d.getMonth() + 1).padStart(2, '0') + '/' +
-      d.getFullYear();
-  }
-  function getGreetingBR() {
-    var h = new Date().getHours();
-    var saud = h < 12 ? 'Bom dia' : (h < 18 ? 'Boa tarde' : 'Boa noite');
-    return saud + ', Arthur';
-  }
-  function getFullDateBR() {
-    var now = new Date();
-    var str = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    return str.charAt(0).toUpperCase() + str.slice(1);
-  }
-  function defaultSeed() {
-    var today = getTodayBR();
-    return {
-      user: { name: 'Arthur', email: 'arthur@james.local' },
-      contacts: ['Contato Alpha', 'Contato Beta', 'Contato Gama', 'Contato Delta'],
-      transactions: [
-        { id: 'seed-1', date: today, desc: 'Supermercado Central', note: '2 itens · compra mensal', account: 'Conta Alpha · Cartão', tag: 'Mercado', tagType: 'neutral', amountCents: -24580, tipo: 'despesa' },
-        { id: 'seed-2', date: '18/12/2026', desc: 'Reembolso almoço', note: 'Acerto recebido de Contato Beta', account: 'Banco Beta Principal', tag: 'Acertos', tagType: 'ok', amountCents: 12000, tipo: 'receita' },
-        { id: 'seed-3', date: '01/12/2026', desc: 'Salário Mensal', note: 'Recorrência mensal confirmada', account: 'Banco Beta Principal', tag: 'Renda fixa', tagType: 'ok', amountCents: 485000, tipo: 'receita' },
-        { id: 'seed-4', date: '01/12/2026', desc: 'Farmácia Exemplo', note: 'Parcela 1/2 · Fatura dez', account: 'Conta Alpha · Cartão', tag: 'Saúde', tagType: 'neutral', amountCents: -9450, tipo: 'despesa' }
-      ],
-      settlements: [
-        { id: 'set-1', contact: 'Contato Alpha', desc: 'Jantar compartilhado + mercado', date: '15/12/2026', amountCents: 8500, direction: 'receber' },
-        { id: 'set-2', contact: 'Contato Beta', desc: 'Assinatura anual dividida', date: '12/12/2026', amountCents: 8000, direction: 'receber' },
-        { id: 'set-3', contact: 'Contato Gama', desc: 'Rateio frete farmácia', date: '11/12/2026', amountCents: 983, direction: 'receber' },
-        { id: 'set-4', contact: 'Contato Delta', desc: 'Estacionamento centro', date: '10/12/2026', amountCents: 2500, direction: 'pagar' }
-      ],
-      tasks: [
-        { key: 'rev-50k', label: 'Agendar revisão de 50.000 km do Veículo' },
-        { key: 'cert-cart', label: 'Anexar certidão atualizada no Procedimento Cartório' },
-        { key: 'backup-sem', label: 'Exportar backup semanal criptografado' }
-      ],
-      tasksDone: {},
-      chatMessages: []
-    };
-  }
-  function loadStore() {
+  // 8. Carrega assets/calc.js e assets/db.js (fonte única db.json) e expõe JamesStore como fachada
+  function loadAssetScriptSync(relPath) {
     try {
-      var raw = localStorage.getItem(STORE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.transactions)) return parsed;
+      var s = document.querySelector('script[src*="james-proto.js"]');
+      var base = s ? s.getAttribute('src').replace(/assets\/james-proto\.js.*$/, '') : '';
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', base + relPath, false);
+      xhr.send(null);
+      if ((xhr.status >= 200 && xhr.status < 300) || (xhr.status === 0 && xhr.responseText)) {
+        (0, eval)(xhr.responseText);
       }
     } catch (_) {}
-    var seed = defaultSeed();
-    saveStore(seed);
-    return seed;
   }
-  function saveStore(st) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (_) {}
+  if (!window.JamesCalc) loadAssetScriptSync('assets/calc.js');
+  if (!window.JamesDB) loadAssetScriptSync('assets/db.js');
+
+  function getDbAndCalc() {
+    var db = window.JamesDB ? window.JamesDB.get() : null;
+    var calc = window.JamesCalc || null;
+    return { db: db, calc: calc };
+  }
+
+  function mapTxForUI(tx, db, calc) {
+    var conta = (db.contas || []).find(function (c) { return c.id === tx.contaId; });
+    var cartao = (db.cartoes || []).find(function (c) { return c.id === tx.cartaoId; });
+    var tag = (db.tags || []).find(function (t) { return t.id === tx.tagId; });
+    var c = calc.calcularTransacao(tx);
+    var signed = tx.tipo === 'receita' ? c.liquidoCents : -c.liquidoCents;
+    return {
+      id: tx.id,
+      date: calc.formatarDataBR(calc.resolverData(tx)),
+      desc: tx.desc,
+      note: tx.nota || '',
+      account: (cartao && cartao.nome) || (conta && conta.nome) || tx.account || 'Conta Alpha',
+      tag: (tag && tag.nome) || tx.tag || 'Geral',
+      tagType: (tag && tag.tom) || (signed >= 0 ? 'ok' : 'neutral'),
+      amountCents: signed,
+      tipo: tx.tipo || 'despesa',
+      itensCount: (tx.itens || []).length
+    };
   }
 
   window.JamesStore = {
-    todayBR: getTodayBR,
-    greetingBR: getGreetingBR,
-    fullDateBR: getFullDateBR,
-    get: loadStore,
-    save: saveStore,
-    addContact: function (name) {
-      var clean = String(name || '').trim();
-      if (!clean) return null;
-      var st = loadStore();
-      if (st.contacts.indexOf(clean) === -1) {
-        st.contacts.push(clean);
-        saveStore(st);
-      }
-      return clean;
+    todayBR: function () {
+      return window.JamesCalc ? window.JamesCalc.formatarDataBR(new Date()) : '';
     },
-    addTransaction: function (tx) {
-      var st = loadStore();
-      st.transactions.unshift(tx);
-      saveStore(st);
-      return tx;
+    greetingBR: function () {
+      var x = getDbAndCalc();
+      var nome = (x.db && x.db.usuario && x.db.usuario.nome) || 'Arthur';
+      return x.calc ? x.calc.saudacao(new Date(), nome) : ('Olá, ' + nome);
     },
-    removeTransaction: function (id) {
-      var st = loadStore();
-      st.transactions = st.transactions.filter(function (t) { return t.id !== id; });
-      st.settlements = st.settlements.filter(function (s) { return s.txId !== id; });
-      saveStore(st);
-    },
-    addSettlement: function (s) {
-      var st = loadStore();
-      st.settlements.unshift(s);
-      saveStore(st);
-      return s;
-    },
-    toggleTask: function (key, done) {
-      var st = loadStore();
-      st.tasksDone = st.tasksDone || {};
-      st.tasksDone[key] = !!done;
-      saveStore(st);
-    },
-    openTasksCount: function () {
-      var st = loadStore();
-      var tasks = st.tasks || [];
-      var done = st.tasksDone || {};
-      return tasks.filter(function (t) { return !done[t.key]; }).length;
-    },
-    financeTotals: function () {
-      var st = loadStore();
-      var rec = 0, desp = 0;
-      st.transactions.forEach(function (t) {
-        if (t.amountCents >= 0) rec += t.amountCents;
-        else desp += Math.abs(t.amountCents);
-      });
-      return { receitasCents: rec, despesasCents: desp, saldoCents: rec - desp };
-    },
-    saveChatMessages: function (msgs) {
-      var st = loadStore();
-      st.chatMessages = msgs || [];
-      saveStore(st);
-    },
-    resetDemo: function () {
-      try { localStorage.removeItem(STORE_KEY); } catch (_) {}
-      var seed = defaultSeed();
-      saveStore(seed);
-      return seed;
+    fullDateBR: function () {
+      return window.JamesCalc ? window.JamesCalc.formatarDataLongaBR(new Date()) : '';
     },
     formatBRL: function (cents) {
-      return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((cents || 0) / 100);
+      return window.JamesCalc ? window.JamesCalc.formatBRL(cents) : '0,00';
+    },
+    get: function () {
+      var x = getDbAndCalc();
+      if (!x.db || !x.calc) return { user: { name: 'Arthur' }, contacts: [], transactions: [], settlements: [], tasks: [], tasksDone: {}, chatMessages: [] };
+      var db = x.db;
+      var calc = x.calc;
+      var ac = calc.resumoAcertos(db);
+      var flatSettlements = [];
+      ac.contatos.forEach(function (c) {
+        c.lancamentos.forEach(function (l) {
+          flatSettlements.push({
+            id: l.id,
+            txId: l.txId || null,
+            contact: c.nome,
+            desc: l.desc,
+            date: l.dataBR,
+            amountCents: Math.abs(l.signedCents),
+            direction: l.signedCents < 0 ? 'pagar' : 'receber'
+          });
+        });
+      });
+      var tasksDone = {};
+      (db.tarefas || []).forEach(function (t) { tasksDone[t.id] = !!t.concluida; });
+      return {
+        user: { name: db.usuario.nome, email: db.usuario.email, iniciais: db.usuario.iniciais },
+        contacts: (db.pessoas || []).map(function (p) { return p.nome; }),
+        transactions: (db.transacoes || []).map(function (tx) { return mapTxForUI(tx, db, calc); }),
+        settlements: flatSettlements,
+        tasks: (db.tarefas || []).map(function (t) { return { key: t.id, label: t.titulo, done: !!t.concluida }; }),
+        tasksDone: tasksDone,
+        chatMessages: db.chatMensagens || []
+      };
+    },
+    addContact: function (name) {
+      var p = window.JamesDB ? window.JamesDB.addPessoa(name) : null;
+      return p ? p.nome : name;
+    },
+    addTransaction: function (tx) {
+      if (!window.JamesDB) return tx;
+      var db = window.JamesDB.get();
+      var tagMatch = (db.tags || []).find(function (t) { return t.nome.toLowerCase() === String(tx.tag || '').toLowerCase(); });
+      var contaMatch = (db.contas || []).find(function (c) { return String(tx.account || '').indexOf(c.nome) !== -1; });
+      var itens = tx.itensDB;
+      if (!itens || !itens.length) {
+        itens = [{
+          id: 'i-' + Date.now(),
+          desc: tx.desc || 'Item',
+          qtd: 1,
+          unitCents: Math.abs(tx.amountCents || 0),
+          participacoes: [{ pessoaId: 'u-arthur', pct: 100 }]
+        }];
+      }
+      return window.JamesDB.addTransacao({
+        id: tx.id || ('tx-' + Date.now()),
+        dataBR: tx.date,
+        desc: tx.desc,
+        nota: tx.note || '',
+        contaId: (contaMatch && contaMatch.id) || 'c-alpha',
+        cartaoId: null,
+        tagId: (tagMatch && tagMatch.id) || 't-geral',
+        tipo: tx.tipo || (tx.amountCents >= 0 ? 'receita' : 'despesa'),
+        descontoCents: tx.descontoCents || 0,
+        itens: itens
+      });
+    },
+    removeTransaction: function (id) {
+      if (window.JamesDB) window.JamesDB.removeTransacao(id);
+    },
+    addSettlement: function () {
+      // Acertos derivados de transações nascem automaticamente das participacoes dos itens em db.json/calc.js.
+    },
+    toggleTask: function (key, done) {
+      if (window.JamesDB) window.JamesDB.toggleTarefa(key, done);
+    },
+    openTasksCount: function () {
+      var x = getDbAndCalc();
+      return (x.db && x.calc) ? x.calc.resumoTarefas(x.db).abertas : 0;
+    },
+    financeTotals: function () {
+      var x = getDbAndCalc();
+      if (!x.db || !x.calc) return { receitasCents: 0, despesasCents: 0, saldoCents: 0 };
+      var r = x.calc.resumoFinanceiro(x.db);
+      return { receitasCents: r.receitasCents, despesasCents: r.despesasCents, saldoCents: r.saldoTotalCents };
     },
     settlementByContact: function () {
-      var st = loadStore();
-      var map = {};
-      st.settlements.forEach(function (s) {
-        var name = s.contact || 'Outro';
-        if (!map[name]) map[name] = { contact: name, netCents: 0, count: 0, items: [] };
-        map[name].netCents += (s.direction === 'pagar' ? -(s.amountCents || 0) : (s.amountCents || 0));
-        map[name].count += 1;
-        map[name].items.push(s);
+      var x = getDbAndCalc();
+      if (!x.db || !x.calc) return [];
+      return x.calc.resumoAcertos(x.db).contatos.map(function (c) {
+        return { contact: c.nome, pessoaId: c.pessoaId, netCents: c.netCents, count: c.count, items: c.lancamentos };
       });
-      return Object.keys(map).map(function (k) { return map[k]; });
     },
     settlementTotals: function () {
-      var byContact = this.settlementByContact();
-      var receber = 0, pagar = 0;
-      byContact.forEach(function (c) {
-        if (c.netCents >= 0) receber += c.netCents;
-        else pagar += Math.abs(c.netCents);
-      });
-      return { receberCents: receber, pagarCents: pagar, liquidoCents: receber - pagar };
+      var x = getDbAndCalc();
+      if (!x.db || !x.calc) return { receberCents: 0, pagarCents: 0, liquidoCents: 0 };
+      return x.calc.resumoAcertos(x.db);
+    },
+    saveChatMessages: function (msgs) {
+      if (window.JamesDB) window.JamesDB.saveChat(msgs);
+    },
+    resetDemo: function () {
+      return window.JamesDB ? window.JamesDB.resetDemo() : null;
     }
   };
 
-  // 8b. Motor compartilhado de Morph (FLIP + números animados + reduced-motion)
+  // 8b. Motor compartilhado de Morph assistível (500-800ms, FLIP real + saída colapsando + reduced-motion)
   window.JamesMorph = {
     EASE: 'cubic-bezier(0.16, 1, 0.3, 1)',
     prefersReduced: function () {
@@ -642,7 +650,7 @@
         return;
       }
       var start = performance.now();
-      var dur = duration || 420;
+      var dur = duration || 560;
       function step(now) {
         var t = Math.min(1, (now - start) / dur);
         var eased = 1 - Math.pow(1 - t, 3);
@@ -660,24 +668,26 @@
       var firstH = container ? container.getBoundingClientRect().height : 0;
       var els = Array.prototype.slice.call(document.querySelectorAll(selector));
       var first = new Map();
-      if (!this.prefersReduced()) {
+      var reduced = this.prefersReduced();
+      if (!reduced) {
         els.forEach(function (el) { first.set(getKey(el), el.getBoundingClientRect()); });
       }
       mutateFn();
-      if (this.prefersReduced()) return;
+      if (reduced) return;
 
+      var dur = opts.duration || 640;
       if (container && container.animate) {
         var lastH = container.getBoundingClientRect().height;
         if (Math.abs(firstH - lastH) > 2) {
           container.animate([
             { height: firstH + 'px', overflow: 'hidden' },
             { height: lastH + 'px', overflow: 'hidden' }
-          ], { duration: opts.duration || 380, easing: window.JamesMorph.EASE });
+          ], { duration: dur, easing: window.JamesMorph.EASE });
         }
       }
 
-      var delayStep = opts.stagger || 22;
-      var maxDelay = opts.maxDelay || 160;
+      var delayStep = opts.stagger || 45;
+      var maxDelay = opts.maxDelay || 220;
       var i = 0;
       Array.prototype.slice.call(document.querySelectorAll(selector)).forEach(function (el) {
         if (el.offsetParent === null || !el.animate) return;
@@ -686,21 +696,37 @@
         if (!f) {
           i++;
           el.animate([
-            { opacity: 0, transform: 'translateY(8px) scale(0.985)' },
+            { opacity: 0, transform: 'translateY(14px) scale(0.97)' },
             { opacity: 1, transform: 'translateY(0) scale(1)' }
-          ], { duration: opts.duration || 360, delay: delay, easing: window.JamesMorph.EASE, fill: 'backwards' });
+          ], { duration: Math.round(dur * 0.85), delay: delay, easing: window.JamesMorph.EASE, fill: 'backwards' });
           return;
         }
         var l = el.getBoundingClientRect();
         var dx = f.left - l.left;
         var dy = f.top - l.top;
-        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        var sx = f.width > 0 && l.width > 0 ? (f.width / l.width) : 1;
+        var sy = f.height > 0 && l.height > 0 ? (f.height / l.height) : 1;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(1 - sy) < 0.04) return;
         i++;
         el.animate([
-          { transform: 'translate(' + dx + 'px, ' + dy + 'px)' },
-          { transform: 'translate(0, 0)' }
-        ], { duration: opts.duration || 380, delay: delay, easing: window.JamesMorph.EASE, fill: 'backwards' });
+          { transformOrigin: 'top left', transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sx.toFixed(3) + ', ' + sy.toFixed(3) + ')' },
+          { transformOrigin: 'top left', transform: 'translate(0, 0) scale(1, 1)' }
+        ], { duration: dur, delay: delay, easing: window.JamesMorph.EASE, fill: 'backwards' });
       });
+    },
+    morphFromTrigger: function (triggerEl, panelEl, duration) {
+      if (!triggerEl || !panelEl || this.prefersReduced() || !panelEl.animate) return;
+      var tr = triggerEl.getBoundingClientRect();
+      var pr = panelEl.getBoundingClientRect();
+      if (!tr.width || !pr.width) return;
+      var dx = (tr.left + tr.width / 2) - (pr.left + pr.width / 2);
+      var dy = (tr.top + tr.height / 2) - (pr.top + pr.height / 2);
+      var sx = Math.max(0.45, Math.min(1, tr.width / pr.width));
+      var sy = Math.max(0.25, Math.min(1, tr.height / pr.height));
+      panelEl.animate([
+        { opacity: 0.4, transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + sx.toFixed(3) + ', ' + sy.toFixed(3) + ')' },
+        { opacity: 1, transform: 'translate(0, 0) scale(1, 1)' }
+      ], { duration: duration || 540, easing: window.JamesMorph.EASE });
     }
   };
 
@@ -838,7 +864,22 @@
     });
     document.addEventListener('keydown', function (ev) {
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
-        setTimeout(updateFilterState, 20);
+        setTimeout(function () {
+          updateFilterState();
+          var trigger = document.querySelector('#desktopTopHeader button[onclick*="cmdPalette"], #desktopTopHeader button[aria-label*="Busca"], #desktopTopHeader button');
+          var panel = palette.querySelector(':scope > div');
+          if (window.JamesMorph && trigger && panel) window.JamesMorph.morphFromTrigger(trigger, panel, 540);
+        }, 20);
+      }
+    });
+    document.addEventListener('click', function (ev) {
+      var trig = ev.target && ev.target.closest ? ev.target.closest('button[onclick*="cmdPalette"]') : null;
+      if (trig) {
+        setTimeout(function () {
+          updateFilterState();
+          var panel = palette.querySelector(':scope > div');
+          if (window.JamesMorph && panel) window.JamesMorph.morphFromTrigger(trig, panel, 540);
+        }, 16);
       }
     });
   }
