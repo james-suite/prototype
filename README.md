@@ -1,10 +1,10 @@
-# Protótipo do James 2
+# James 2 prototype
 
-Protótipo navegável da versão 2 do James, para validar telas, fluxos e
-animações antes do desenvolvimento de verdade. HTML/CSS/JS estático, dados
-de exemplo em `db.json`, sem backend.
+Navigable prototype of James version 2, to validate screens, flows, and
+animations before real development. Static HTML/CSS/JS, sample data in
+`db.json`, no backend.
 
-Publicado em https://james-suite.github.io/prototype/
+Published at https://james-suite.github.io/prototype/
 
-Decisões e estado do protótipo: `DECISOES-DO-PROTOTIPO.md` e `DESIGN.md`.
-Planejamento completo: https://james-suite.github.io/docs/
+Prototype decisions and state: `DECISOES-DO-PROTOTIPO.md` and `DESIGN.md`.
+Full planning: https://james-suite.github.io/docs/
